@@ -21,7 +21,7 @@
     "@headlessui/vue": "^1.7.23",
     "axios": "^1.21.1",
     "pinia": "^4.1.0",
-    "vue": "^3.5.46",
+    "vue": "^3.5.47",
     "vue-router": "^5.6.0"
   },
   "devDependencies": {
