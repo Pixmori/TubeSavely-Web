@@ -1,5 +1,20 @@
-import { landingPages } from '@/seo/landing'
+import zhCN from '@/i18n/zh-CN'
+import { homeFaqs, landingPages } from '@/seo/landing'
 import { getIndexAlternates, siteOrigin, type SeoPage } from '@/seo/pages'
+
+const zhMessages: Readonly<Partial<Record<string, string>>> = zhCN
+
+function createFaqSchema(faqs: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  }
+}
 
 export type SeoTag = {
   name: 'title' | 'meta' | 'link' | 'script'
@@ -16,6 +31,7 @@ export function seoTags(page?: SeoPage): SeoTag[] {
   if (!page) return tags
 
   const url = new URL(page.path, siteOrigin).href
+  const ogImage = new URL('/og-image.png', siteOrigin).href
   tags.push(
     { name: 'meta', attributes: { name: 'description', content: page.description } },
     { name: 'meta', attributes: { property: 'og:title', content: title } },
@@ -23,9 +39,14 @@ export function seoTags(page?: SeoPage): SeoTag[] {
     { name: 'meta', attributes: { property: 'og:type', content: 'website' } },
     { name: 'meta', attributes: { property: 'og:url', content: url } },
     { name: 'meta', attributes: { property: 'og:locale', content: page.locale === 'zh-CN' ? 'zh_CN' : 'en_US' } },
-    { name: 'meta', attributes: { name: 'twitter:card', content: 'summary' } },
+    { name: 'meta', attributes: { property: 'og:image', content: ogImage } },
+    { name: 'meta', attributes: { property: 'og:image:width', content: '1200' } },
+    { name: 'meta', attributes: { property: 'og:image:height', content: '630' } },
+    { name: 'meta', attributes: { property: 'og:image:alt', content: title } },
+    { name: 'meta', attributes: { name: 'twitter:card', content: 'summary_large_image' } },
     { name: 'meta', attributes: { name: 'twitter:title', content: title } },
     { name: 'meta', attributes: { name: 'twitter:description', content: page.description } },
+    { name: 'meta', attributes: { name: 'twitter:image', content: ogImage } },
     { name: 'link', attributes: { rel: 'canonical', href: url } },
   )
 
@@ -38,16 +59,11 @@ export function seoTags(page?: SeoPage): SeoTag[] {
   }
 
   if (page.platform) {
-    const faqSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: landingPages[page.platform].faqs.map(({ question, answer }) => ({
-        '@type': 'Question',
-        name: question,
-        acceptedAnswer: { '@type': 'Answer', text: answer },
-      })),
-    }
-    tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(faqSchema) })
+    tags.push({
+      name: 'script',
+      attributes: { type: 'application/ld+json' },
+      text: JSON.stringify(createFaqSchema(landingPages[page.platform].faqs)),
+    })
 
     const breadcrumbSchema = {
       '@context': 'https://schema.org',
@@ -81,6 +97,17 @@ export function seoTags(page?: SeoPage): SeoTag[] {
       ],
     }
     tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(appSchema) })
+    const localizedHomeFaqs = page.locale === 'zh-CN'
+      ? homeFaqs.map(({ question, answer }) => ({
+        question: zhMessages[question] ?? question,
+        answer: zhMessages[answer] ?? answer,
+      }))
+      : homeFaqs
+    tags.push({
+      name: 'script',
+      attributes: { type: 'application/ld+json' },
+      text: JSON.stringify(createFaqSchema(localizedHomeFaqs)),
+    })
   } else if (page.name === 'platforms') {
     const breadcrumbSchema = {
       '@context': 'https://schema.org',

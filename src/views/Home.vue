@@ -330,6 +330,61 @@
             </p>
           </div>
         </div>
+
+        <!-- SEO & Product Overview Sections -->
+        <section class="mt-10 space-y-6 text-left">
+          <div class="bg-white/40 dark:bg-gray-800/40 border border-white/20 dark:border-gray-700/30 rounded-2xl backdrop-blur-xl p-6 lg:p-8">
+            <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-4">{{ t('How TubeSavely Works') }}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-white/50 dark:bg-gray-900/40 border border-gray-200/60 dark:border-gray-700/40">
+                <h3 class="font-semibold text-gray-800 dark:text-white mb-1">{{ t('1. Paste a Public Video Link') }}</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('Copy the URL of a public video or Reel from a supported platform and paste it into the input box above.') }}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/50 dark:bg-gray-900/40 border border-gray-200/60 dark:border-gray-700/40">
+                <h3 class="font-semibold text-gray-800 dark:text-white mb-1">{{ t('2. Parse Available Formats') }}</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('Sign in and click Parse to inspect every resolution, codec, and audio or muted format returned by the source.') }}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/50 dark:bg-gray-900/40 border border-gray-200/60 dark:border-gray-700/40">
+                <h3 class="font-semibold text-gray-800 dark:text-white mb-1">{{ t('3. Save to Your Device') }}</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('Pick your preferred MP4, HD, or audio option and download directly in your browser with no extra software.') }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white/40 dark:bg-gray-800/40 border border-white/20 dark:border-gray-700/30 rounded-2xl backdrop-blur-xl p-6 lg:p-8">
+            <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-2">{{ t('Supported Platforms and Formats') }}</h2>
+            <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
+              {{ t('TubeSavely supports public videos across major social and video platforms, showing original resolutions, MP4 video streams, and audio tracks when provided by the source.') }}
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <router-link :to="localizedPath('/platforms')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
+                {{ t('Supported Platforms') }}
+              </router-link>
+              <router-link :to="localizedPath('/youtube-video-downloader')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
+                {{ t('YouTube Video Downloader') }}
+              </router-link>
+              <router-link :to="localizedPath('/tiktok-no-watermark')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
+                {{ t('TikTok No Watermark Downloader') }}
+              </router-link>
+              <router-link :to="localizedPath('/instagram-video-downloader')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
+                {{ t('Instagram Video Downloader') }}
+              </router-link>
+              <router-link :to="localizedPath('/video-downloader-no-watermark')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
+                {{ t('Video Downloader No Watermark') }}
+              </router-link>
+            </div>
+          </div>
+
+          <div class="bg-white/40 dark:bg-gray-800/40 border border-white/20 dark:border-gray-700/30 rounded-2xl backdrop-blur-xl p-6 lg:p-8">
+            <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-4">{{ t('Frequently asked questions') }}</h2>
+            <div class="space-y-4">
+              <div v-for="faq in homeFaqs" :key="faq.question">
+                <h3 class="font-semibold text-gray-800 dark:text-white text-sm sm:text-base">{{ t(faq.question) }}</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">{{ t(faq.answer) }}</p>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
       <!-- Loading State -->
@@ -367,6 +422,7 @@
 import { t, localizedPath } from '@/i18n'
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { Icon } from '@iconify/vue'
+import { homeFaqs } from '@/seo/landing'
 import { useVideoStore } from '../stores/video'
 import { useUserStore } from '../stores/user'
 import { useRouter } from 'vue-router'

@@ -49,16 +49,37 @@ it('keeps browse-only Chinese guides reachable without advertising them for inde
   expect(seoTags(zh).some(tag => tag.attributes?.hreflang)).toBe(false)
 })
 
-it('emits WebApplication schema on home and BreadcrumbList on landing pages', () => {
+it('emits WebApplication and FAQPage schema on home and BreadcrumbList on landing pages', () => {
   const home = getSeoPage('/')!
-  const homeSchema = seoTags(home).find(tag => tag.name === 'script')
-  expect(homeSchema).toBeDefined()
-  const graph = JSON.parse(homeSchema!.text!)['@graph']
+  const homeScripts = seoTags(home).filter(tag => tag.name === 'script').map(tag => JSON.parse(tag.text!))
+  const graph = homeScripts.find(schema => Array.isArray(schema['@graph']))?.['@graph'] ?? []
   expect(graph.some((node: { '@type': string }) => node['@type'] === 'WebSite')).toBe(true)
   expect(graph.some((node: { '@type': string }) => node['@type'] === 'WebApplication')).toBe(true)
+  expect(homeScripts.some(schema => schema['@type'] === 'FAQPage' && schema.mainEntity.length === 3)).toBe(true)
+
+  const zhHome = getSeoPage('/zh-CN')!
+  const zhHomeFaq = seoTags(zhHome)
+    .filter(tag => tag.name === 'script')
+    .map(tag => JSON.parse(tag.text!))
+    .find(schema => schema['@type'] === 'FAQPage')
+  expect(zhHomeFaq?.mainEntity[0].name).toContain('免费')
 
   const landing = getSeoPage('/video-downloader-no-watermark')!
   const scripts = seoTags(landing).filter(tag => tag.name === 'script').map(tag => JSON.parse(tag.text!))
   expect(scripts.some(schema => schema['@type'] === 'FAQPage')).toBe(true)
   expect(scripts.some(schema => schema['@type'] === 'BreadcrumbList')).toBe(true)
+})
+
+it('includes og:image, summary_large_image, and keeps English titles and descriptions within limits', () => {
+  for (const page of seoPages) {
+    const tags = seoTags(page)
+    expect(tags.find(tag => tag.attributes?.property === 'og:image')?.attributes?.content)
+      .toBe(`${siteOrigin}/og-image.png`)
+    expect(tags.find(tag => tag.attributes?.name === 'twitter:card')?.attributes?.content)
+      .toBe('summary_large_image')
+    if (page.locale === 'en') {
+      expect(page.title.length, page.path).toBeLessThanOrEqual(60)
+      expect(page.description.length, page.path).toBeLessThanOrEqual(160)
+    }
+  }
 })

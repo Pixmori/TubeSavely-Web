@@ -18,6 +18,21 @@ type PlatformPage = {
   relatedLinks?: { label: string; to: string }[]
 }
 
+export const homeFaqs: { question: string; answer: string }[] = [
+  {
+    question: 'Is TubeSavely free to use?',
+    answer: 'Yes. Parsing and downloading supported public videos is free after signing in to your account.',
+  },
+  {
+    question: 'Which video formats and qualities are available?',
+    answer: 'Available formats depend on the source video and may include MP4, HD/4K video streams, audio-only tracks, or muted video.',
+  },
+  {
+    question: 'Can I download videos without a watermark?',
+    answer: 'When the source platform provides a clean stream without a watermark, TubeSavely lists it among the available format options.',
+  },
+]
+
 export const landingPages: Record<string, PlatformPage> = {
   'watermark-formats': {
     heading: 'Video Downloader No Watermark',

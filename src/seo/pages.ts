@@ -30,7 +30,7 @@ export const seoPages: SeoPage[] = [
     description: 'Save supported public videos with TubeSavely. Sign in, paste a video link, and download in one of the available formats.',
   }, {
     path: '/zh-CN', title: 'TubeSavely - 免费在线视频下载',
-    description: '使用 TubeSavely 免费下载支持的公开视频。登录后粘贴视频链接，解析并选择可用的格式和画质。',
+    description: '使用 TubeSavely 免费在线下载公开视频，支持 YouTube、TikTok、Instagram 等热门平台。粘贴链接即可解析并选择 MP4 或高清画质保存。',
   }),
   ...pagePair('platforms', {
     path: '/platforms', title: 'Supported Video Download Platforms | TubeSavely',
@@ -44,35 +44,35 @@ export const seoPages: SeoPage[] = [
     description: 'Learn how TubeSavely works and explore its web client, mobile app, and media processing service.',
   }, {
     path: '/zh-CN/about', title: '关于 TubeSavely | 视频下载工具',
-    description: '了解 TubeSavely 的使用方式，以及网页端、客户端和视频处理服务。',
+    description: '了解 TubeSavely 在线视频下载工具的工作原理，以及网页端、移动客户端和媒体处理服务的架构与使用规范。',
   }),
   ...pagePair('contact', {
     path: '/contact', title: 'Contact TubeSavely Support',
     description: 'Contact TubeSavely about download problems, account questions, or product feedback.',
   }, {
     path: '/zh-CN/contact', title: '联系 TubeSavely 支持',
-    description: '通过反馈表单联系 TubeSavely，咨询下载故障、账户问题或提交产品建议。',
+    description: '通过官方反馈表单联系 TubeSavely 支持团队，咨询视频下载故障、账户与积分问题或提交产品改进建议。',
   }),
   ...pagePair('terms', {
     path: '/terms', title: 'Terms and Ethics of Use | TubeSavely',
     description: 'Read the TubeSavely terms of use for permitted downloads, user responsibilities, and service limits.',
   }, {
     path: '/zh-CN/terms', title: '使用条款与规范 | TubeSavely',
-    description: '查阅 TubeSavely 使用条款，了解允许的下载用途、用户责任和服务限制。',
+    description: '查阅 TubeSavely 使用条款与道德规范，了解允许的公开视频下载用途、版权责任、合理使用政策与服务限制。',
   }),
   ...pagePair('privacy', {
     path: '/privacy', title: 'Privacy Policy | TubeSavely',
     description: 'Read how TubeSavely collects, uses, and retains account information and service records.',
   }, {
     path: '/zh-CN/privacy', title: '隐私政策 | TubeSavely',
-    description: '了解 TubeSavely 如何收集、使用和保留账户信息与服务记录。',
+    description: '了解 TubeSavely 如何收集、使用、保护和保留账户信息与视频解析服务记录，以及你的隐私选择权。',
   }),
   ...pagePair('data-deletion', {
     path: '/data-deletion', title: 'Delete Your Account and Data | TubeSavely',
     description: 'Find out how to request deletion of your TubeSavely account and associated personal data.',
   }, {
     path: '/zh-CN/data-deletion', title: '删除账户和数据 | TubeSavely',
-    description: '查看如何申请删除 TubeSavely 账户及关联个人数据。',
+    description: '查看如何申请永久删除 TubeSavely 账户及关联个人数据，了解删除范围、处理周期与保留说明。',
   }),
   ...pagePair('youtube-video-downloader', {
     path: '/youtube-video-downloader', platform: 'youtube', title: 'YouTube Video Downloader - Free Online | TubeSavely',
@@ -97,7 +97,7 @@ export const seoPages: SeoPage[] = [
   }),
   ...pagePair('download-youtube-video', {
     path: '/download-youtube-video', platform: 'download-youtube-video',
-    title: 'Download YouTube Video - Free Online MP4 Downloader | TubeSavely',
+    title: 'Download YouTube Video - Online MP4 Downloader | TubeSavely',
     description: 'Download YouTube videos for free with TubeSavely. Paste a public YouTube link, sign in, and choose an available MP4 format.',
   }, {
     path: '/zh-CN/download-youtube-video', platform: 'youtube-mp4-zh', title: '下载 YouTube 视频为 MP4 | TubeSavely', indexable: false,
@@ -112,7 +112,7 @@ export const seoPages: SeoPage[] = [
   }),
   ...pagePair('video-downloader-no-watermark', {
     path: '/video-downloader-no-watermark', platform: 'watermark-formats',
-    title: 'Video Downloader No Watermark – Check Source Formats | TubeSavely',
+    title: 'Video Downloader No Watermark - Source Formats | TubeSavely',
     description: 'Check for watermark-free video formats from public TikTok, Instagram, Threads, or Facebook links. Availability depends on the source.',
   }, {
     path: '/zh-CN/video-downloader-no-watermark', platform: 'watermark-formats-zh',
@@ -121,7 +121,7 @@ export const seoPages: SeoPage[] = [
   }),
   ...pagePair('tiktok-video-download-no-watermark', {
     path: '/tiktok-video-download-no-watermark', platform: 'tiktok-watermark-guide',
-    title: 'TikTok Video Download No Watermark – How to Check | TubeSavely',
+    title: 'TikTok Video Download No Watermark Guide | TubeSavely',
     description: 'Follow the TikTok share-link workflow, check the returned formats, and save the source version when a watermark-free download is available.',
   }, {
     path: '/zh-CN/tiktok-video-download-no-watermark', platform: 'tiktok-watermark-guide-zh',
