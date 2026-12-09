@@ -1,4 +1,11 @@
 export default {
+  'Download App': '下载客户端',
+  'Download TubeSavely': '下载 TubeSavely',
+  'Mobile apps': '移动端',
+  'Desktop apps': '桌面端',
+  'All releases on GitHub': '在 GitHub 查看所有版本',
+  'iOS · unsigned build': 'iOS · 未签名构建',
+  'Requires signing before installation.': '签名后才可安装。',
   'Free account': '免费账户',
   'Free downloads': '免费下载',
   'Video parsing and downloads are free. Sign in to keep your extraction history synced to your account.': '视频解析和下载免费。登录后，提取记录会同步到账户。',

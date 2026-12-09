@@ -331,6 +331,8 @@
           </div>
         </div>
 
+        <ClientDownloads />
+
         <!-- SEO & Product Overview Sections -->
         <section class="mt-10 space-y-6 text-left">
           <div class="bg-white/40 dark:bg-gray-800/40 border border-white/20 dark:border-gray-700/30 rounded-2xl backdrop-blur-xl p-6 lg:p-8">
@@ -409,6 +411,7 @@ import Navigation from '../components/layout/Navigation.vue'
 import BackgroundEffect from '../components/BackgroundEffect.vue'
 import Error from '../components/common/Error.vue'
 import Footer from '../components/layout/Footer.vue'
+import ClientDownloads from '../components/common/ClientDownloads.vue'
 
 const videoStore = useVideoStore()
 
