@@ -52,11 +52,6 @@ export const useVideoStore = defineStore('video', () => {
 
   const fetchVideoInfo = async (url: string) => {
     try {
-      if (!userStore.isLoggedIn) {
-        toastStore.showToast('Please login to download', 'error')
-        return
-      }
-
       isLoading.value = true
       error.value = ''
       videoInfo.value = null
@@ -69,7 +64,7 @@ export const useVideoStore = defineStore('video', () => {
           availableFormats.value = normalizeFormats(response.data.data.formats)
           videoInfo.value = { ...response.data.data, formats: availableFormats.value }
 
-          userStore.fetchProfile()
+          if (userStore.isLoggedIn) userStore.fetchProfile()
         }
       } else {
         error.value = response.data.msg || 'Unable to parse this video'

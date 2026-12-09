@@ -16,7 +16,7 @@
           </router-link>
 
           <!-- Desktop Navigation -->
-          <nav class="hidden md:flex items-center space-x-6 ml-8">
+          <nav class="hidden md:flex items-center gap-3 ml-4 lg:gap-6 lg:ml-8">
             <!-- Theme Toggle Button -->
             <button
               @click="themeStore.toggleTheme"
@@ -32,10 +32,11 @@
             <router-link 
               v-for="item in navItems" 
               :key="item.path"
-              :to="localizedPath(item.path)"
+              :to="{ path: localizedPath(item.path), hash: item.hash }"
+              :aria-current-value="item.hash ? ($route.hash === item.hash ? 'location' : 'false') : 'page'"
               class="relative group py-2 flex items-center gap-1.5"
               :class="[
-                $route.path === localizedPath(item.path)
+                ($route.path === localizedPath(item.path) && $route.hash === (item.hash ?? ''))
                   ? 'text-[#f32b2b]' 
                   : 'text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b]'
               ]"
@@ -43,11 +44,11 @@
               <Icon 
                 :icon="item.icon" 
                 class="w-4 h-4 opacity-60 transition-colors" 
-                :class="{ 'opacity-100': $route.path === localizedPath(item.path) }"
+                :class="{ 'opacity-100': ($route.path === localizedPath(item.path) && $route.hash === (item.hash ?? '')) }"
               />
               <span class="transition-colors">{{ t(item.name) }}</span>
               <div class="absolute bottom-0 left-0 w-full h-0.5 bg-[#f32b2b] scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
-                   :class="{ 'scale-x-100': $route.path === localizedPath(item.path) }">
+                   :class="{ 'scale-x-100': ($route.path === localizedPath(item.path) && $route.hash === (item.hash ?? '')) }">
               </div>
             </router-link>
           </nav>
@@ -116,10 +117,11 @@
             <router-link 
               v-for="item in navItems" 
               :key="item.path"
-              :to="localizedPath(item.path)"
+              :to="{ path: localizedPath(item.path), hash: item.hash }"
+              :aria-current-value="item.hash ? ($route.hash === item.hash ? 'location' : 'false') : 'page'"
               class="flex items-center gap-1.5 transition-colors"
               :class="[
-                $route.path === localizedPath(item.path)
+                ($route.path === localizedPath(item.path) && $route.hash === (item.hash ?? ''))
                   ? 'text-[#f32b2b]' 
                   : 'text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b]'
               ]"
@@ -128,7 +130,7 @@
               <Icon 
                 :icon="item.icon" 
                 class="w-4 h-4 opacity-60 transition-colors" 
-                :class="{ 'opacity-100': $route.path === localizedPath(item.path) }"
+                :class="{ 'opacity-100': ($route.path === localizedPath(item.path) && $route.hash === (item.hash ?? '')) }"
               />
               <span class="transition-colors">{{ t(item.name) }}</span>
             </router-link>
@@ -185,6 +187,12 @@ const showPlatform = ref(false)
 const isMobileMenuOpen = ref(false)
 
 const navItems = [
+  {
+    name: 'Download App',
+    path: '/',
+    hash: '#client-downloads',
+    icon: 'ri:download-cloud-line'
+  },
   {
     name: 'Platforms',
     path: '/platforms',

@@ -87,8 +87,12 @@ export function createAppRouter() {
         component: () => import('../views/NotFound.vue')
       }
     ],
-    scrollBehavior(_, __, savedPosition) {
-      return savedPosition || { top: 0 }
+    scrollBehavior(to, _, savedPosition) {
+      if (savedPosition) return savedPosition
+      if (to.hash === '#client-downloads' && getSeoPage(to.path)?.alternates.en === '/') {
+        return { el: to.hash, top: 80 }
+      }
+      return { top: 0 }
     }
   })
 
