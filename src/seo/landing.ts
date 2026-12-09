@@ -165,7 +165,7 @@ export const landingPages: Record<string, PlatformPage> = {
     faqs: [
       { question: '每个 YouTube 视频都能下载为 MP4 吗？', answer: '可用格式取决于来源。若结果没有 MP4，可以查看当前返回的其他格式。' },
       { question: '为什么没有 1080p 或更高画质？', answer: '画质取决于来源提供的版本，解析结果会列出当前可用选项。' },
-      { question: '需要付费吗？', answer: 'TubeSavely 提供免费的解析和下载，使用前需要登录。' },
+      { question: '需要付费吗？', answer: 'TubeSavely 提供免费的解析和下载，无需强制登录即可使用。' },
     ],
     relatedLinks: [{ label: 'YouTube Video Downloader', to: '/youtube-video-downloader' }],
   },
@@ -258,10 +258,10 @@ export const landingPages: Record<string, PlatformPage> = {
     ],
     benefits: ['Free MP4 downloads from public YouTube links', 'HD quality when the source provides it', 'No software to install — works in the browser', 'See formats and quality before you download'],
     faqs: [
-      { question: 'Is it free to download a YouTube video?', answer: 'Yes. TubeSavely does not charge for parsing or downloading. Sign in is required before you can parse a link or start a download.' },
+      { question: 'Is it free to download a YouTube video?', answer: 'Yes. TubeSavely does not charge for parsing or downloading, and sign-in is optional.' },
       { question: 'Can I download a YouTube video as MP4?', answer: 'TubeSavely shows the formats returned for your link. MP4 is commonly available; the exact options depend on the video and the formats the source provides.' },
       { question: 'Can I choose HD quality?', answer: 'When the source returns HD formats for a video, they appear in the format list and you can pick one. Not every video offers HD.' },
-      { question: 'Do I need to install any software?', answer: 'No. TubeSavely runs in your browser. Paste a link, sign in, and download — there is no desktop app to install.' },
+      { question: 'Do I need to install any software?', answer: 'No. TubeSavely runs in your browser. Paste a link and download — there is no desktop app to install.' },
       { question: 'What should I do if a YouTube link fails?', answer: 'Check that the link is public and the video is still available. Private, age-restricted, region-restricted, or removed videos may not work, and the source platform sometimes changes how it delivers videos.' }
     ],
     relatedLinks: [{ label: 'YouTube Video Downloader', to: '/youtube-video-downloader' }]
@@ -283,7 +283,7 @@ export const landingPages: Record<string, PlatformPage> = {
     faqs: [
       { question: 'Does TubeSavely guarantee a TikTok video without a watermark?', answer: 'No. TubeSavely does not promise watermark removal. Whether a watermark-free version is available depends on the media formats provided by the source — check the formats returned for your link before downloading.' },
       { question: 'How can I tell if a watermark-free version is available?', answer: 'Submit the link and review the format list. If the source provides a version without a watermark, it appears there; if it does not, only the watermarked formats will be listed.' },
-      { question: 'Is the TikTok downloader free?', answer: 'Yes. Parsing and downloading are free. You need to sign in before using these features.' },
+      { question: 'Is the TikTok downloader free?', answer: 'Yes. Parsing and downloading are free, and no sign-in is required.' },
       { question: 'Does it work with every TikTok video?', answer: 'No. Private, removed, region-restricted, or otherwise inaccessible videos may not be available, and platform changes can affect extraction.' },
       { question: 'Can I download someone else’s TikTok video?', answer: 'Only download videos when you have permission or another lawful basis to do so. Respect the creator’s rights and TikTok’s terms.' }
     ],
@@ -300,7 +300,7 @@ export const landingPages: Record<string, PlatformPage> = {
     eyebrow: '免费在线视频下载',
     ctaPrimary: '打开 TubeSavely',
     ctaSecondary: '查看支持的平台',
-    signInNote: '免费使用。解析和下载前需要登录。',
+    signInNote: '免费使用，无需强制登录即可解析和下载。',
     stepsHeading: '如何下载',
     faqHeading: '常见问题',
     responsibilityTitle: '请合理使用 TubeSavely',
@@ -310,15 +310,15 @@ export const landingPages: Record<string, PlatformPage> = {
     benefitsIntro: 'TubeSavely 会列出来源为你的链接提供的 MP4 格式，下载前就能看到可选画质。有高清格式时也可以选择。',
     steps: [
       { title: '复制 YouTube 视频链接', description: '复制你有权保存的 YouTube 视频链接。' },
-      { title: '登录并粘贴链接', description: '打开 TubeSavely，登录账号，把链接粘贴到下载框里。' },
+      { title: '粘贴链接', description: '打开 TubeSavely，把链接粘贴到下载框里（登录可选）。' },
       { title: '选择格式并保存', description: '查看返回的格式列表，选择 MP4 和想要的画质，开始下载。' }
     ],
     benefits: ['免费解析和下载公开 YouTube 视频', '支持 MP4，高清格式可用时可选', '无需安装软件，浏览器里直接用', '下载前就能看到可选格式和画质'],
     faqs: [
-      { question: 'YouTube视频下载是免费的吗？', answer: '是的，TubeSavely 的解析和下载都是免费的。解析链接和开始下载前需要登录账号。' },
-      { question: '怎么下载 YouTube 视频？', answer: '复制公开视频链接，在 TubeSavely 登录后粘贴提交，查看返回的格式列表，选择 MP4 格式保存即可。' },
+      { question: 'YouTube视频下载是免费的吗？', answer: '是的，TubeSavely 的解析和下载都是免费的，无需强制登录即可使用。' },
+      { question: '怎么下载 YouTube 视频？', answer: '复制公开视频链接，在 TubeSavely 中直接粘贴提交，查看返回的格式列表，选择 MP4 格式保存即可。' },
       { question: '能选画质和 MP4 格式吗？', answer: '可以。TubeSavely 会显示来源为该视频提供的格式和画质选项，MP4 通常都有；具体可选画质取决于视频和来源提供的格式。' },
-      { question: '需要安装软件吗？', answer: '不需要。TubeSavely 直接在浏览器里运行，粘贴链接、登录、下载即可，不用装桌面软件。' },
+      { question: '需要安装软件吗？', answer: '不需要。TubeSavely 直接在浏览器里运行，粘贴链接即可下载，不用装桌面软件。' },
       { question: '链接下载失败怎么办？', answer: '先确认链接是公开的、视频仍然可以观看。私有、年龄限制、地区限制或已删除的视频可能无法下载；来源平台的播放方式偶尔也会变化。' }
     ],
     relatedLinks: [{ label: 'Download YouTube Video', to: '/download-youtube-video' }]

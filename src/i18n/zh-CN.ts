@@ -7,7 +7,7 @@ export default {
   'Free online video downloader. Paste a link and save in your preferred format.': '免费在线视频下载工具，粘贴链接即可按你喜欢的格式保存。',
   'Open TubeSavely': '打开 TubeSavely',
   'View supported platforms': '查看支持的平台',
-  'Free to use. Sign in is required before parsing and downloading.': '免费使用。解析和下载前需要登录。',
+  'Free to use. Sign in is optional for parsing and downloading.': '免费使用，无需强制登录即可解析和下载。',
   'Related guides': '相关指南',
   'How to download': '如何下载',
   'Step {0}': '第 {0} 步',

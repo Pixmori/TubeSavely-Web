@@ -52,11 +52,6 @@ export const useVideoStore = defineStore('video', () => {
 
   const fetchVideoInfo = async (url: string) => {
     try {
-      if (!userStore.isLoggedIn) {
-        toastStore.showToast('Please login to download', 'error')
-        return
-      }
-
       isLoading.value = true
       error.value = ''
       videoInfo.value = null
@@ -69,7 +64,9 @@ export const useVideoStore = defineStore('video', () => {
           availableFormats.value = normalizeFormats(response.data.data.formats)
           videoInfo.value = { ...response.data.data, formats: availableFormats.value }
 
-          userStore.fetchProfile()
+          if (userStore.isLoggedIn) {
+            userStore.fetchProfile()
+          }
         }
       } else {
         error.value = response.data.msg || 'Unable to parse this video'
@@ -103,11 +100,6 @@ export const useVideoStore = defineStore('video', () => {
   }
 
   const downloadVideo = async (selectedFormat: VideoFormat) => {
-    if (!userStore.isLoggedIn) {
-      toastStore.showToast('Please login to download', 'error')
-      return
-    }
-
     if (!videoInfo.value?.url || !selectedFormat.url) return
 
     downloadController?.abort()
@@ -120,7 +112,43 @@ export const useVideoStore = defineStore('video', () => {
       downloadLoaded.value = 0
       downloadTotal.value = selectedFormat.filesize || 0
 
-      // Download uses a format from the user's parse result.
+      const fileName = (videoInfo.value?.title || 'video').replace(/[\\/:*?"<>|]/g, '_')
+      const extension = selectedFormat.ext || 'mp4'
+
+      // 优先使用解析出的直链由浏览器原生直下，避免服务端重复下载与带宽占用；
+      // 仅当音视频分离且需要带音频合并（acodec === 'none' 且非静音/纯视频模式）时，才回退服务端混流中转。
+      const needsServerMux =
+        format.value !== 'mute' &&
+        selectedFormat.vcodec &&
+        selectedFormat.vcodec !== 'none' &&
+        selectedFormat.acodec === 'none'
+
+      if (selectedFormat.url && selectedFormat.url.startsWith('http') && !needsServerMux) {
+        const link = document.createElement('a')
+        link.href = selectedFormat.url
+        link.target = '_blank'
+        link.rel = 'noopener noreferrer'
+        link.setAttribute('download', `${fileName}.${extension}`)
+        document.body.appendChild(link)
+        link.click()
+        link.remove()
+
+        downloadProgress.value = 100
+        downloadStatus.value = 'completed'
+        toastStore.showToast('Download started in browser', 'success')
+
+        setTimeout(() => {
+          if (downloadStatus.value === 'completed') {
+            downloadStatus.value = 'idle'
+            downloadProgress.value = 0
+            downloadLoaded.value = 0
+            downloadTotal.value = 0
+          }
+        }, 2500)
+        return
+      }
+
+      // 回退：音视频分离流或无直链时请求服务端混流下载
       const blob = await videoService.download(
         videoInfo.value.url,
         {
@@ -149,9 +177,6 @@ export const useVideoStore = defineStore('video', () => {
       if (downloadTotal.value === 0 && downloadLoaded.value > 0) {
         downloadTotal.value = downloadLoaded.value
       }
-
-      const fileName = (videoInfo.value?.title || 'video').replace(/[\\/:*?"<>|]/g, '_')
-      const extension = selectedFormat.ext || 'mp4'
 
       // 创建下载链接
       const url = window.URL.createObjectURL(blob)
