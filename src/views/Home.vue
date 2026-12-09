@@ -331,8 +331,6 @@
           </div>
         </div>
 
-        <ClientDownloads />
-
         <!-- SEO & Product Overview Sections -->
         <section class="mt-10 space-y-6 text-left">
           <div class="bg-white/40 dark:bg-gray-800/40 border border-white/20 dark:border-gray-700/30 rounded-2xl backdrop-blur-xl p-6 lg:p-8">
@@ -344,7 +342,7 @@
               </div>
               <div class="p-4 rounded-xl bg-white/50 dark:bg-gray-900/40 border border-gray-200/60 dark:border-gray-700/40">
                 <h3 class="font-semibold text-gray-800 dark:text-white mb-1">{{ t('2. Parse Available Formats') }}</h3>
-                <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('Click Parse to inspect every resolution, codec, and audio or muted format returned by the source.') }}</p>
+                <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('Sign in and click Parse to inspect every resolution, codec, and audio or muted format returned by the source.') }}</p>
               </div>
               <div class="p-4 rounded-xl bg-white/50 dark:bg-gray-900/40 border border-gray-200/60 dark:border-gray-700/40">
                 <h3 class="font-semibold text-gray-800 dark:text-white mb-1">{{ t('3. Save to Your Device') }}</h3>
@@ -427,6 +425,7 @@ import { Icon } from '@iconify/vue'
 import { homeFaqs } from '@/seo/landing'
 import { useVideoStore } from '../stores/video'
 import { useUserStore } from '../stores/user'
+import { useRouter } from 'vue-router'
 import type { VideoFormat } from '../types/video'
 import { isValidUrl, extractDouyinUrl } from '../utils/url'
 import { formatBytes } from '../utils/format'
@@ -436,10 +435,10 @@ import Navigation from '../components/layout/Navigation.vue'
 import BackgroundEffect from '../components/BackgroundEffect.vue'
 import Error from '../components/common/Error.vue'
 import Footer from '../components/layout/Footer.vue'
-import ClientDownloads from '../components/common/ClientDownloads.vue'
 
 const videoStore = useVideoStore()
 const userStore = useUserStore()
+const router = useRouter()
 
 // 添加格式化时长的函数
 const formatDuration = (duration: string) => {
@@ -515,7 +514,12 @@ const selectFormat = (format: VideoFormat) => {
   selectedFormat.value = format
 }
 
+// 修改 handleParse 方法
 const handleParse = async () => {
+  if (!userStore.isLoggedIn) {
+    await router.push({ path: '/login', query: { redirect: router.currentRoute.value.fullPath } })
+    return
+  }
   if (videoStore.videoUrl) {
 
     let url = videoStore.videoUrl
