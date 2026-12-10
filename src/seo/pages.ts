@@ -27,10 +27,17 @@ function pagePair(name: string, en: PageVersion, zh: PageVersion): SeoPage[] {
 export const seoPages: SeoPage[] = [
   ...pagePair('home', {
     path: '/', title: 'TubeSavely - Free Online Video Downloader',
-    description: 'Save supported public videos with TubeSavely. Sign in, paste a video link, and download in one of the available formats.',
+    description: 'Save supported public videos with TubeSavely. Parse links in your browser or download the app to save, compress, and convert videos.',
   }, {
     path: '/zh-CN', title: 'TubeSavely - 免费在线视频下载',
-    description: '使用 TubeSavely 免费在线下载公开视频，支持 YouTube、TikTok、Instagram 等热门平台。粘贴链接即可解析并选择 MP4 或高清画质保存。',
+    description: '使用 TubeSavely 免费在线下载公开视频，支持 YouTube、TikTok、Instagram 等平台，并提供客户端支持视频下载、压缩与格式转换。',
+  }),
+  ...pagePair('download', {
+    path: '/download', title: 'Download TubeSavely App - Video Downloader & Converter',
+    description: 'Download TubeSavely for Android, iOS, Windows, macOS, and Linux to save public videos and compress or convert video formats locally.',
+  }, {
+    path: '/zh-CN/download', title: '下载 TubeSavely 客户端 - 视频下载、压缩与格式转换 | TubeSavely',
+    description: '下载 TubeSavely 移动端与桌面客户端，支持 Android、iOS、Windows、macOS 和 Linux，提供公开视频下载、视频压缩与格式转换功能。',
   }),
   ...pagePair('platforms', {
     path: '/platforms', title: 'Supported Video Download Platforms | TubeSavely',
@@ -76,7 +83,7 @@ export const seoPages: SeoPage[] = [
   }),
   ...pagePair('youtube-video-downloader', {
     path: '/youtube-video-downloader', platform: 'youtube', title: 'YouTube Video Downloader - Free Online | TubeSavely',
-    description: 'Download supported YouTube videos for free with TubeSavely. Sign in, paste a public video link, and choose an available format.',
+    description: 'Download supported YouTube videos for free with TubeSavely. Paste a public video link, inspect available formats, and save MP4 or HD.',
   }, {
     path: '/youtube-shipin-xiazai', platform: 'youtube-zh', title: 'YouTube视频下载 - 免费在线下载 | TubeSavely',
     description: '免费在线下载 YouTube 视频，粘贴公开视频链接，登录后选择可用格式保存。无需安装软件，支持 MP4。',
@@ -98,7 +105,7 @@ export const seoPages: SeoPage[] = [
   ...pagePair('download-youtube-video', {
     path: '/download-youtube-video', platform: 'download-youtube-video',
     title: 'Download YouTube Video - Online MP4 Downloader | TubeSavely',
-    description: 'Download YouTube videos for free with TubeSavely. Paste a public YouTube link, sign in, and choose an available MP4 format.',
+    description: 'Download YouTube videos for free with TubeSavely. Paste a public YouTube link and choose an available MP4 or HD format.',
   }, {
     path: '/zh-CN/download-youtube-video', platform: 'youtube-mp4-zh', title: '下载 YouTube 视频为 MP4 | TubeSavely', indexable: false,
     description: '在浏览器中将支持的 YouTube 视频下载为 MP4。查看可用的清晰度和格式，无需安装软件。',

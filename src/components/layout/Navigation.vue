@@ -186,11 +186,10 @@ const themeStore = useThemeStore()
 const showPlatform = ref(false)
 const isMobileMenuOpen = ref(false)
 
-const navItems = [
+const navItems: { name: string; path: string; hash?: string; icon: string }[] = [
   {
     name: 'Download App',
-    path: '/',
-    hash: '#client-downloads',
+    path: '/download',
     icon: 'ri:download-cloud-line'
   },
   {
