@@ -17,7 +17,7 @@
               {{ page.ctaSecondary ?? t('View supported platforms') }}
             </router-link>
           </div>
-          <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">{{ page.signInNote ?? t('Free to use. Sign in is required before parsing and downloading.') }}</p>
+          <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">{{ page.signInNote ?? t('Free to use. Sign in is optional for parsing and downloading.') }}</p>
           <p v-if="page.relatedLinks?.length" class="mt-3 text-sm text-gray-500 dark:text-gray-400">
             {{ page.relatedHeading ?? t('Related guides') }}:
             <template v-for="(link, index) in page.relatedLinks" :key="link.to">
