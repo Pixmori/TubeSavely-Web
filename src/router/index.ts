@@ -7,6 +7,7 @@ import { locale, localizedPath, routeLocale } from '@/i18n'
 
 const publicViews = {
   'home': Home,
+  'download': () => import('../views/Download.vue'),
   'about': () => import('../views/About.vue'),
   'contact': () => import('../views/Contact.vue'),
   'terms': () => import('../views/Terms.vue'),

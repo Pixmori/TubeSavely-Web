@@ -55,7 +55,9 @@ it('emits WebApplication and FAQPage schema on home and BreadcrumbList on landin
   const graph = homeScripts.find(schema => Array.isArray(schema['@graph']))?.['@graph'] ?? []
   expect(graph.some((node: { '@type': string }) => node['@type'] === 'WebSite')).toBe(true)
   expect(graph.some((node: { '@type': string }) => node['@type'] === 'WebApplication')).toBe(true)
-  expect(homeScripts.some(schema => schema['@type'] === 'FAQPage' && schema.mainEntity.length === 3)).toBe(true)
+  expect(graph.some((node: { '@type': string }) => node['@type'] === 'SoftwareApplication')).toBe(true)
+  expect(graph.some((node: { '@type': string }) => node['@type'] === 'MobileApplication')).toBe(true)
+  expect(homeScripts.some(schema => schema['@type'] === 'FAQPage' && schema.mainEntity.length === 5)).toBe(true)
 
   const zhHome = getSeoPage('/zh-CN')!
   const zhHomeFaq = seoTags(zhHome)
@@ -63,6 +65,21 @@ it('emits WebApplication and FAQPage schema on home and BreadcrumbList on landin
     .map(tag => JSON.parse(tag.text!))
     .find(schema => schema['@type'] === 'FAQPage')
   expect(zhHomeFaq?.mainEntity[0].name).toContain('免费')
+
+  const download = getSeoPage('/download')!
+  const downloadScripts = seoTags(download).filter(tag => tag.name === 'script').map(tag => JSON.parse(tag.text!))
+  const downloadGraph = downloadScripts.find(schema => Array.isArray(schema['@graph']))?.['@graph'] ?? []
+  expect(downloadGraph.some((node: { '@type': string }) => node['@type'] === 'SoftwareApplication')).toBe(true)
+  expect(downloadGraph.some((node: { '@type': string }) => node['@type'] === 'MobileApplication')).toBe(true)
+  expect(downloadScripts.some(schema => schema['@type'] === 'BreadcrumbList')).toBe(true)
+  expect(downloadScripts.some(schema => schema['@type'] === 'FAQPage' && schema.mainEntity.length === 5)).toBe(true)
+
+  const zhDownload = getSeoPage('/zh-CN/download')!
+  const zhDownloadFaq = seoTags(zhDownload)
+    .filter(tag => tag.name === 'script')
+    .map(tag => JSON.parse(tag.text!))
+    .find(schema => schema['@type'] === 'FAQPage')
+  expect(zhDownloadFaq?.mainEntity[0].name).toContain('支持哪些平台')
 
   const landing = getSeoPage('/video-downloader-no-watermark')!
   const scripts = seoTags(landing).filter(tag => tag.name === 'script').map(tag => JSON.parse(tag.text!))

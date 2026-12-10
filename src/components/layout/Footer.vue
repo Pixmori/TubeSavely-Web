@@ -1,6 +1,7 @@
 <template>
   <footer class="relative z-10 w-full py-6 px-4 text-center text-sm text-gray-500 dark:text-gray-400">
     <nav class="mb-3 flex flex-wrap justify-center gap-x-5 gap-y-2" :aria-label="t('Video Downloaders')">
+      <router-link :to="localizedPath('/download')" class="hover:text-[#f32b2b] transition-colors">{{ t('Download App') }}</router-link>
       <router-link :to="localizedPath('/platforms')" class="hover:text-[#f32b2b] transition-colors">{{ t('Supported Platforms') }}</router-link>
       <router-link :to="localizedPath('/youtube-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('YouTube Video Downloader') }}</router-link>
       <router-link :to="localizedPath('/tiktok-no-watermark')" class="hover:text-[#f32b2b] transition-colors">{{ t('TikTok No Watermark Downloader') }}</router-link>

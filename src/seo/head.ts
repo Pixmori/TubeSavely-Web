@@ -1,8 +1,45 @@
 import zhCN from '@/i18n/zh-CN'
-import { homeFaqs, landingPages } from '@/seo/landing'
+import { downloadFaqs, homeFaqs, landingPages } from '@/seo/landing'
 import { getIndexAlternates, siteOrigin, type SeoPage } from '@/seo/pages'
 
 const zhMessages: Readonly<Partial<Record<string, string>>> = zhCN
+const releasesLatestUrl = 'https://github.com/Pixmori/TubeSavely/releases/latest'
+
+function localizeFaqs(faqs: { question: string; answer: string }[], locale: SeoPage['locale']) {
+  if (locale !== 'zh-CN') return faqs
+  return faqs.map(({ question, answer }) => ({
+    question: zhMessages[question] ?? question,
+    answer: zhMessages[answer] ?? answer,
+  }))
+}
+
+function createClientSchemas(description: string, downloadPageUrl: string) {
+  const featureList = ['Video Downloading', 'Video Compression', 'Video Format Conversion']
+  return [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'TubeSavely Desktop',
+      operatingSystem: 'Windows, macOS, Linux',
+      applicationCategory: 'MultimediaApplication',
+      featureList,
+      downloadUrl: releasesLatestUrl,
+      installUrl: downloadPageUrl,
+      description,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+    {
+      '@type': 'MobileApplication',
+      name: 'TubeSavely Mobile',
+      operatingSystem: 'Android, iOS',
+      applicationCategory: 'MultimediaApplication',
+      featureList,
+      downloadUrl: releasesLatestUrl,
+      installUrl: downloadPageUrl,
+      description,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  ]
+}
 
 function createFaqSchema(faqs: { question: string; answer: string }[]) {
   return {
@@ -76,6 +113,7 @@ export function seoTags(page?: SeoPage): SeoTag[] {
     }
     tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(breadcrumbSchema) })
   } else if (page.name === 'home') {
+    const downloadUrl = new URL(page.locale === 'zh-CN' ? '/zh-CN/download' : '/download', siteOrigin).href
     const appSchema = {
       '@context': 'https://schema.org',
       '@graph': [
@@ -94,19 +132,34 @@ export function seoTags(page?: SeoPage): SeoTag[] {
           description: page.description,
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         },
+        ...createClientSchemas(page.description, downloadUrl),
       ],
     }
     tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(appSchema) })
-    const localizedHomeFaqs = page.locale === 'zh-CN'
-      ? homeFaqs.map(({ question, answer }) => ({
-        question: zhMessages[question] ?? question,
-        answer: zhMessages[answer] ?? answer,
-      }))
-      : homeFaqs
     tags.push({
       name: 'script',
       attributes: { type: 'application/ld+json' },
-      text: JSON.stringify(createFaqSchema(localizedHomeFaqs)),
+      text: JSON.stringify(createFaqSchema(localizeFaqs(homeFaqs, page.locale))),
+    })
+  } else if (page.name === 'download') {
+    const appSchema = {
+      '@context': 'https://schema.org',
+      '@graph': createClientSchemas(page.description, url),
+    }
+    tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(appSchema) })
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'TubeSavely', item: new URL(page.locale === 'zh-CN' ? '/zh-CN' : '/', siteOrigin).href },
+        { '@type': 'ListItem', position: 2, name: page.locale === 'zh-CN' ? '下载客户端' : 'Download App', item: url },
+      ],
+    }
+    tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(breadcrumbSchema) })
+    tags.push({
+      name: 'script',
+      attributes: { type: 'application/ld+json' },
+      text: JSON.stringify(createFaqSchema(localizeFaqs(downloadFaqs, page.locale))),
     })
   } else if (page.name === 'platforms') {
     const breadcrumbSchema = {
