@@ -5,7 +5,8 @@
       <h2 id="client-downloads-title" class="text-xl font-bold text-gray-800 dark:text-white">
         {{ t('Download TubeSavely') }}
       </h2>
-      <a :href="releasesUrl" class="text-sm font-medium text-red-700 hover:underline dark:text-red-300">
+      <a :href="releasesUrl" target="_blank" rel="noopener noreferrer"
+        class="text-sm font-medium text-red-700 hover:underline dark:text-red-300">
         {{ t('All releases on GitHub') }}
       </a>
     </div>

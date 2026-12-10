@@ -344,7 +344,7 @@
               </div>
               <div class="p-4 rounded-xl bg-white/50 dark:bg-gray-900/40 border border-gray-200/60 dark:border-gray-700/40">
                 <h3 class="font-semibold text-gray-800 dark:text-white mb-1">{{ t('2. Parse Available Formats') }}</h3>
-                <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('Sign in and click Parse to inspect every resolution, codec, and audio or muted format returned by the source.') }}</p>
+                <p class="text-sm text-gray-600 dark:text-gray-300">{{ t('Click Parse to inspect every resolution, codec, and audio or muted format returned by the source.') }}</p>
               </div>
               <div class="p-4 rounded-xl bg-white/50 dark:bg-gray-900/40 border border-gray-200/60 dark:border-gray-700/40">
                 <h3 class="font-semibold text-gray-800 dark:text-white mb-1">{{ t('3. Save to Your Device') }}</h3>
