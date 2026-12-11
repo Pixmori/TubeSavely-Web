@@ -162,6 +162,51 @@ export const useVideoStore = defineStore('video', () => {
         /\.m3u8($|\?)/i.test(directHttpUrl || '') ||
         /(xiaohongshu\.com|xhslink\.com|rednote\.com|bilibili\.com|kuaishou\.com)/i.test(pageUrl)
 
+      // Tencent CDN sends Access-Control-Allow-Origin: *, so fetch the MP4
+      // straight from the browser (fast on China networks; the server's
+      // overseas egress stalls on Tencent media). Opening the URL in a tab
+      // only plays it instead of saving a file.
+      if (directHttpUrl && /v\.qq\.com/i.test(pageUrl)) {
+        try {
+          downloadStatus.value = 'downloading'
+          const resp = await fetch(directHttpUrl, { signal: controller.signal })
+          if (!resp.ok || !resp.body) throw new Error(`HTTP ${resp.status}`)
+          const total = Number(resp.headers.get('content-length')) || selectedFormat.filesize || 0
+          downloadTotal.value = total
+          const reader = resp.body.getReader()
+          const chunks: BlobPart[] = []
+          let loaded = 0
+          for (;;) {
+            const { done, value } = await reader.read()
+            if (done) break
+            chunks.push(value)
+            loaded += value.length
+            downloadLoaded.value = loaded
+            if (total > 0) downloadProgress.value = Math.min(99, Math.round((loaded * 100) / total))
+          }
+          const blob = new Blob(chunks, { type: 'video/mp4' })
+          const objectUrl = URL.createObjectURL(blob)
+          const link = document.createElement('a')
+          link.href = objectUrl
+          link.download = `${fileName}.${extension}`
+          document.body.appendChild(link)
+          link.click()
+          link.remove()
+          setTimeout(() => URL.revokeObjectURL(objectUrl), 60000)
+          downloadProgress.value = 100
+          downloadStatus.value = 'completed'
+          toastStore.showToast('Download completed successfully!', 'success')
+          scheduleStatusReset('completed', 2500)
+          return
+        } catch (err) {
+          if ((err as Error)?.name === 'AbortError') throw err
+          // fall through to server download
+          downloadStatus.value = 'preparing'
+          downloadProgress.value = 0
+          downloadLoaded.value = 0
+        }
+      }
+
       if (directHttpUrl && !needsServerDownload) {
         const link = document.createElement('a')
         link.href = directHttpUrl

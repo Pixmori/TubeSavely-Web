@@ -56,6 +56,7 @@ function formatLabel(format: VideoFormat): string {
   const codec = codecFamily(format.vcodec)
   if (codec !== 'none' && codec !== 'h264') parts.push(codec.toUpperCase())
   parts.push(format.ext.toUpperCase())
+  if ((format.format_note || '').includes('试看')) parts.push('试看')
   return parts.join(' ')
 }
 
