@@ -36,7 +36,9 @@ export const createVideoService = (api: AxiosInstance) => ({
       { url, ...options },
       {
         responseType: 'blob',
-        timeout: 300000,
+        // No timeout: large files over slow cross-border links legitimately
+        // take longer than 5 minutes; the user can cancel manually.
+        timeout: 0,
         signal,
         onDownloadProgress: (progressEvent) => {
           if (onProgress) {
