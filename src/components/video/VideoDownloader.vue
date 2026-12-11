@@ -526,12 +526,12 @@ const filteredFormats = computed(() => {
   if (!videoStore.videoInfo?.formats) return []
 
   const mode = videoStore.format as 'auto' | 'audio' | 'mute'
-  const candidates = videoStore.videoInfo.formats.filter(format => {
+  const pick = (allowHls: boolean) => videoStore.videoInfo!.formats.filter(format => {
     if (mode === 'auto') {
       return format.vcodec !== 'none' &&
         format.ext === 'mp4' &&
         !!format.url &&
-        !format.url.includes('.m3u8')
+        (allowHls || !format.url.includes('.m3u8'))
     } else if (mode === 'audio') {
       return format.acodec !== 'none' &&
         format.vcodec === 'none' &&
@@ -540,10 +540,14 @@ const filteredFormats = computed(() => {
       return format.vcodec !== 'none' &&
         format.acodec === 'none' &&
         !!format.url &&
-        !format.url.includes('.m3u8')
+        (allowHls || !format.url.includes('.m3u8'))
     }
     return false
   })
+  // HLS-only platforms (e.g. Tencent Video) have no direct mp4 formats;
+  // hiding .m3u8 unconditionally left them with an empty format list.
+  let candidates = pick(false)
+  if (!candidates.length) candidates = pick(true)
 
   return deduplicateFormatsForMode(candidates, mode)
     .sort((a, b) => {
