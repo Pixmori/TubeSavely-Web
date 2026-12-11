@@ -1,7 +1,18 @@
 import assert from 'node:assert/strict'
+import { execSync } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createServer } from 'vite'
+
+function resolveLastMod() {
+  try {
+    const commitDate = execSync('git log -1 --format=%cs', { encoding: 'utf8' }).trim()
+    if (/^\d{4}-\d{2}-\d{2}$/.test(commitDate)) return commitDate
+  } catch {
+    // Fallback when git metadata is unavailable in the build environment.
+  }
+  return new Date().toISOString().slice(0, 10)
+}
 
 const dist = path.resolve('dist')
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
@@ -33,7 +44,7 @@ try {
   const { getIndexAlternates, renderPage, seoPages, seoTags, siteOrigin } = await server.ssrLoadModule('/src/seo/render.ts')
   assert.equal(new Set(seoPages.map(page => page.path)).size, seoPages.length)
   const pagesByPath = new Map(seoPages.map(page => [page.path, page]))
-  const lastmod = new Date().toISOString().slice(0, 10)
+  const lastmod = resolveLastMod()
   const sitemap = []
 
   for (const page of seoPages) {
@@ -65,7 +76,7 @@ try {
 
   await writeFile(path.join(dist, 'app-shell.html'), pageHtml('en', seoTags()))
   const notFound = await renderPage('/__not-found__')
-  await writeFile(path.join(dist, '404.html'), pageHtml('en', seoTags(), notFound))
+  await writeFile(path.join(dist, '404.html'), pageHtml('en', seoTags(undefined, { title: '404 - Page Not Found | TubeSavely' }), notFound))
   process.stdout.write(`Prerendered ${seoPages.length} public pages, ${sitemap.length} listed in the sitemap\n`)
 } finally {
   await server.close()
