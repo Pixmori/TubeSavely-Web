@@ -5,7 +5,17 @@
     <div class="relative flex flex-col items-center min-h-screen max-w-4xl mx-auto px-4 py-16">
       <Navigation />
 
-      <div class="w-full backdrop-blur-xl bg-white/50 dark:bg-gray-800/50 border border-white/20 dark:border-gray-700/30 rounded-2xl p-6 sm:p-8 shadow-lg mt-5 space-y-10">
+      <nav aria-label="Breadcrumb" class="w-full mt-5 text-sm text-gray-500 dark:text-gray-400">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li>
+            <router-link :to="localizedPath('/')" class="hover:text-[#f32b2b] transition-colors">TubeSavely</router-link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-gray-800 dark:text-gray-200 font-medium">{{ t('Download App') }}</li>
+        </ol>
+      </nav>
+
+      <div class="w-full backdrop-blur-xl bg-white/50 dark:bg-gray-800/50 border border-white/20 dark:border-gray-700/30 rounded-2xl p-6 sm:p-8 shadow-lg mt-4 space-y-10">
         <!-- Header -->
         <div class="flex flex-col gap-5 border-b border-gray-200/60 dark:border-gray-700/40 pb-8">
           <div class="flex items-start gap-4">

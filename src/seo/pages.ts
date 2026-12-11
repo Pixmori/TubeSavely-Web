@@ -36,15 +36,15 @@ export const seoPages: SeoPage[] = [
     path: '/download', title: 'Download TubeSavely App - Video Downloader & Converter',
     description: 'Download TubeSavely for Android, iOS, Windows, macOS, and Linux to save public videos and compress or convert video formats locally.',
   }, {
-    path: '/zh-CN/download', title: '下载 TubeSavely 客户端 - 视频下载、压缩与格式转换 | TubeSavely',
+    path: '/zh-CN/download', title: '下载 TubeSavely 客户端 - 视频下载、压缩与格式转换',
     description: '下载 TubeSavely 移动端与桌面客户端，支持 Android、iOS、Windows、macOS 和 Linux，提供公开视频下载、视频压缩与格式转换功能。',
   }),
   ...pagePair('platforms', {
     path: '/platforms', title: 'Supported Video Download Platforms | TubeSavely',
-    description: 'Browse the video platforms supported by TubeSavely and find download guides for YouTube, TikTok, and Instagram.',
+    description: 'Browse video platforms supported by TubeSavely, including guides for YouTube, TikTok, Instagram, X/Twitter, Facebook, Bilibili, Douyin, and Xiaohongshu.',
   }, {
     path: '/zh-CN/platforms', title: '支持的视频下载平台 | TubeSavely',
-    description: '查看 TubeSavely 支持的平台，了解如何下载 YouTube、TikTok 和 Instagram 等平台的公开视频。',
+    description: '查看 TubeSavely 支持的平台，获取 YouTube、TikTok、Instagram、X/Twitter、Facebook、Bilibili、抖音与小红书公开视频下载指南。',
   }),
   ...pagePair('about', {
     path: '/about', title: 'About TubeSavely | Video Downloader',
@@ -86,14 +86,14 @@ export const seoPages: SeoPage[] = [
     description: 'Download supported YouTube videos for free with TubeSavely. Paste a public video link, inspect available formats, and save MP4 or HD.',
   }, {
     path: '/youtube-shipin-xiazai', platform: 'youtube-zh', title: 'YouTube视频下载 - 免费在线下载 | TubeSavely',
-    description: '免费在线下载 YouTube 视频，粘贴公开视频链接，登录后选择可用格式保存。无需安装软件，支持 MP4。',
+    description: '免费在线下载 YouTube 视频，粘贴公开视频链接即可选择可用格式保存。无需安装软件，支持 MP4。',
   }),
   ...pagePair('tiktok-video-downloader', {
     path: '/tiktok-video-downloader', platform: 'tiktok', title: 'TikTok Video Downloader - Free Online | TubeSavely',
     description: 'Download supported TikTok videos for free with TubeSavely. Paste a public video link, review available formats, and save your video.',
   }, {
     path: '/zh-CN/tiktok-video-downloader', platform: 'tiktok-zh', title: 'TikTok 视频下载 - 免费在线工具 | TubeSavely',
-    description: '粘贴公开的 TikTok 视频链接，登录 TubeSavely 后查看可用格式并保存视频。',
+    description: '粘贴公开的 TikTok 视频链接，即可在 TubeSavely 查看可用格式并保存视频。',
   }),
   ...pagePair('instagram-video-downloader', {
     path: '/instagram-video-downloader', platform: 'instagram', title: 'Instagram Video Downloader Without Watermark | TubeSavely',

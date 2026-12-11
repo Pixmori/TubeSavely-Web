@@ -5,14 +5,14 @@
       :aria-label="t('Language')"
       :aria-expanded="isOpen"
       aria-haspopup="menu"
-      class="inline-flex items-center gap-1.5 rounded-full border border-gray-200/80 bg-white/70 px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm backdrop-blur-md transition-all duration-200 hover:border-[#f32b2b]/40 hover:bg-white hover:text-[#f32b2b] focus:outline-none focus:ring-2 focus:ring-[#f32b2b]/30 dark:border-gray-700/70 dark:bg-gray-800/70 dark:text-gray-200 dark:hover:border-[#f32b2b]/50 dark:hover:bg-gray-800 dark:hover:text-[#f32b2b] cursor-pointer"
+      class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-100/70 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#f32b2b]/25 dark:text-gray-300 dark:hover:bg-gray-800/70 dark:hover:text-white cursor-pointer"
       @click="isOpen = !isOpen"
     >
-      <Icon icon="ri:global-line" class="h-4 w-4 text-[#f32b2b]" />
-      <span>{{ currentLabel }}</span>
+      <Icon icon="ri:global-line" class="h-4 w-4 opacity-75" />
+      <span>{{ currentShortLabel }}</span>
       <Icon
         :icon="isOpen ? 'ri:arrow-up-s-line' : 'ri:arrow-down-s-line'"
-        class="h-4 w-4 opacity-60 transition-transform"
+        class="h-3.5 w-3.5 opacity-50 transition-transform"
       />
     </button>
 
@@ -27,7 +27,7 @@
       <div
         v-if="isOpen"
         role="menu"
-        class="absolute right-0 z-50 mt-2 w-36 origin-top-right rounded-xl border border-gray-200/70 bg-white/90 p-1 shadow-xl backdrop-blur-xl focus:outline-none dark:border-gray-700/60 dark:bg-gray-900/90"
+        class="absolute right-0 z-50 mt-1.5 w-32 origin-top-right rounded-lg border border-gray-200/70 bg-white/95 p-1 shadow-lg backdrop-blur-xl focus:outline-none dark:border-gray-700/60 dark:bg-gray-900/95"
       >
         <template v-for="option in languageOptions" :key="option.value">
           <RouterLink
@@ -40,7 +40,7 @@
             @click="selectLanguage(option.value)"
           >
             <span>{{ option.label }}</span>
-            <Icon v-if="locale === option.value" icon="ri:check-line" class="h-4 w-4 text-[#f32b2b]" />
+            <Icon v-if="locale === option.value" icon="ri:check-line" class="h-3.5 w-3.5 text-[#f32b2b]" />
           </RouterLink>
           <button
             v-else
@@ -51,7 +51,7 @@
             @click="selectLanguage(option.value)"
           >
             <span>{{ option.label }}</span>
-            <Icon v-if="locale === option.value" icon="ri:check-line" class="h-4 w-4 text-[#f32b2b]" />
+            <Icon v-if="locale === option.value" icon="ri:check-line" class="h-3.5 w-3.5 text-[#f32b2b]" />
           </button>
         </template>
       </div>
@@ -66,17 +66,17 @@ import { Icon } from '@iconify/vue'
 import { locale, t } from '@/i18n'
 import { getSeoPage, type Locale } from '@/seo/pages'
 
-const languageOptions: { value: Locale; label: string }[] = [
-  { value: 'en', label: 'English' },
-  { value: 'zh-CN', label: '简体中文' },
+const languageOptions: { value: Locale; label: string; shortLabel: string }[] = [
+  { value: 'en', label: 'English', shortLabel: 'EN' },
+  { value: 'zh-CN', label: '简体中文', shortLabel: '中文' },
 ]
 
 const route = useRoute()
 const isOpen = ref(false)
 const menuRef = ref<HTMLElement | null>(null)
 
-const currentLabel = computed(() => {
-  return languageOptions.find(option => option.value === locale.value)?.label ?? 'English'
+const currentShortLabel = computed(() => {
+  return languageOptions.find(option => option.value === locale.value)?.shortLabel ?? 'EN'
 })
 
 const alternatePathFor = (targetLocale: Locale): string | undefined => {
@@ -90,7 +90,7 @@ const selectLanguage = (targetLocale: Locale) => {
 }
 
 const itemClass = (targetLocale: Locale) => [
-  'flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors cursor-pointer',
+  'flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors cursor-pointer',
   locale.value === targetLocale
     ? 'bg-[#f32b2b]/10 font-medium text-[#f32b2b]'
     : 'text-gray-700 hover:bg-gray-100/80 hover:text-gray-900 dark:text-gray-200 dark:hover:bg-gray-800/80 dark:hover:text-white',

@@ -5,19 +5,35 @@
       <Navigation />
 
       <main class="w-full mt-5 space-y-10">
-        <section class="rounded-2xl border border-white/20 dark:border-gray-700/30 bg-white/60 dark:bg-gray-800/60 p-8 lg:p-12 shadow-lg">
+        <nav aria-label="Breadcrumb" class="text-sm text-gray-500 dark:text-gray-400">
+          <ol class="flex flex-wrap items-center gap-1.5">
+            <li>
+              <router-link :to="localizedPath('/')" class="hover:text-[#f32b2b] transition-colors">TubeSavely</router-link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <router-link :to="localizedPath('/platforms')" class="hover:text-[#f32b2b] transition-colors">{{ t('Supported Platforms') }}</router-link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-gray-800 dark:text-gray-200 font-medium">{{ page.heading }}</li>
+          </ol>
+        </nav>
+
+        <section class="rounded-2xl border border-white/20 dark:border-gray-700/30 bg-white/60 dark:bg-gray-800/60 p-6 sm:p-8 lg:p-10 shadow-lg">
           <p class="text-sm font-semibold uppercase tracking-wider text-[#f32b2b] mb-3">{{ page.eyebrow ?? t('Free online video downloader') }}</p>
-          <h1 class="text-3xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-5">{{ page.heading }}</h1>
-          <p class="text-lg leading-relaxed text-gray-600 dark:text-gray-300 max-w-3xl">{{ page.intro }}</p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <router-link :to="localizedPath('/')" class="inline-flex items-center rounded-lg bg-[#f32b2b] px-6 py-3 font-semibold text-white hover:bg-[#df2424] transition-colors">
-              {{ page.ctaPrimary ?? t('Open TubeSavely') }}
-            </router-link>
-            <router-link :to="localizedPath('/platforms')" class="inline-flex items-center rounded-lg border border-gray-300 dark:border-gray-600 px-6 py-3 font-semibold text-gray-700 dark:text-gray-200 hover:border-[#f32b2b] transition-colors">
+          <h1 class="text-3xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">{{ page.heading }}</h1>
+          <p class="text-base sm:text-lg leading-relaxed text-gray-600 dark:text-gray-300 max-w-3xl">{{ page.intro }}</p>
+
+          <div class="mt-6">
+            <VideoDownloader :show-terms="false" />
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <p class="text-sm text-gray-500 dark:text-gray-400">{{ page.signInNote ?? t('Free to use. Sign in is optional for parsing and downloading.') }}</p>
+            <router-link :to="localizedPath('/platforms')" class="text-sm font-semibold text-[#f32b2b] hover:underline">
               {{ page.ctaSecondary ?? t('View supported platforms') }}
             </router-link>
           </div>
-          <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">{{ page.signInNote ?? t('Free to use. Sign in is optional for parsing and downloading.') }}</p>
           <p v-if="page.relatedLinks?.length" class="mt-3 text-sm text-gray-500 dark:text-gray-400">
             {{ page.relatedHeading ?? t('Related guides') }}:
             <template v-for="(link, index) in page.relatedLinks" :key="link.to">
@@ -76,6 +92,7 @@ import { landingPages } from '@/seo/landing'
 import Navigation from '../components/layout/Navigation.vue'
 import BackgroundEffect from '../components/BackgroundEffect.vue'
 import Footer from '../components/layout/Footer.vue'
+import VideoDownloader from '../components/video/VideoDownloader.vue'
 
 const route = useRoute()
 const page = computed(() => landingPages[String(route.meta.platform)])

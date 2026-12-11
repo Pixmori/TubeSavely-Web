@@ -13,7 +13,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
 [![Website](https://img.shields.io/badge/Demo-Vercel-black?logo=vercel)](https://tubesavely.com)
-[![Stars](https://img.shields.io/github/stars/Pixmori/TubeSavely-Vue?style=social)](https://github.com/Pixmori/TubeSavely-Vue)
+[![Stars](https://img.shields.io/github/stars/Pixmori/TubeSavely-Web?style=social)](https://github.com/Pixmori/TubeSavely-Web)
 
 </div>
 
@@ -30,8 +30,8 @@ TubeSavely 是一套完整的跨平台音视频解析与下载解决方案，由
 | 项目 / 客户端 | 技术栈 | 职责与定位 | 仓库地址 | 在线体验 / 交付物 |
 | :--- | :--- | :--- | :--- | :--- |
 | **TubeSavely** | Flutter 3 + Dart | iOS / Android / Windows / macOS / Linux 客户端，提供原生交互与桌面端视频转换/压缩 | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely-02569B?logo=flutter)](https://github.com/Pixmori/TubeSavely) | [Releases 下载](https://github.com/Pixmori/TubeSavely/releases) |
-| **TubeSavely-Web** (当前仓库) | Vue 3 + TypeScript + Vite | 现代化响应式 Web 端，无须安装即开即用，支持在线解析、格式筛选与下载 | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely--Web-4FC08D?logo=vuedotjs)](https://github.com/Pixmori/TubeSavely-Vue) | [访问 Web 演示站](https://tubesavely.com) |
-| **TubeSavely-Backend** | Python 3 + FastAPI + yt-dlp | 核心音视频解析引擎、任务队列、多平台提取、支付积分与下载分发 API | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely--Backend-3776AB?logo=python)](https://github.com/Pixmori/TubeSavely-Server) | [Swagger API 文档](https://tubesavely-server.vercel.app/docs) |
+| **TubeSavely-Web** (当前仓库) | Vue 3 + TypeScript + Vite | 现代化响应式 Web 端，无须安装即开即用，支持在线解析、格式筛选与下载 | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely--Web-4FC08D?logo=vuedotjs)](https://github.com/Pixmori/TubeSavely-Web) | [访问 Web 演示站](https://tubesavely.com) |
+| **TubeSavely-Backend** | Python 3 + FastAPI + yt-dlp | 核心音视频解析引擎、任务队列、多平台提取、支付积分与下载分发 API | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely--Backend-3776AB?logo=python)](https://github.com/Pixmori/TubeSavely-Backend) | [Swagger API 文档](https://tubesavely-server.vercel.app/docs) |
 
 ---
 
@@ -62,12 +62,12 @@ TubeSavely 是一套完整的跨平台音视频解析与下载解决方案，由
 ### 🛠️ 前置条件
 - Node.js 20.x 或更高版本
 - pnpm 8.x 或更高版本
-- 可访问的 [TubeSavely-Backend](https://github.com/Pixmori/TubeSavely-Server) 后端 API
+- 可访问的 [TubeSavely-Backend](https://github.com/Pixmori/TubeSavely-Backend) 后端 API
 
 ### 💻 本地运行
 ```bash
 # 1. 克隆项目仓库
-git clone https://github.com/Pixmori/TubeSavely-Vue.git TubeSavely-Web
+git clone https://github.com/Pixmori/TubeSavely-Web.git TubeSavely-Web
 cd TubeSavely-Web
 
 # 2. 安装项目依赖

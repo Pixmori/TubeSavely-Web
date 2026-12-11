@@ -6,6 +6,11 @@
       <router-link :to="localizedPath('/youtube-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('YouTube Video Downloader') }}</router-link>
       <router-link :to="localizedPath('/tiktok-no-watermark')" class="hover:text-[#f32b2b] transition-colors">{{ t('TikTok No Watermark Downloader') }}</router-link>
       <router-link :to="localizedPath('/instagram-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Instagram Video Downloader') }}</router-link>
+      <router-link :to="localizedPath('/twitter-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Twitter / X Video Downloader') }}</router-link>
+      <router-link :to="localizedPath('/facebook-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Facebook Video Downloader') }}</router-link>
+      <router-link :to="localizedPath('/bilibili-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Bilibili Video Downloader') }}</router-link>
+      <router-link :to="localizedPath('/douyin-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Douyin Video Downloader') }}</router-link>
+      <router-link :to="localizedPath('/xiaohongshu-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Xiaohongshu Video Downloader') }}</router-link>
       <router-link :to="localizedPath('/video-downloader-no-watermark')" class="hover:text-[#f32b2b] transition-colors">{{ t('Video Downloader No Watermark') }}</router-link>
       <router-link :to="localizedPath('/tiktok-video-download-no-watermark')" class="hover:text-[#f32b2b] transition-colors">{{ t('TikTok Video Download No Watermark') }}</router-link>
     </nav>
@@ -14,7 +19,7 @@
       <router-link :to="localizedPath('/terms')" class="hover:text-[#f32b2b] transition-colors">{{ t('Terms') }}</router-link>
       <router-link :to="localizedPath('/privacy')" class="hover:text-[#f32b2b] transition-colors">{{ t('Privacy') }}</router-link>
       <router-link :to="localizedPath('/data-deletion')" class="hover:text-[#f32b2b] transition-colors">{{ t('Data Deletion') }}</router-link>
-      <a href="https://github.com/Pixmori" target="_blank" rel="noopener noreferrer" class="hover:text-[#f32b2b] transition-colors">{{ t('Ecosystem') }}</a>
+      <a href="https://github.com/Pixmori/TubeSavely-Web" target="_blank" rel="noopener noreferrer" class="hover:text-[#f32b2b] transition-colors">GitHub</a>
     </nav>
   </footer>
 </template>

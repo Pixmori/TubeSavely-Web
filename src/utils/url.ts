@@ -18,3 +18,11 @@ export function extractDouyinUrl(text: string): string | null {
   const match = text.match(regex)
   return match ? match[0] : null
 }
+
+export function normalizeVideoUrl(input: string): string {
+  const trimmed = input.trim()
+  if (trimmed.includes('douyin.com')) {
+    return extractDouyinUrl(trimmed) || trimmed
+  }
+  return trimmed
+}

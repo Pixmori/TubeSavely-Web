@@ -90,7 +90,19 @@ export function seoTags(page?: SeoPage, options?: { title?: string }): SeoTag[] 
     { name: 'link', attributes: { rel: 'canonical', href: url } },
   )
 
-  for (const [locale, path] of Object.entries(getIndexAlternates(page))) {
+  const indexAlternates = getIndexAlternates(page)
+  const alternateLocale = page.locale === 'zh-CN' ? 'en' : 'zh-CN'
+  if (indexAlternates[alternateLocale]) {
+    tags.push({
+      name: 'meta',
+      attributes: {
+        property: 'og:locale:alternate',
+        content: alternateLocale === 'zh-CN' ? 'zh_CN' : 'en_US',
+      },
+    })
+  }
+
+  for (const [locale, path] of Object.entries(indexAlternates)) {
     tags.push({ name: 'link', attributes: {
       rel: 'alternate',
       hreflang: locale,

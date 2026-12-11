@@ -32,11 +32,10 @@
             <router-link 
               v-for="item in navItems" 
               :key="item.path"
-              :to="{ path: localizedPath(item.path), hash: item.hash }"
-              :aria-current-value="item.hash ? ($route.hash === item.hash ? 'location' : 'false') : 'page'"
+              :to="localizedPath(item.path)"
               class="relative group py-2 flex items-center gap-1.5"
               :class="[
-                ($route.path === localizedPath(item.path) && $route.hash === (item.hash ?? ''))
+                $route.path === localizedPath(item.path)
                   ? 'text-[#f32b2b]' 
                   : 'text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b]'
               ]"
@@ -44,18 +43,28 @@
               <Icon 
                 :icon="item.icon" 
                 class="w-4 h-4 opacity-60 transition-colors" 
-                :class="{ 'opacity-100': ($route.path === localizedPath(item.path) && $route.hash === (item.hash ?? '')) }"
+                :class="{ 'opacity-100': $route.path === localizedPath(item.path) }"
               />
               <span class="transition-colors">{{ t(item.name) }}</span>
               <div class="absolute bottom-0 left-0 w-full h-0.5 bg-[#f32b2b] scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
-                   :class="{ 'scale-x-100': ($route.path === localizedPath(item.path) && $route.hash === (item.hash ?? '')) }">
+                   :class="{ 'scale-x-100': $route.path === localizedPath(item.path) }">
               </div>
             </router-link>
           </nav>
         </div>
 
         <!-- Auth Buttons or User Menu -->
-        <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-3 sm:space-x-4">
+          <a
+            href="https://github.com/Pixmori/TubeSavely-Web"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+            class="hidden md:inline-flex items-center justify-center p-1.5 rounded-lg text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] hover:bg-gray-100/70 dark:hover:bg-gray-800/70 transition-colors"
+          >
+            <Icon icon="ri:github-fill" class="w-5 h-5" />
+          </a>
           <LanguageSelect />
           <!-- Mobile Menu Button -->
           <button 
@@ -117,11 +126,10 @@
             <router-link 
               v-for="item in navItems" 
               :key="item.path"
-              :to="{ path: localizedPath(item.path), hash: item.hash }"
-              :aria-current-value="item.hash ? ($route.hash === item.hash ? 'location' : 'false') : 'page'"
+              :to="localizedPath(item.path)"
               class="flex items-center gap-1.5 transition-colors"
               :class="[
-                ($route.path === localizedPath(item.path) && $route.hash === (item.hash ?? ''))
+                $route.path === localizedPath(item.path)
                   ? 'text-[#f32b2b]' 
                   : 'text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b]'
               ]"
@@ -130,10 +138,21 @@
               <Icon 
                 :icon="item.icon" 
                 class="w-4 h-4 opacity-60 transition-colors" 
-                :class="{ 'opacity-100': ($route.path === localizedPath(item.path) && $route.hash === (item.hash ?? '')) }"
+                :class="{ 'opacity-100': $route.path === localizedPath(item.path) }"
               />
               <span class="transition-colors">{{ t(item.name) }}</span>
             </router-link>
+
+            <a
+              href="https://github.com/Pixmori/TubeSavely-Web"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-1.5 text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] transition-colors"
+              @click="isMobileMenuOpen = false"
+            >
+              <Icon icon="ri:github-fill" class="w-4 h-4 opacity-60" />
+              <span>GitHub</span>
+            </a>
 
             <template v-if="!userStore.localUser">
               <div class="pt-4 flex flex-col space-y-4">
@@ -186,7 +205,7 @@ const themeStore = useThemeStore()
 const showPlatform = ref(false)
 const isMobileMenuOpen = ref(false)
 
-const navItems: { name: string; path: string; hash?: string; icon: string }[] = [
+const navItems: { name: string; path: string; icon: string }[] = [
   {
     name: 'Download App',
     path: '/download',

@@ -97,6 +97,8 @@ it('includes og:image, summary_large_image, and keeps English titles and descrip
     const tags = seoTags(page)
     expect(tags.find(tag => tag.attributes?.property === 'og:site_name')?.attributes?.content)
       .toBe('TubeSavely')
+    expect(tags.find(tag => tag.attributes?.property === 'og:locale:alternate')?.attributes?.content)
+      .toBe(page.locale === 'zh-CN' ? 'en_US' : 'zh_CN')
     expect(tags.find(tag => tag.attributes?.property === 'og:image')?.attributes?.content)
       .toBe(`${siteOrigin}/og-image.png`)
     expect(tags.find(tag => tag.attributes?.name === 'twitter:card')?.attributes?.content)

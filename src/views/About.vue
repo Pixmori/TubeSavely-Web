@@ -68,7 +68,7 @@
                 </div>
                 <div>
                   <h3 class="font-semibold text-gray-800 dark:text-white mb-2">{{ t('Safe & Secure') }}</h3>
-                  <p>{{ t('Sign in to parse and download supported public videos.') }}</p>
+                  <p>{{ t('Paste a link to parse and download supported public videos—sign in is optional.') }}</p>
                 </div>
               </div>
             </div>
@@ -81,7 +81,7 @@
               {{ t('TubeSavely is designed with a modern modular architecture, providing seamless cross-platform experiences across web, mobile, and backend services:') }}
             </p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <a href="https://github.com/Pixmori/TubeSavely-Vue" target="_blank" rel="noopener noreferrer"
+              <a href="https://github.com/Pixmori/TubeSavely-Web" target="_blank" rel="noopener noreferrer"
                  class="group p-5 rounded-xl bg-white/30 dark:bg-gray-700/30 border border-white/10 dark:border-gray-600/10 hover:border-[#f32b2b]/40 transition-all hover:shadow-lg flex flex-col justify-between">
                 <div>
                   <div class="w-10 h-10 rounded-lg bg-[#f32b2b]/10 flex items-center justify-center mb-3 text-[#f32b2b] group-hover:scale-110 transition-transform">
@@ -115,14 +115,14 @@
                 </div>
               </a>
 
-              <a href="https://github.com/Pixmori/TubeSavely-Server" target="_blank" rel="noopener noreferrer"
+              <a href="https://github.com/Pixmori/TubeSavely-Backend" target="_blank" rel="noopener noreferrer"
                  class="group p-5 rounded-xl bg-white/30 dark:bg-gray-700/30 border border-white/10 dark:border-gray-600/10 hover:border-[#f32b2b]/40 transition-all hover:shadow-lg flex flex-col justify-between">
                 <div>
                   <div class="w-10 h-10 rounded-lg bg-[#f32b2b]/10 flex items-center justify-center mb-3 text-[#f32b2b] group-hover:scale-110 transition-transform">
                     <Icon icon="ri:server-line" class="w-5 h-5" />
                   </div>
                   <div class="flex items-center gap-1.5 font-semibold text-gray-800 dark:text-white mb-1">
-                    <span>{{ t('TubeSavely Server') }}</span>
+                    <span>{{ t('TubeSavely Backend') }}</span>
                     <Icon icon="ri:external-link-line" class="w-3.5 h-3.5 text-gray-400 group-hover:text-[#f32b2b] transition-colors" />
                   </div>
                   <span class="inline-block text-xs px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 mb-2 font-medium">Python + FastAPI</span>
