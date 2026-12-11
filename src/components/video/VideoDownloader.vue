@@ -105,10 +105,18 @@
               class="absolute -inset-2 bg-gradient-to-r from-[#f32b2b]/20 to-[#ff4b4b]/20 rounded-xl blur-xl group-hover:blur-2xl transition-all"
             ></div>
             <img
+              v-if="videoStore.videoInfo.thumbnail && !thumbnailError"
               :src="videoStore.videoInfo.thumbnail"
               :alt="t('Video thumbnail')"
               class="relative w-32 h-32 object-cover rounded-lg shadow-md group-hover:shadow-xl transition-all"
+              @error="thumbnailError = true"
             />
+            <div
+              v-else
+              class="relative w-32 h-32 rounded-lg shadow-md bg-gray-200/60 dark:bg-gray-700/60 flex items-center justify-center"
+            >
+              <Icon icon="ri:video-line" class="w-10 h-10 text-gray-400 dark:text-gray-500" />
+            </div>
           </div>
           <div class="flex-1 min-w-0">
             <h3 class="text-xl font-semibold text-gray-800 dark:text-white truncate">
@@ -563,7 +571,11 @@ const filteredFormats = computed(() => {
 
 const visibleFormats = computed(() => showAllFormats.value ? filteredFormats.value : filteredFormats.value.slice(0, 4))
 
-watch([() => videoStore.videoInfo, () => videoStore.format], () => { showAllFormats.value = false })
+const thumbnailError = ref(false)
+watch([() => videoStore.videoInfo, () => videoStore.format], () => {
+  showAllFormats.value = false
+  thumbnailError.value = false
+})
 
 watch(filteredFormats, formats => {
   if (!formats.some(format => format.format_id === selectedFormat.value?.format_id)) {
