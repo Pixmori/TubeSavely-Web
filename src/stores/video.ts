@@ -160,7 +160,7 @@ export const useVideoStore = defineStore('video', () => {
       const needsServerDownload =
         needsServerMux ||
         /\.m3u8($|\?)/i.test(directHttpUrl || '') ||
-        /(xiaohongshu\.com|xhslink\.com|rednote\.com|bilibili\.com|kuaishou\.com|v\.qq\.com)/i.test(pageUrl)
+        /(xiaohongshu\.com|xhslink\.com|rednote\.com|bilibili\.com|kuaishou\.com)/i.test(pageUrl)
 
       if (directHttpUrl && !needsServerDownload) {
         const link = document.createElement('a')
