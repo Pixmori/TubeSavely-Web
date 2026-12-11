@@ -5,7 +5,17 @@
     <div class="relative flex flex-col items-center min-h-screen max-w-4xl mx-auto px-4 py-16">
       <Navigation />
 
-      <div class="w-full backdrop-blur-xl bg-white/50 dark:bg-gray-800/50 border border-white/20 dark:border-gray-700/30 rounded-2xl p-8 shadow-lg mt-5">
+      <nav aria-label="Breadcrumb" class="w-full mt-5 text-sm text-gray-500 dark:text-gray-400">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li>
+            <router-link :to="localizedPath('/')" class="hover:text-[#f32b2b] transition-colors">TubeSavely</router-link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-gray-800 dark:text-gray-200 font-medium">{{ t('Supported Platforms') }}</li>
+        </ol>
+      </nav>
+
+      <div class="w-full backdrop-blur-xl bg-white/50 dark:bg-gray-800/50 border border-white/20 dark:border-gray-700/30 rounded-2xl p-8 shadow-lg mt-4">
         <!-- 标题部分 -->
         <div class="mb-12">
           <h1 class="text-4xl font-bold text-gray-800 dark:text-white mb-4">{{ t('Supported Platforms') }}</h1>
@@ -86,22 +96,6 @@
               </component>
             </div>
           </div>
-
-          <!-- 即将支持的平台 -->
-          <div class="mt-12">
-            <h2 class="text-2xl font-semibold text-gray-800 dark:text-white mb-6">{{ t('Coming Soon') }}</h2>
-            <div class="backdrop-blur-xl bg-white/30 dark:bg-gray-800/30 rounded-xl border border-white/10 dark:border-gray-700/20 p-6">
-              <p class="text-gray-600 dark:text-gray-300">
-                {{ t('We\'re constantly working to expand our platform support. Stay tuned for updates as we add more platforms to our list.') }}
-              </p>
-              <div class="mt-4 flex flex-wrap gap-3">
-                <span v-for="platform in comingSoon" :key="platform" 
-                      class="px-3 py-1 text-sm backdrop-blur-xl bg-white/50 dark:bg-gray-800/50 rounded-full text-gray-600 dark:text-gray-300 border border-white/20 dark:border-gray-700/30">
-                  {{ t(platform) }}
-                </span>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -160,14 +154,5 @@ const platforms: { name: string; icon: string; to?: string }[] = [
   { name: 'Huya', icon: 'ri:live-fill' },
   { name: 'Douyu', icon: 'ri:game-fill' },
   { name: 'Kuaishou', icon: 'ri:camera-fill' }
-]
-
-const comingSoon = [
-  'Vimeo',
-  'Dailymotion',
-  'Twitch',
-  'Reddit',
-  'LinkedIn',
-  'Pinterest'
 ]
 </script>

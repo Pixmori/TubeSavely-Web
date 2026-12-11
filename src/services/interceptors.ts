@@ -36,8 +36,9 @@ export const createInterceptors = (api: AxiosInstance, toastStore: ToastStore) =
       const url = originalRequest?.url || ''
       const isRefreshRequest = url.includes('/auth/refresh')
       const isLoginRequest = url.includes('/auth/login') || url.includes('/auth/register')
+      const hasSession = Boolean(localStorage.getItem('token') || localStorage.getItem('userState'))
 
-      if (status === 401 && !isRefreshRequest && !isLoginRequest && originalRequest && !originalRequest._retry) {
+      if (status === 401 && hasSession && !isRefreshRequest && !isLoginRequest && originalRequest && !originalRequest._retry) {
         originalRequest._retry = true
 
         try {
@@ -70,9 +71,13 @@ export const createInterceptors = (api: AxiosInstance, toastStore: ToastStore) =
 
       let errorMessage = ''
       if (status === 401) {
-        localStorage.removeItem('token')
-        localStorage.removeItem('userState')
-        errorMessage = error.response?.data?.detail || error.response?.data?.msg || 'Session expired, please login again'
+        if (hasSession) {
+          localStorage.removeItem('token')
+          localStorage.removeItem('userState')
+          errorMessage = error.response?.data?.detail || error.response?.data?.msg || 'Session expired, please login again'
+        } else {
+          errorMessage = error.response?.data?.detail || error.response?.data?.msg || 'Authentication required'
+        }
       } else if (error.response) {
         errorMessage = error.response.data?.detail || error.response.data?.msg || error.response.data?.message || 'Server error'
       } else if (error.request) {

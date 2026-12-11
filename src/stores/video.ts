@@ -25,8 +25,32 @@ export const useVideoStore = defineStore('video', () => {
   const availableFormats = ref<VideoFormat[]>([])
   const videoService = createVideoService(api)
   let downloadController: AbortController | null = null
+  let statusResetTimer: ReturnType<typeof setTimeout> | null = null
+
+  const clearStatusResetTimer = () => {
+    if (statusResetTimer !== null) {
+      clearTimeout(statusResetTimer)
+      statusResetTimer = null
+    }
+  }
+
+  const scheduleStatusReset = (expectedStatus: VideoStatus, delay: number) => {
+    clearStatusResetTimer()
+    statusResetTimer = setTimeout(() => {
+      statusResetTimer = null
+      if (downloadStatus.value === expectedStatus) {
+        downloadStatus.value = 'idle'
+        if (expectedStatus === 'completed') {
+          downloadProgress.value = 0
+          downloadLoaded.value = 0
+          downloadTotal.value = 0
+        }
+      }
+    }, delay)
+  }
 
   const resetState = () => {
+    clearStatusResetTimer()
     error.value = ''
     downloadProgress.value = 0
     downloadLoaded.value = 0
@@ -100,8 +124,9 @@ export const useVideoStore = defineStore('video', () => {
   }
 
   const downloadVideo = async (selectedFormat: VideoFormat) => {
-    if (!videoInfo.value?.url || !selectedFormat.url) return
+    if (!videoInfo.value?.url || (!selectedFormat.url && !selectedFormat.format_id)) return
 
+    clearStatusResetTimer()
     downloadController?.abort()
     const controller = new AbortController()
     downloadController = controller
@@ -123,9 +148,13 @@ export const useVideoStore = defineStore('video', () => {
         selectedFormat.vcodec !== 'none' &&
         selectedFormat.acodec === 'none'
 
-      if (selectedFormat.url && selectedFormat.url.startsWith('http') && !needsServerMux) {
+      const directHttpUrl = selectedFormat.url && /^https?:\/\//i.test(selectedFormat.url)
+        ? selectedFormat.url
+        : null
+
+      if (directHttpUrl && !needsServerMux) {
         const link = document.createElement('a')
-        link.href = selectedFormat.url
+        link.href = directHttpUrl
         link.target = '_blank'
         link.rel = 'noopener noreferrer'
         link.setAttribute('download', `${fileName}.${extension}`)
@@ -135,16 +164,8 @@ export const useVideoStore = defineStore('video', () => {
 
         downloadProgress.value = 100
         downloadStatus.value = 'completed'
-        toastStore.showToast('Download started in browser', 'success')
 
-        setTimeout(() => {
-          if (downloadStatus.value === 'completed') {
-            downloadStatus.value = 'idle'
-            downloadProgress.value = 0
-            downloadLoaded.value = 0
-            downloadTotal.value = 0
-          }
-        }, 2500)
+        scheduleStatusReset('completed', 2500)
         return
       }
 
@@ -192,14 +213,7 @@ export const useVideoStore = defineStore('video', () => {
       toastStore.showToast('Download completed successfully!', 'success')
 
       // 下载完成后2.5秒自动重置回常态
-      setTimeout(() => {
-        if (downloadStatus.value === 'completed') {
-          downloadStatus.value = 'idle'
-          downloadProgress.value = 0
-          downloadLoaded.value = 0
-          downloadTotal.value = 0
-        }
-      }, 2500)
+      scheduleStatusReset('completed', 2500)
     } catch (err: any) {
       if (err?.code === 'ERR_CANCELED' || err?.name === 'CanceledError' || err?.name === 'AbortError') {
         downloadStatus.value = 'idle'
@@ -224,11 +238,7 @@ export const useVideoStore = defineStore('video', () => {
       toastStore.showToast(errorMessage, 'error')
 
       // 失败后3.5秒重置回常态
-      setTimeout(() => {
-        if (downloadStatus.value === 'failed') {
-          downloadStatus.value = 'idle'
-        }
-      }, 3500)
+      scheduleStatusReset('failed', 3500)
     } finally {
       if (downloadController === controller) {
         downloadController = null
@@ -236,6 +246,7 @@ export const useVideoStore = defineStore('video', () => {
     }
   }
   const cancelDownload = () => {
+    clearStatusResetTimer()
     if (!downloadController) return
     downloadController.abort()
     downloadController = null

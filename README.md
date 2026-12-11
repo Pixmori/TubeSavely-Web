@@ -13,7 +13,7 @@ English | [简体中文](./README.zh-CN.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
 [![Website](https://img.shields.io/badge/Demo-Vercel-black?logo=vercel)](https://tubesavely.com)
-[![Stars](https://img.shields.io/github/stars/Pixmori/TubeSavely-Vue?style=social)](https://github.com/Pixmori/TubeSavely-Vue)
+[![Stars](https://img.shields.io/github/stars/Pixmori/TubeSavely-Web?style=social)](https://github.com/Pixmori/TubeSavely-Web)
 
 </div>
 
@@ -30,8 +30,8 @@ TubeSavely consists of three projects for parsing and downloading media across p
 | Project | Stack | Role | Repository | Demo or downloads |
 | :--- | :--- | :--- | :--- | :--- |
 | **TubeSavely** | Flutter 3 + Dart | iOS / Android / Windows / macOS / Linux native client with desktop conversion and compression | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely-02569B?logo=flutter)](https://github.com/Pixmori/TubeSavely) | [Releases](https://github.com/Pixmori/TubeSavely/releases) |
-| **TubeSavely-Web** (this repository) | Vue 3 + TypeScript + Vite | Responsive web client for parsing, format selection, and downloads | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely--Web-4FC08D?logo=vuedotjs)](https://github.com/Pixmori/TubeSavely-Vue) | [Live web app](https://tubesavely.com) |
-| **TubeSavely-Backend** | Python 3 + FastAPI + yt-dlp | Media extraction, task queue, payments, credits, and download API | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely--Backend-3776AB?logo=python)](https://github.com/Pixmori/TubeSavely-Server) | [Swagger API docs](https://tubesavely-server.vercel.app/docs) |
+| **TubeSavely-Web** (this repository) | Vue 3 + TypeScript + Vite | Responsive web client for parsing, format selection, and downloads | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely--Web-4FC08D?logo=vuedotjs)](https://github.com/Pixmori/TubeSavely-Web) | [Live web app](https://tubesavely.com) |
+| **TubeSavely-Backend** | Python 3 + FastAPI + yt-dlp | Media extraction, task queue, payments, credits, and download API | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely--Backend-3776AB?logo=python)](https://github.com/Pixmori/TubeSavely-Backend) | [Swagger API docs](https://tubesavely-server.vercel.app/docs) |
 
 ---
 
@@ -63,12 +63,12 @@ TubeSavely consists of three projects for parsing and downloading media across p
 ### 🛠️ Prerequisites
 - Node.js 20.x or later
 - pnpm 12.8.1
-- Access to a [TubeSavely-Backend](https://github.com/Pixmori/TubeSavely-Server) API
+- Access to a [TubeSavely-Backend](https://github.com/Pixmori/TubeSavely-Backend) API
 
 ### 💻 Run Locally
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Pixmori/TubeSavely-Vue.git TubeSavely-Web
+git clone https://github.com/Pixmori/TubeSavely-Web.git TubeSavely-Web
 cd TubeSavely-Web
 
 # 2. Install dependencies
