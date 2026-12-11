@@ -135,7 +135,6 @@ export const useVideoStore = defineStore('video', () => {
 
         downloadProgress.value = 100
         downloadStatus.value = 'completed'
-        toastStore.showToast('Download started in browser', 'success')
 
         setTimeout(() => {
           if (downloadStatus.value === 'completed') {
