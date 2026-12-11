@@ -13,8 +13,10 @@ function localizeFaqs(faqs: { question: string; answer: string }[], locale: SeoP
   }))
 }
 
-function createClientSchemas(description: string, downloadPageUrl: string) {
-  const featureList = ['Video Downloading', 'Video Compression', 'Video Format Conversion']
+function createClientSchemas(description: string, downloadPageUrl: string, locale: SeoPage['locale']) {
+  const featureList = locale === 'zh-CN'
+    ? ['视频下载', '视频压缩', '视频格式转换']
+    : ['Video Downloading', 'Video Compression', 'Video Format Conversion']
   return [
     {
       '@type': 'SoftwareApplication',
@@ -59,8 +61,8 @@ export type SeoTag = {
   text?: string
 }
 
-export function seoTags(page?: SeoPage): SeoTag[] {
-  const title = page?.title ?? 'TubeSavely'
+export function seoTags(page?: SeoPage, options?: { title?: string }): SeoTag[] {
+  const title = page?.title ?? options?.title ?? 'TubeSavely'
   const tags: SeoTag[] = [
     { name: 'title', text: title },
     { name: 'meta', attributes: { name: 'robots', content: page && page.indexable !== false ? 'index, follow' : 'noindex, follow' } },
@@ -71,6 +73,7 @@ export function seoTags(page?: SeoPage): SeoTag[] {
   const ogImage = new URL('/og-image.png', siteOrigin).href
   tags.push(
     { name: 'meta', attributes: { name: 'description', content: page.description } },
+    { name: 'meta', attributes: { property: 'og:site_name', content: 'TubeSavely' } },
     { name: 'meta', attributes: { property: 'og:title', content: title } },
     { name: 'meta', attributes: { property: 'og:description', content: page.description } },
     { name: 'meta', attributes: { property: 'og:type', content: 'website' } },
@@ -118,6 +121,13 @@ export function seoTags(page?: SeoPage): SeoTag[] {
       '@context': 'https://schema.org',
       '@graph': [
         {
+          '@type': 'Organization',
+          name: 'TubeSavely',
+          url: siteOrigin,
+          logo: new URL('/logo.svg', siteOrigin).href,
+          sameAs: ['https://github.com/Pixmori'],
+        },
+        {
           '@type': 'WebSite',
           name: 'TubeSavely',
           url: siteOrigin,
@@ -132,7 +142,7 @@ export function seoTags(page?: SeoPage): SeoTag[] {
           description: page.description,
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         },
-        ...createClientSchemas(page.description, downloadUrl),
+        ...createClientSchemas(page.description, downloadUrl, page.locale),
       ],
     }
     tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(appSchema) })
@@ -144,7 +154,7 @@ export function seoTags(page?: SeoPage): SeoTag[] {
   } else if (page.name === 'download') {
     const appSchema = {
       '@context': 'https://schema.org',
-      '@graph': createClientSchemas(page.description, url),
+      '@graph': createClientSchemas(page.description, url, page.locale),
     }
     tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(appSchema) })
     const breadcrumbSchema = {

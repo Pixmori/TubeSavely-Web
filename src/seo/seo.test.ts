@@ -37,22 +37,27 @@ it('excludes account and unknown URLs from the public metadata', () => {
   expect(seoTags().find(tag => tag.attributes?.name === 'robots')?.attributes?.content)
     .toBe('noindex, follow')
   expect(seoTags().some(tag => tag.attributes?.rel === 'canonical')).toBe(false)
+  expect(seoTags(undefined, { title: '404 - Page Not Found | TubeSavely' }).find(tag => tag.name === 'title')?.text)
+    .toBe('404 - Page Not Found | TubeSavely')
 })
 
-it('keeps browse-only Chinese guides reachable without advertising them for indexing', () => {
+it('emits bidirectional hreflang and x-default across all public landing pages', () => {
   const en = getSeoPage('/tiktok-video-download-no-watermark')!
   const zh = getSeoPage(en.alternates['zh-CN'])!
   expect(zh.alternates.en).toBe(en.path)
   expect(seoTags(zh).find(tag => tag.attributes?.name === 'robots')?.attributes?.content)
-    .toBe('noindex, follow')
-  expect(seoTags(en).some(tag => tag.attributes?.hreflang)).toBe(false)
-  expect(seoTags(zh).some(tag => tag.attributes?.hreflang)).toBe(false)
+    .toBe('index, follow')
+  expect(seoTags(en).find(tag => tag.attributes?.hreflang === 'zh-CN')?.attributes?.href)
+    .toBe(new URL(zh.path, siteOrigin).href)
+  expect(seoTags(zh).find(tag => tag.attributes?.hreflang === 'x-default')?.attributes?.href)
+    .toBe(new URL(en.path, siteOrigin).href)
 })
 
 it('emits WebApplication and FAQPage schema on home and BreadcrumbList on landing pages', () => {
   const home = getSeoPage('/')!
   const homeScripts = seoTags(home).filter(tag => tag.name === 'script').map(tag => JSON.parse(tag.text!))
   const graph = homeScripts.find(schema => Array.isArray(schema['@graph']))?.['@graph'] ?? []
+  expect(graph.some((node: { '@type': string }) => node['@type'] === 'Organization')).toBe(true)
   expect(graph.some((node: { '@type': string }) => node['@type'] === 'WebSite')).toBe(true)
   expect(graph.some((node: { '@type': string }) => node['@type'] === 'WebApplication')).toBe(true)
   expect(graph.some((node: { '@type': string }) => node['@type'] === 'SoftwareApplication')).toBe(true)
@@ -75,10 +80,10 @@ it('emits WebApplication and FAQPage schema on home and BreadcrumbList on landin
   expect(downloadScripts.some(schema => schema['@type'] === 'FAQPage' && schema.mainEntity.length === 5)).toBe(true)
 
   const zhDownload = getSeoPage('/zh-CN/download')!
-  const zhDownloadFaq = seoTags(zhDownload)
-    .filter(tag => tag.name === 'script')
-    .map(tag => JSON.parse(tag.text!))
-    .find(schema => schema['@type'] === 'FAQPage')
+  const zhDownloadScripts = seoTags(zhDownload).filter(tag => tag.name === 'script').map(tag => JSON.parse(tag.text!))
+  const zhDownloadGraph = zhDownloadScripts.find(schema => Array.isArray(schema['@graph']))?.['@graph'] ?? []
+  expect(zhDownloadGraph.some((node: { featureList?: string[] }) => node.featureList?.includes('视频下载'))).toBe(true)
+  const zhDownloadFaq = zhDownloadScripts.find(schema => schema['@type'] === 'FAQPage')
   expect(zhDownloadFaq?.mainEntity[0].name).toContain('支持哪些平台')
 
   const landing = getSeoPage('/video-downloader-no-watermark')!
@@ -90,6 +95,8 @@ it('emits WebApplication and FAQPage schema on home and BreadcrumbList on landin
 it('includes og:image, summary_large_image, and keeps English titles and descriptions within limits', () => {
   for (const page of seoPages) {
     const tags = seoTags(page)
+    expect(tags.find(tag => tag.attributes?.property === 'og:site_name')?.attributes?.content)
+      .toBe('TubeSavely')
     expect(tags.find(tag => tag.attributes?.property === 'og:image')?.attributes?.content)
       .toBe(`${siteOrigin}/og-image.png`)
     expect(tags.find(tag => tag.attributes?.name === 'twitter:card')?.attributes?.content)

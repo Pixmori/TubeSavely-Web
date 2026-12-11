@@ -46,6 +46,26 @@
               <span class="font-semibold text-gray-800 dark:text-white">{{ t('TikTok Video Download No Watermark') }}</span>
               <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('From the TikTok share link to the saved file') }}</span>
             </router-link>
+            <router-link :to="localizedPath('/twitter-video-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('Twitter / X Video Downloader') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('How to save supported X / Twitter videos') }}</span>
+            </router-link>
+            <router-link :to="localizedPath('/facebook-video-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('Facebook Video Downloader') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('How to save supported Facebook videos and Reels') }}</span>
+            </router-link>
+            <router-link :to="localizedPath('/bilibili-video-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('Bilibili Video Downloader') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('How to save supported Bilibili videos') }}</span>
+            </router-link>
+            <router-link :to="localizedPath('/douyin-video-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('Douyin Video Downloader') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('How to save supported Douyin videos') }}</span>
+            </router-link>
+            <router-link :to="localizedPath('/xiaohongshu-video-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('Xiaohongshu Video Downloader') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('How to save supported Xiaohongshu videos') }}</span>
+            </router-link>
           </div>
         </section>
         <!-- 平台列表 -->
@@ -101,18 +121,18 @@ const platforms: { name: string; icon: string; to?: string }[] = [
   { name: 'YouTube', icon: 'mdi:youtube', to: '/youtube-video-downloader' },
   { name: 'TikTok', icon: 'ic:baseline-tiktok', to: '/tiktok-video-downloader' },
   { name: 'Instagram', icon: 'mdi:instagram', to: '/instagram-video-downloader' },
-  { name: 'Twitter', icon: 'mdi:twitter' },
-  { name: 'Facebook', icon: 'mdi:facebook' },
+  { name: 'Twitter', icon: 'mdi:twitter', to: '/twitter-video-downloader' },
+  { name: 'Facebook', icon: 'mdi:facebook', to: '/facebook-video-downloader' },
   { name: 'Twitch', icon: 'mdi:twitch' },
   
   // 中国平台
-  { name: 'Bilibili', icon: 'ri:bilibili-fill' },
+  { name: 'Bilibili', icon: 'ri:bilibili-fill', to: '/bilibili-video-downloader' },
   { name: 'Youku', icon: 'ri:video-fill' },
   { name: 'iQIYI', icon: 'ri:play-circle-fill' },
-  { name: 'Douyin', icon: 'ic:baseline-tiktok' },
+  { name: 'Douyin', icon: 'ic:baseline-tiktok', to: '/douyin-video-downloader' },
   { name: 'WeChat', icon: 'ri:wechat-fill' },
   { name: 'Weibo', icon: 'ri:weibo-fill' },
-  { name: 'Xiaohongshu', icon: 'ri:book-2-fill' },
+  { name: 'Xiaohongshu', icon: 'ri:book-2-fill', to: '/xiaohongshu-video-downloader' },
   { name: 'Zhihu', icon: 'ri:zhihu-fill' },
   
   // 视频平台

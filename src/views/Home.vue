@@ -374,6 +374,21 @@
               <router-link :to="localizedPath('/video-downloader-no-watermark')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
                 {{ t('Video Downloader No Watermark') }}
               </router-link>
+              <router-link :to="localizedPath('/twitter-video-downloader')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
+                {{ t('Twitter / X Video Downloader') }}
+              </router-link>
+              <router-link :to="localizedPath('/facebook-video-downloader')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
+                {{ t('Facebook Video Downloader') }}
+              </router-link>
+              <router-link :to="localizedPath('/bilibili-video-downloader')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
+                {{ t('Bilibili Video Downloader') }}
+              </router-link>
+              <router-link :to="localizedPath('/douyin-video-downloader')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
+                {{ t('Douyin Video Downloader') }}
+              </router-link>
+              <router-link :to="localizedPath('/xiaohongshu-video-downloader')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
+                {{ t('Xiaohongshu Video Downloader') }}
+              </router-link>
             </div>
           </div>
 
