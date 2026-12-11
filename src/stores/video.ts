@@ -152,7 +152,17 @@ export const useVideoStore = defineStore('video', () => {
         ? selectedFormat.url
         : null
 
-      if (directHttpUrl && !needsServerMux) {
+      // Some CDNs block browser hotlinking (403 without the platform
+      // Referer) and HLS playlists cannot be saved as a file directly;
+      // opening those URLs just flashes a tab and downloads nothing.
+      // Route them through the server download instead.
+      const pageUrl = videoInfo.value.url || ''
+      const needsServerDownload =
+        needsServerMux ||
+        /\.m3u8($|\?)/i.test(directHttpUrl || '') ||
+        /(xiaohongshu\.com|xhslink\.com|rednote\.com|bilibili\.com|kuaishou\.com|v\.qq\.com)/i.test(pageUrl)
+
+      if (directHttpUrl && !needsServerDownload) {
         const link = document.createElement('a')
         link.href = directHttpUrl
         link.target = '_blank'
