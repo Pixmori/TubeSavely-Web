@@ -69,6 +69,7 @@
 
 <script setup lang="ts">
 import { t } from '@/i18n'
+import { isAxiosError } from 'axios'
 import { ref, reactive } from 'vue'
 import { useToastStore } from '../stores/toast'
 import { useApi } from '../composables/useApi'
@@ -103,6 +104,9 @@ const validateForm = () => {
   if (!formData.name) {
     errors.name = 'Name is required'
     isValid = false
+  } else if ([...formData.name].length > 100) {
+    errors.name = 'Name must be 100 characters or fewer'
+    isValid = false
   }
 
   if (!formData.email) {
@@ -113,8 +117,11 @@ const validateForm = () => {
     isValid = false
   }
 
-  if (!formData.content) {
+  if (!formData.content.trim()) {
     errors.content = 'Message is required'
+    isValid = false
+  } else if ([...formData.content].length > 2000) {
+    errors.content = 'Message must be 2,000 characters or fewer'
     isValid = false
   }
 
@@ -122,7 +129,7 @@ const validateForm = () => {
 }
 
 const handleSubmit = async () => {
-  if (!validateForm()) return
+  if (isSubmitting.value || !validateForm()) return
 
   try {
     isSubmitting.value = true
@@ -134,7 +141,10 @@ const handleSubmit = async () => {
     formData.email = ''
     formData.content = ''
   } catch (error) {
-    toastStore.showToast('Failed to send feedback. Please try again later.', 'error')
+    const message = isAxiosError(error) && error.response?.status === 429
+      ? 'Too many feedback submissions. Please try again later.'
+      : 'Failed to send feedback. Please try again later.'
+    toastStore.showToast(message, 'error')
   } finally {
     isSubmitting.value = false
   }

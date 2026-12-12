@@ -1,4 +1,4 @@
-import type { AxiosInstance } from 'axios'
+import type { AxiosInstance, InternalAxiosRequestConfig } from 'axios'
 import type { ToastStore } from '../stores/toast'
 
 export const createInterceptors = (api: AxiosInstance, toastStore: ToastStore) => {
@@ -7,15 +7,13 @@ export const createInterceptors = (api: AxiosInstance, toastStore: ToastStore) =
   api.interceptors.request.use(
     (config) => {
       const token = localStorage.getItem('token')
-      config.headers = config.headers || {}
-
       const isAuthBootstrap =
         config.url?.includes('/auth/login') ||
         config.url?.includes('/auth/register') ||
         config.url?.includes('/auth/refresh')
 
       if (token && !isAuthBootstrap) {
-        config.headers.Authorization = `Bearer ${token}`
+        config.headers.set('Authorization', `Bearer ${token}`)
       }
 
       config.maxRedirects = 0
@@ -31,12 +29,13 @@ export const createInterceptors = (api: AxiosInstance, toastStore: ToastStore) =
   api.interceptors.response.use(
     (response) => response,
     async (error) => {
-      const originalRequest = error.config as typeof error.config & { _retry?: boolean }
+      const originalRequest = error.config as (InternalAxiosRequestConfig & { _retry?: boolean }) | undefined
       const status = error.response?.status
       const url = originalRequest?.url || ''
       const isRefreshRequest = url.includes('/auth/refresh')
       const isLoginRequest = url.includes('/auth/login') || url.includes('/auth/register')
-      const hasSession = Boolean(localStorage.getItem('token') || localStorage.getItem('userState'))
+      const authorization = originalRequest?.headers.get('Authorization')
+      const hasSession = authorization !== false && Boolean(localStorage.getItem('token') || localStorage.getItem('userState'))
 
       if (status === 401 && hasSession && !isRefreshRequest && !isLoginRequest && originalRequest && !originalRequest._retry) {
         originalRequest._retry = true
@@ -60,8 +59,7 @@ export const createInterceptors = (api: AxiosInstance, toastStore: ToastStore) =
 
           const newToken = await refreshPromise
           if (newToken) {
-            originalRequest.headers = originalRequest.headers || {}
-            originalRequest.headers.Authorization = `Bearer ${newToken}`
+            originalRequest.headers.set('Authorization', `Bearer ${newToken}`)
             return api(originalRequest)
           }
         } catch {
@@ -77,6 +75,10 @@ export const createInterceptors = (api: AxiosInstance, toastStore: ToastStore) =
           errorMessage = error.response?.data?.detail || error.response?.data?.msg || 'Session expired, please login again'
         } else {
           errorMessage = error.response?.data?.detail || error.response?.data?.msg || 'Authentication required'
+        }
+        if (url === '/feedback/' && originalRequest && authorization) {
+          originalRequest.headers.set('Authorization', false)
+          return api(originalRequest)
         }
       } else if (error.response) {
         errorMessage = error.response.data?.detail || error.response.data?.msg || error.response.data?.message || 'Server error'
