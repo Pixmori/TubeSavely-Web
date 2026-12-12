@@ -193,13 +193,20 @@ export const useVideoStore = defineStore('video', () => {
           // Tencent CDN throttles single connections hard; pull the file
           // in parallel Range chunks instead (falls back to one stream
           // when Range is not honoured).
+          // Tencent CDN stalls Range requests from some networks even
+          // though preflight passes; give the probe a short deadline and
+          // fall back to a plain single-stream fetch when it stalls.
+          const probeSignal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)])
           const probe = await fetch(directHttpUrl, {
-            signal: controller.signal,
+            signal: probeSignal,
             headers: { Range: 'bytes=0-0' },
+          }).catch((err) => {
+            if (controller.signal.aborted) throw err
+            return null
           })
-          const rangeTotal = Number((probe.headers.get('content-range') || '').split('/')[1]) || 0
+          const rangeTotal = Number((probe?.headers.get('content-range') || '').split('/')[1]) || 0
           let blob: Blob
-          if (probe.status === 206 && rangeTotal > 0) {
+          if (probe && probe.status === 206 && rangeTotal > 0) {
             await probe.arrayBuffer()
             downloadTotal.value = rangeTotal
             const chunkSize = 4 * 1024 * 1024
@@ -228,7 +235,9 @@ export const useVideoStore = defineStore('video', () => {
             await Promise.all(Array.from({ length: Math.min(8, partCount) }, worker))
             blob = new Blob(parts, { type: 'video/mp4' })
           } else {
-            const resp = probe.ok && probe.body ? probe : await fetch(directHttpUrl, { signal: controller.signal })
+            const resp = probe?.ok && probe.body && probe.status === 200
+              ? probe
+              : await fetch(directHttpUrl, { signal: controller.signal })
             if (!resp.ok || !resp.body) throw new Error(`HTTP ${resp.status}`)
             const total = Number(resp.headers.get('content-length')) || selectedFormat.filesize || 0
             downloadTotal.value = total
