@@ -223,6 +223,9 @@
             <span v-else-if="videoStore.downloadLoaded > 0" class="text-xs opacity-75 font-mono">
               {{ t('{0} transferred', formatBytes(videoStore.downloadLoaded)) }}
             </span>
+            <span v-if="videoStore.downloadSpeed > 0" class="text-xs opacity-75 font-mono">
+              {{ formatBytes(videoStore.downloadSpeed) }}/s
+            </span>
             <span class="font-bold text-[#f32b2b] font-mono text-sm">
               {{ videoStore.downloadProgress }}%
             </span>

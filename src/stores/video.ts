@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { useApi } from '../composables/useApi'
 import { createVideoService } from '../services/video'
 import { useToastStore } from './toast'
@@ -21,6 +21,27 @@ export const useVideoStore = defineStore('video', () => {
   const downloadProgress = ref(0)
   const downloadLoaded = ref(0)
   const downloadTotal = ref(0)
+  const downloadSpeed = ref(0) // bytes per second, smoothed
+  let speedLastLoaded = 0
+  let speedLastTime = 0
+  watch(downloadLoaded, (loaded) => {
+    const now = performance.now()
+    if (loaded <= 0 || loaded < speedLastLoaded) {
+      speedLastLoaded = loaded
+      speedLastTime = now
+      if (loaded <= 0) downloadSpeed.value = 0
+      return
+    }
+    const dt = (now - speedLastTime) / 1000
+    if (dt >= 0.5) {
+      const instant = (loaded - speedLastLoaded) / dt
+      downloadSpeed.value = downloadSpeed.value > 0
+        ? Math.round(downloadSpeed.value * 0.6 + instant * 0.4)
+        : Math.round(instant)
+      speedLastLoaded = loaded
+      speedLastTime = now
+    }
+  })
   const downloadStatus = ref<VideoStatus>('idle')
   const availableFormats = ref<VideoFormat[]>([])
   const videoService = createVideoService(api)
@@ -381,6 +402,7 @@ export const useVideoStore = defineStore('video', () => {
     downloadProgress,
     downloadLoaded,
     downloadTotal,
+    downloadSpeed,
     downloadStatus,
     availableFormats,
     setVideoUrl,
