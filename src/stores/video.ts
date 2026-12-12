@@ -169,22 +169,61 @@ export const useVideoStore = defineStore('video', () => {
       if (directHttpUrl && /v\.qq\.com/i.test(pageUrl)) {
         try {
           downloadStatus.value = 'downloading'
-          const resp = await fetch(directHttpUrl, { signal: controller.signal })
-          if (!resp.ok || !resp.body) throw new Error(`HTTP ${resp.status}`)
-          const total = Number(resp.headers.get('content-length')) || selectedFormat.filesize || 0
-          downloadTotal.value = total
-          const reader = resp.body.getReader()
-          const chunks: BlobPart[] = []
-          let loaded = 0
-          for (;;) {
-            const { done, value } = await reader.read()
-            if (done) break
-            chunks.push(value)
-            loaded += value.length
-            downloadLoaded.value = loaded
-            if (total > 0) downloadProgress.value = Math.min(99, Math.round((loaded * 100) / total))
+          // Tencent CDN throttles single connections hard; pull the file
+          // in parallel Range chunks instead (falls back to one stream
+          // when Range is not honoured).
+          const probe = await fetch(directHttpUrl, {
+            signal: controller.signal,
+            headers: { Range: 'bytes=0-0' },
+          })
+          const rangeTotal = Number((probe.headers.get('content-range') || '').split('/')[1]) || 0
+          let blob: Blob
+          if (probe.status === 206 && rangeTotal > 0) {
+            await probe.arrayBuffer()
+            downloadTotal.value = rangeTotal
+            const chunkSize = 4 * 1024 * 1024
+            const partCount = Math.ceil(rangeTotal / chunkSize)
+            const parts: BlobPart[] = new Array(partCount)
+            let loaded = 0
+            let next = 0
+            const worker = async () => {
+              for (;;) {
+                const index = next++
+                if (index >= partCount) return
+                const start = index * chunkSize
+                const end = Math.min(rangeTotal, start + chunkSize) - 1
+                const partResp = await fetch(directHttpUrl, {
+                  signal: controller.signal,
+                  headers: { Range: `bytes=${start}-${end}` },
+                })
+                if (partResp.status !== 206) throw new Error(`HTTP ${partResp.status}`)
+                const buf = await partResp.arrayBuffer()
+                parts[index] = buf
+                loaded += buf.byteLength
+                downloadLoaded.value = loaded
+                downloadProgress.value = Math.min(99, Math.round((loaded * 100) / rangeTotal))
+              }
+            }
+            await Promise.all(Array.from({ length: Math.min(8, partCount) }, worker))
+            blob = new Blob(parts, { type: 'video/mp4' })
+          } else {
+            const resp = probe.ok && probe.body ? probe : await fetch(directHttpUrl, { signal: controller.signal })
+            if (!resp.ok || !resp.body) throw new Error(`HTTP ${resp.status}`)
+            const total = Number(resp.headers.get('content-length')) || selectedFormat.filesize || 0
+            downloadTotal.value = total
+            const reader = resp.body.getReader()
+            const chunks: BlobPart[] = []
+            let loaded = 0
+            for (;;) {
+              const { done, value } = await reader.read()
+              if (done) break
+              chunks.push(value)
+              loaded += value.length
+              downloadLoaded.value = loaded
+              if (total > 0) downloadProgress.value = Math.min(99, Math.round((loaded * 100) / total))
+            }
+            blob = new Blob(chunks, { type: 'video/mp4' })
           }
-          const blob = new Blob(chunks, { type: 'video/mp4' })
           const objectUrl = URL.createObjectURL(blob)
           const link = document.createElement('a')
           link.href = objectUrl
