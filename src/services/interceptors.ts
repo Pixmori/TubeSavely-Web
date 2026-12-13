@@ -88,7 +88,8 @@ export const createInterceptors = (api: AxiosInstance, toastStore: ToastStore) =
         errorMessage = error.message || 'Request configuration error'
       }
 
-      if (!isRefreshRequest) {
+      const isCanceled = error.code === 'ERR_CANCELED' || error.name === 'CanceledError' || error.name === 'AbortError'
+      if (!isRefreshRequest && !isCanceled) {
         toastStore.showToast(errorMessage, 'error')
       }
       return Promise.reject(error)
