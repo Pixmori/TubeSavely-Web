@@ -10,13 +10,13 @@
         <div class="flex items-center">
           <router-link 
             :to="localizedPath('/')"
-            class="text-lg sm:text-xl font-bold text-[#f32b2b] hover:text-[#ff4b4b] transition-colors"
+            class="text-lg sm:text-xl font-bold text-[#f32b2b] hover:text-[#ff4b4b] transition-colors whitespace-nowrap shrink-0"
           >
             TubeSavely
           </router-link>
 
           <!-- Desktop Navigation -->
-          <nav class="hidden md:flex items-center gap-3 ml-4 lg:gap-6 lg:ml-8">
+          <nav class="hidden lg:flex items-center gap-4 ml-6 xl:gap-6 xl:ml-8">
             <!-- Theme Toggle Button -->
             <button
               @click="themeStore.toggleTheme"
@@ -33,7 +33,7 @@
               v-for="item in navItems" 
               :key="item.path"
               :to="localizedPath(item.path)"
-              class="relative group py-2 flex items-center gap-1.5"
+              class="relative group py-2 flex items-center gap-1.5 whitespace-nowrap shrink-0"
               :class="[
                 $route.path === localizedPath(item.path)
                   ? 'text-[#f32b2b]' 
@@ -61,7 +61,7 @@
             rel="noopener noreferrer"
             aria-label="GitHub"
             title="GitHub"
-            class="hidden md:inline-flex items-center justify-center p-1.5 rounded-lg text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] hover:bg-gray-100/70 dark:hover:bg-gray-800/70 transition-colors"
+            class="hidden lg:inline-flex items-center justify-center p-1.5 rounded-lg text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] hover:bg-gray-100/70 dark:hover:bg-gray-800/70 transition-colors"
           >
             <Icon icon="ri:github-fill" class="w-5 h-5" />
           </a>
@@ -71,7 +71,7 @@
             @click="isMobileMenuOpen = !isMobileMenuOpen"
             :aria-label="t('Toggle navigation menu')"
             :aria-expanded="isMobileMenuOpen"
-            class="md:hidden text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] transition-colors"
+            class="lg:hidden text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] transition-colors"
           >
             <Icon 
               :icon="isMobileMenuOpen ? 'ri:close-line' : 'ri:menu-line'" 
@@ -83,16 +83,16 @@
             <UserMenu :user="userStore.localUser" />
           </template>
           <template v-else>
-            <div class="hidden md:flex items-center space-x-4">
+            <div class="hidden lg:flex items-center space-x-4">
               <router-link 
                 to="/login"
-                class="text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] transition-colors"
+                class="text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] transition-colors whitespace-nowrap"
               >
                 {{ t('Login') }}
               </router-link>
               <router-link 
                 to="/register"
-                class="btn-primary"
+                class="btn-primary whitespace-nowrap shrink-0"
               >
                 {{ t('Sign Up') }}
               </router-link>
@@ -110,7 +110,7 @@
         leave-from-class="transform translate-y-0 opacity-100"
         leave-to-class="transform -translate-y-4 opacity-0"
       >
-        <div v-if="isMobileMenuOpen" class="absolute top-full left-0 right-0 bg-white dark:bg-gray-900 shadow-lg rounded-b-lg py-4 px-4 md:hidden">
+        <div v-if="isMobileMenuOpen" class="absolute top-full left-0 right-0 bg-white dark:bg-gray-900 shadow-lg rounded-b-lg py-4 px-4 lg:hidden">
           <nav class="flex flex-col space-y-4">
             <button
               @click="themeStore.toggleTheme"
