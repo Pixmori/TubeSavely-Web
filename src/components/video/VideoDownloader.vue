@@ -59,7 +59,7 @@
           type="text"
           :placeholder="placeholder ?? t('Paste video URL here...')"
           :disabled="videoStore.isLoading || isBusy"
-          class="flex-1 form-input bg-white dark:bg-gray-800 text-gray-800 dark:text-white pr-[120px]"
+          class="flex-1 form-input bg-white dark:bg-gray-800 text-gray-800 dark:text-white pr-[168px]"
         />
         <div class="absolute right-2 flex items-center space-x-2">
           <button
