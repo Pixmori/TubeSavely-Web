@@ -16,7 +16,7 @@
           </router-link>
 
           <!-- Desktop Navigation -->
-          <nav class="hidden lg:flex items-center gap-4 ml-6 xl:gap-6 xl:ml-8">
+          <nav class="hidden md:flex items-center gap-2 ml-3 text-sm lg:gap-5 lg:ml-6 lg:text-base xl:gap-6 xl:ml-8">
             <!-- Theme Toggle Button -->
             <button
               @click="themeStore.toggleTheme"
@@ -42,7 +42,7 @@
             >
               <Icon 
                 :icon="item.icon" 
-                class="w-4 h-4 opacity-60 transition-colors" 
+                class="hidden lg:block w-4 h-4 opacity-60 transition-colors" 
                 :class="{ 'opacity-100': $route.path === localizedPath(item.path) }"
               />
               <span class="transition-colors">{{ t(item.name) }}</span>
@@ -61,7 +61,7 @@
             rel="noopener noreferrer"
             aria-label="GitHub"
             title="GitHub"
-            class="hidden lg:inline-flex items-center justify-center p-1.5 rounded-lg text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] hover:bg-gray-100/70 dark:hover:bg-gray-800/70 transition-colors"
+            class="hidden xl:inline-flex items-center justify-center p-1.5 rounded-lg text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] hover:bg-gray-100/70 dark:hover:bg-gray-800/70 transition-colors"
           >
             <Icon icon="ri:github-fill" class="w-5 h-5" />
           </a>
@@ -71,7 +71,7 @@
             @click="isMobileMenuOpen = !isMobileMenuOpen"
             :aria-label="t('Toggle navigation menu')"
             :aria-expanded="isMobileMenuOpen"
-            class="lg:hidden text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] transition-colors"
+            class="md:hidden text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] transition-colors"
           >
             <Icon 
               :icon="isMobileMenuOpen ? 'ri:close-line' : 'ri:menu-line'" 
@@ -83,7 +83,7 @@
             <UserMenu :user="userStore.localUser" />
           </template>
           <template v-else>
-            <div class="hidden lg:flex items-center space-x-4">
+            <div class="hidden md:flex items-center space-x-3 lg:space-x-4 text-sm lg:text-base">
               <router-link 
                 to="/login"
                 class="text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] dark:hover:text-[#f32b2b] transition-colors whitespace-nowrap"
@@ -110,7 +110,7 @@
         leave-from-class="transform translate-y-0 opacity-100"
         leave-to-class="transform -translate-y-4 opacity-0"
       >
-        <div v-if="isMobileMenuOpen" class="absolute top-full left-0 right-0 bg-white dark:bg-gray-900 shadow-lg rounded-b-lg py-4 px-4 lg:hidden">
+        <div v-if="isMobileMenuOpen" class="absolute top-full left-0 right-0 bg-white dark:bg-gray-900 shadow-lg rounded-b-lg py-4 px-4 md:hidden">
           <nav class="flex flex-col space-y-4">
             <button
               @click="themeStore.toggleTheme"
@@ -137,7 +137,7 @@
             >
               <Icon 
                 :icon="item.icon" 
-                class="w-4 h-4 opacity-60 transition-colors" 
+                class="hidden lg:block w-4 h-4 opacity-60 transition-colors" 
                 :class="{ 'opacity-100': $route.path === localizedPath(item.path) }"
               />
               <span class="transition-colors">{{ t(item.name) }}</span>
