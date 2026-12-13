@@ -290,12 +290,6 @@
         <template v-else-if="videoStore.downloadStatus === 'downloading'">
           <Icon icon="ri:download-2-line" class="w-5 h-5 animate-bounce" />
           <span class="font-semibold">{{ t('Downloading...') }} {{ videoStore.downloadProgress }}%</span>
-          <span v-if="videoStore.downloadTotal > 0" class="text-xs opacity-85 font-mono hidden sm:inline">
-            ({{ formatBytes(videoStore.downloadLoaded) }} / {{ formatBytes(videoStore.downloadTotal) }})
-          </span>
-          <span v-else-if="videoStore.downloadLoaded > 0" class="text-xs opacity-85 font-mono hidden sm:inline">
-            ({{ formatBytes(videoStore.downloadLoaded) }})
-          </span>
         </template>
 
         <!-- Case 3: Completed Success -->
