@@ -83,7 +83,7 @@
           <!-- 当前支持的平台 -->
           <div>
             <h2 class="text-2xl font-semibold text-gray-800 dark:text-white mb-6">{{ t('Currently Supported') }}</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
               <component
                 :is="platform.to ? 'router-link' : 'div'"
                 v-for="platform in platforms"
