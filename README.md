@@ -25,13 +25,13 @@ English | [简体中文](./README.zh-CN.md)
 
 ## 🌐 TubeSavely Ecosystem
 
-TubeSavely consists of three projects for parsing and downloading media across platforms.
+TubeSavely has two open-source clients, Flutter and Web. Both use the same backend service, whose source code is private.
 
 | Project | Stack | Role | Repository | Demo or downloads |
 | :--- | :--- | :--- | :--- | :--- |
 | **TubeSavely** | Flutter 3 + Dart | iOS / Android / Windows / macOS / Linux native client with desktop conversion and compression | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely-02569B?logo=flutter)](https://github.com/Pixmori/TubeSavely) | [Releases](https://github.com/Pixmori/TubeSavely/releases) |
 | **TubeSavely-Web** (this repository) | Vue 3 + TypeScript + Vite | Responsive web client for parsing, format selection, and downloads | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely--Web-4FC08D?logo=vuedotjs)](https://github.com/Pixmori/TubeSavely-Web) | [Live web app](https://tubesavely.com) |
-| **TubeSavely-Backend** | Python 3 + FastAPI + yt-dlp | Media extraction, task queue, payments, credits, and download API | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely--Backend-3776AB?logo=python)](https://github.com/Pixmori/TubeSavely-Backend) | [Swagger API docs](https://tubesavely-server.vercel.app/docs) |
+| **Backend service** | Python + FastAPI | Media parsing, task management and authenticated downloads | Private repository | — |
 
 ---
 
@@ -63,7 +63,7 @@ TubeSavely consists of three projects for parsing and downloading media across p
 ### 🛠️ Prerequisites
 - Node.js 20.x or later
 - pnpm 12.8.1
-- Access to a [TubeSavely-Backend](https://github.com/Pixmori/TubeSavely-Backend) API
+- Access to the TubeSavely API. You do not need access to the backend repository.
 
 ### 💻 Run Locally
 ```bash
