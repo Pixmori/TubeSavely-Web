@@ -25,13 +25,13 @@
 
 ## 🌐 TubeSavely 系列项目生态
 
-TubeSavely 是一套完整的跨平台音视频解析与下载解决方案，由三个独立且深度联动的核心项目协同构成：
+TubeSavely 的 Flutter 和 Web 客户端均已开源，共用的后端服务源码未公开。
 
 | 项目 / 客户端 | 技术栈 | 职责与定位 | 仓库地址 | 在线体验 / 交付物 |
 | :--- | :--- | :--- | :--- | :--- |
 | **TubeSavely** | Flutter 3 + Dart | iOS / Android / Windows / macOS / Linux 客户端，提供原生交互与桌面端视频转换/压缩 | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely-02569B?logo=flutter)](https://github.com/Pixmori/TubeSavely) | [Releases 下载](https://github.com/Pixmori/TubeSavely/releases) |
 | **TubeSavely-Web** (当前仓库) | Vue 3 + TypeScript + Vite | 现代化响应式 Web 端，无须安装即开即用，支持在线解析、格式筛选与下载 | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely--Web-4FC08D?logo=vuedotjs)](https://github.com/Pixmori/TubeSavely-Web) | [访问 Web 演示站](https://tubesavely.com) |
-| **TubeSavely-Backend** | Python 3 + FastAPI + yt-dlp | 核心音视频解析引擎、任务队列、多平台提取、支付积分与下载分发 API | [![GitHub](https://img.shields.io/badge/GitHub-TubeSavely--Backend-3776AB?logo=python)](https://github.com/Pixmori/TubeSavely-Backend) | [Swagger API 文档](https://tubesavely-server.vercel.app/docs) |
+| **后端服务** | Python + FastAPI | 媒体解析、任务管理与鉴权下载 | 私有仓库 | — |
 
 ---
 
@@ -62,7 +62,7 @@ TubeSavely 是一套完整的跨平台音视频解析与下载解决方案，由
 ### 🛠️ 前置条件
 - Node.js 20.x 或更高版本
 - pnpm 8.x 或更高版本
-- 可访问的 [TubeSavely-Backend](https://github.com/Pixmori/TubeSavely-Backend) 后端 API
+- 能连接 TubeSavely API，无需访问后端源码仓库。
 
 ### 💻 本地运行
 ```bash
