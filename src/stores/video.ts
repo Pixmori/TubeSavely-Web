@@ -312,6 +312,10 @@ export const useVideoStore = defineStore('video', () => {
         (progress, loaded, total) => {
           downloadStatus.value = 'downloading'
           downloadLoaded.value = loaded
+          // Never show loaded beyond the total (estimates can undershoot).
+          if (downloadTotal.value > 0 && loaded > downloadTotal.value) {
+            downloadTotal.value = loaded
+          }
           if (total > 0) {
             downloadTotal.value = total
             downloadProgress.value = progress
