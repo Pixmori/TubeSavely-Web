@@ -234,7 +234,7 @@ export const landingPages: Record<string, PlatformPage> = {
     benefits: ['Free online YouTube video parsing and downloads', 'Supports MP4, HD, 4K, and audio tracks when provided by the source', 'No software or browser extension required', 'Optional open-source desktop and Android APK app for conversion'],
     faqs: [
       { question: 'Is TubeSavely free to use?', answer: 'Yes. Video parsing and downloads are free, and sign-in is optional.' },
-      { question: 'Can I download YouTube videos in 4K or extract MP3 audio?', answer: 'TubeSavely displays all video resolutions (including 1080p HD and 4K) and audio-only tracks returned for the video. For local MP3 conversion, you can also use the free TubeSavely client app.' },
+      { question: 'Can I download YouTube videos in 4K or extract MP3 audio?', answer: 'TubeSavely displays all video resolutions (including 1080p HD and 4K) and audio-only tracks returned for the video. Pick an audio track and it downloads as a 192kbps MP3 file directly in your browser.' },
       { question: 'Can I download private or restricted videos?', answer: 'No guarantee is made for private, age-restricted, region-restricted, or otherwise inaccessible videos. Only use content you are authorized to access and save.' },
       { question: 'Why might a YouTube link fail?', answer: 'The video may be unavailable, restricted, or temporarily inaccessible, or the source platform may have changed its delivery methods.' }
     ],
@@ -565,19 +565,19 @@ export const landingPages: Record<string, PlatformPage> = {
   },
   'youtube-to-mp3': {
     heading: 'YouTube to MP3 Audio Downloader',
-    intro: 'Extract audio tracks from publicly accessible YouTube videos online for free. Paste a YouTube link to inspect available audio streams in your browser, or convert saved files to MP3 locally with the TubeSavely app.',
-    benefitsTitle: 'Save YouTube audio online or convert to MP3 locally',
-    benefitsIntro: 'YouTube delivers standalone audio tracks alongside video streams. TubeSavely lets you inspect bitrates and download audio-only streams directly in the browser, while the free TubeSavely desktop and Android app handles local MP3 conversion.',
+    intro: 'Convert publicly accessible YouTube videos to MP3 online for free. Paste a YouTube link, pick an audio track, and download a 192kbps MP3 file directly in your browser — no app or sign-in required.',
+    benefitsTitle: 'Convert YouTube to MP3 online, right in your browser',
+    benefitsIntro: 'YouTube delivers standalone audio tracks alongside video streams. TubeSavely lists those tracks with their bitrates and converts the one you pick to a standard 192kbps MP3 file on download, so it plays everywhere.',
     steps: [
       { title: 'Copy a public YouTube link', description: 'Open the public YouTube video you have permission to save and copy its URL.' },
-      { title: 'Paste and inspect audio tracks', description: 'Submit the link in TubeSavely to list all available audio-only streams and bitrates.' },
-      { title: 'Download audio or convert to MP3', description: 'Save an audio-only track directly in your browser, or use the TubeSavely client app if you need local MP3 format conversion.' },
+      { title: 'Paste and inspect audio tracks', description: 'Submit the link in TubeSavely to list all available audio-only streams and bitrates, then switch to the AUDIO filter.' },
+      { title: 'Download your MP3', description: 'Click download on an audio track and TubeSavely converts it to a 192kbps MP3 file in your browser.' },
     ],
-    benefits: ['Free online YouTube audio extraction with no sign-in required', 'Inspect audio bitrate, codec, and file size before downloading', 'Works in mobile and desktop browsers with no extension', 'Open-source TubeSavely app available for local MP3 conversion'],
+    benefits: ['Free online YouTube to MP3 conversion with no sign-in required', 'Real 192kbps MP3 files that play on any device', 'Inspect audio bitrate and file size before downloading', 'Works in mobile and desktop browsers with no extension or app'],
     faqs: [
-      { question: 'Does TubeSavely convert YouTube videos to MP3 online?', answer: 'In the browser, TubeSavely lists the standalone audio tracks returned by YouTube (such as M4A, WebM, or Opus) for direct download. If you need an MP3 file specifically, the free TubeSavely desktop and mobile app includes local format conversion.' },
+      { question: 'Does TubeSavely convert YouTube videos to MP3 online?', answer: 'Yes. Pick any audio-only track from the parsed format list and TubeSavely converts it to a standard 192kbps MP3 file during download, directly in your browser. No app or extension is needed.' },
       { question: 'Is extracting YouTube audio free?', answer: 'Yes. Parsing and downloading available audio streams is completely free, and sign-in is optional.' },
-      { question: 'Can I choose audio bitrate and quality?', answer: 'Yes. When YouTube returns multiple audio bitrates for a video, TubeSavely displays each option so you can choose higher quality or smaller file size.' },
+      { question: 'Can I choose audio bitrate and quality?', answer: 'YouTube returns audio tracks at different source bitrates and TubeSavely shows each one. Whichever you pick is converted to a 192kbps MP3, so choosing the highest source bitrate gives the best result.' },
       { question: 'Can I also download the video as MP4?', answer: 'Yes. Every parsed link shows both video (MP4/HD/4K) and audio-only options returned by the source.' },
     ],
     relatedLinks: [
@@ -588,19 +588,19 @@ export const landingPages: Record<string, PlatformPage> = {
   },
   'youtube-to-mp3-zh': {
     heading: 'YouTube 转 MP3 音频提取下载',
-    intro: '免费在线提取公开 YouTube 视频中的音频轨道。粘贴 YouTube 链接即可在浏览器中查看可用纯音频流并保存，也可搭配开源 TubeSavely 客户端在本地转换为 MP3 格式。',
-    benefitsTitle: '在线提取 YouTube 纯音频，或用客户端本地转 MP3',
-    benefitsIntro: 'YouTube 通常会为视频提供独立音轨。TubeSavely 网页版可展示不同码率和编码的纯音频选项供直接下载；如需统一转为 MP3，可使用免费的 TubeSavely 桌面或移动客户端。',
+    intro: '免费在线把公开 YouTube 视频转成 MP3。粘贴 YouTube 链接、选择音频轨道，即可在浏览器直接下载 192kbps MP3 文件，无需安装客户端或登录。',
+    benefitsTitle: '在线把 YouTube 转成 MP3，浏览器直接下载',
+    benefitsIntro: 'YouTube 通常会为视频提供独立音轨。TubeSavely 会列出这些音轨及码率，你选中的音轨在下载时会被转换为标准 192kbps MP3 文件，任何设备都能播放。',
     steps: [
       { title: '复制公开 YouTube 链接', description: '打开你有权保存的公开 YouTube 视频并复制链接。' },
       { title: '粘贴并查看音频轨道', description: '将链接提交到 TubeSavely，在结果中筛选纯音频（AUDIO）选项。' },
-      { title: '下载音频或转为 MP3', description: '直接保存来源提供的音频流，或使用 TubeSavely 客户端在本地转换为 MP3。' },
+      { title: '下载 MP3', description: '点击音频轨道的下载，TubeSavely 会在浏览器中把它转换为 192kbps MP3 文件。' },
     ],
-    benefits: ['免费在线提取公开 YouTube 音频，无需强制登录', '下载前展示音频码率、编码与文件大小', '支持电脑和手机浏览器直接使用，无需安装插件', '搭配开源客户端支持本地转码为 MP3'],
+    benefits: ['免费在线 YouTube 转 MP3，无需强制登录', '真正的 192kbps MP3 文件，任何设备都能播放', '下载前展示音频码率与文件大小', '支持电脑和手机浏览器直接使用，无需插件或客户端'],
     faqs: [
-      { question: '网页版能直接把 YouTube 转成 MP3 吗？', answer: '网页版会直接列出 YouTube 返回的独立音轨（如 M4A、WebM/Opus）供高速下载；如果你需要标准 MP3 文件，可以使用免费开源的 TubeSavely 客户端进行本地格式转换。' },
+      { question: '网页版能直接把 YouTube 转成 MP3 吗？', answer: '可以。在解析结果中选择任意纯音频轨道，TubeSavely 会在下载时把它转换为标准 192kbps MP3 文件，直接在浏览器完成，无需客户端或插件。' },
       { question: '提取 YouTube 音频收费吗？', answer: '完全免费，解析与下载均不收费，也不强制注册登录。' },
-      { question: '可以选择音频码率吗？', answer: '可以。当来源返回多种码率的音轨时，TubeSavely 会全部展示供你按需选择。' },
+      { question: '可以选择音频码率吗？', answer: 'YouTube 返回的音轨有不同源码率，TubeSavely 会全部展示。无论选哪条都会转换为 192kbps MP3，选源码率最高的效果最好。' },
       { question: '同时需要下载 MP4 视频怎么办？', answer: '解析结果会同时列出视频格式与纯音频轨道，你可以直接切换到 MP4/HD/4K 格式保存。' },
     ],
     relatedLinks: [
@@ -668,7 +668,7 @@ export const landingPages: Record<string, PlatformPage> = {
     benefits: ['Supports public YouTube Shorts links on mobile and desktop', 'Inspect HD MP4 and watermark-free source streams before saving', 'Extract audio tracks from Shorts when provided by YouTube', 'Free online tool with no software or extension required'],
     faqs: [
       { question: 'Are downloaded YouTube Shorts watermark-free?', answer: 'TubeSavely downloads the clean media streams returned by YouTube without adding any watermark. Any text or logo edited into the original video by the creator remains part of the video.' },
-      { question: 'Can I download audio or MP3 from a YouTube Short?', answer: 'Yes. Select an audio-only track from the parsed format list, or convert it to MP3 locally with the TubeSavely app.' },
+      { question: 'Can I download audio or MP3 from a YouTube Short?', answer: 'Yes. Select an audio-only track from the parsed format list and it downloads as a 192kbps MP3 file directly in your browser.' },
       { question: 'Does it work on iPhone, Android, and desktop browsers?', answer: 'Yes. TubeSavely runs in modern mobile and desktop browsers with no installation required.' },
     ],
     relatedLinks: [
