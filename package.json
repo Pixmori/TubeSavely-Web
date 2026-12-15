@@ -15,6 +15,7 @@
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "build": "vue-tsc && vite build && node scripts/prerender-seo-pages.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
