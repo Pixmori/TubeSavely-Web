@@ -32,6 +32,22 @@
               <span class="font-semibold text-gray-800 dark:text-white">{{ t('YouTube Video Downloader') }}</span>
               <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('How to save supported YouTube videos') }}</span>
             </router-link>
+            <router-link :to="localizedPath('/youtube-to-mp3')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('YouTube to MP3 Converter') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('Extract audio tracks from public YouTube videos') }}</span>
+            </router-link>
+            <router-link :to="localizedPath('/youtube-to-mp4')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('YouTube to MP4 Converter') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('Save public YouTube videos in 1080p HD or 4K MP4') }}</span>
+            </router-link>
+            <router-link :to="localizedPath('/youtube-shorts-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('YouTube Shorts Downloader') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('Save public YouTube Shorts in HD MP4 or audio') }}</span>
+            </router-link>
+            <router-link :to="localizedPath('/pinterest-video-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('Pinterest Video Downloader') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('Save public Pinterest Video Pins in HD and 4K') }}</span>
+            </router-link>
             <router-link :to="localizedPath('/tiktok-video-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
               <span class="font-semibold text-gray-800 dark:text-white">{{ t('TikTok Video Downloader') }}</span>
               <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('How to save supported TikTok videos') }}</span>
@@ -39,6 +55,14 @@
             <router-link :to="localizedPath('/instagram-video-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
               <span class="font-semibold text-gray-800 dark:text-white">{{ t('Instagram Video Downloader') }}</span>
               <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('How to save supported Reels and videos') }}</span>
+            </router-link>
+            <router-link :to="localizedPath('/instagram-story-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('Instagram Story Downloader') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('Check and save publicly accessible Instagram Stories') }}</span>
+            </router-link>
+            <router-link :to="localizedPath('/reddit-video-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('Reddit Video Downloader') }}</span>
+              <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('Save public Reddit videos with sound when available') }}</span>
             </router-link>
             <router-link :to="localizedPath('/download-youtube-video')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
               <span class="font-semibold text-gray-800 dark:text-white">{{ t('Download YouTube Video') }}</span>
@@ -137,9 +161,9 @@ const platforms: { name: string; icon: string; to?: string }[] = [
   { name: 'Vevo', icon: 'ri:music-fill' },
   
   // 社交平台
-  { name: 'Reddit', icon: 'mdi:reddit' },
+  { name: 'Reddit', icon: 'mdi:reddit', to: '/reddit-video-downloader' },
   { name: 'LinkedIn', icon: 'mdi:linkedin' },
-  { name: 'Pinterest', icon: 'mdi:pinterest' },
+  { name: 'Pinterest', icon: 'mdi:pinterest', to: '/pinterest-video-downloader' },
   { name: 'Tumblr', icon: 'mdi:tumblr' },
   { name: 'VK', icon: 'ri:vk-fill' },
   
