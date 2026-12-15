@@ -159,7 +159,11 @@ export const useVideoStore = defineStore('video', () => {
       downloadTotal.value = selectedFormat.filesize || 0
 
       const fileName = (videoInfo.value?.title || 'video').replace(/[\\/:*?"<>|]/g, '_')
-      const extension = selectedFormat.ext || 'mp4'
+      const isYouTube = /(youtube\.com|youtu\.be)/i.test(videoInfo.value?.url || '')
+      const isAudioOnly = selectedFormat.vcodec === 'none'
+      // YouTube audio-only downloads are transcoded to MP3 by the server,
+      // whatever container the source track used (m4a/webm/opus).
+      const extension = isYouTube && isAudioOnly ? 'mp3' : (selectedFormat.ext || 'mp4')
 
       // 优先使用解析出的直链由浏览器原生直下，避免服务端重复下载与带宽占用；
       // 仅当音视频分离且需要带音频合并（acodec === 'none' 且非静音/纯视频模式）时，才回退服务端混流中转。
@@ -180,8 +184,12 @@ export const useVideoStore = defineStore('video', () => {
       const pageUrl = videoInfo.value.url || ''
       const needsServerDownload =
         needsServerMux ||
+        (isYouTube && isAudioOnly) ||
         /\.m3u8($|\?)/i.test(directHttpUrl || '') ||
-        /(xiaohongshu\.com|xhslink\.com|rednote\.com|bilibili\.com|kuaishou\.com)/i.test(pageUrl)
+        // YouTube googlevideo URLs are signed for the server egress IP that
+        // parsed them; opening one from the user's browser returns 403.
+        // Audio-only tracks also need the server to transcode them to MP3.
+        /(youtube\.com|youtu\.be|xiaohongshu\.com|xhslink\.com|rednote\.com|bilibili\.com|kuaishou\.com)/i.test(pageUrl)
 
       // Tencent CDN sends Access-Control-Allow-Origin: *, so fetch the MP4
       // straight from the browser (fast on China networks; the server's
