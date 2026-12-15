@@ -325,9 +325,9 @@
         <!-- Case 8: Ready to Download -->
         <template v-else-if="selectedFormat">
           <Icon icon="ri:download-cloud-2-line" class="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
-          <span>{{ t('Download {0}', t(selectedFormat.label || `${selectedFormat.height || 720}p ${selectedFormat.ext.toUpperCase()}`)) }}</span>
-          <span v-if="selectedFormat.filesize" class="text-xs bg-white/20 px-2 py-0.5 rounded-full font-normal opacity-90 hidden sm:inline">
-            {{ formatBytes(selectedFormat.filesize) }}
+          <span>{{ t('Download {0}', t(displayFormatLabel(selectedFormat))) }}</span>
+          <span v-if="displayFormatSize(selectedFormat)" class="text-xs bg-white/20 px-2 py-0.5 rounded-full font-normal opacity-90 hidden sm:inline">
+            {{ formatBytes(displayFormatSize(selectedFormat)) }}
           </span>
         </template>
 
@@ -456,7 +456,7 @@ const displayFormatExt = (format: VideoFormat) =>
   isYouTubeAudio(format) ? 'MP3' : format.ext.toUpperCase()
 const displayFormatLabel = (format: VideoFormat) => {
   const label = format.label || format.format_note || 'Original'
-  return isYouTubeAudio(format) ? label.replace(/\b(m4a|webm|opus)\b/i, 'MP3') : label
+  return isYouTubeAudio(format) ? label.replace(/\b(m4a|webm|opus|mp4)\b/i, 'MP3') : label
 }
 const displayFormatCodec = (format: VideoFormat) =>
   isYouTubeAudio(format) ? 'mp3' : (format.vcodec !== 'none' ? format.vcodec : format.acodec)
