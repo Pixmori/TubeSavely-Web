@@ -259,7 +259,7 @@ export const landingPages: Record<string, PlatformPage> = {
       { question: 'Is the TikTok downloader free?', answer: 'Yes. TubeSavely provides video parsing and downloads for free, and sign-in is optional.' },
       { question: 'Does it work with every TikTok video?', answer: 'No. Private, removed, region-restricted, or otherwise inaccessible videos may not be available. Platform changes can also affect extraction.' },
       { question: 'Does TubeSavely remove the TikTok watermark?', answer: 'TubeSavely does not promise watermark removal. If the source provides a watermark-free or HD stream, it appears in the format list.' },
-      { question: 'Can I download TikTok sound or MP3 audio?', answer: 'When TikTok returns an audio-only stream for the post, you can select it directly in the format list or convert the downloaded file with the TubeSavely app.' }
+      { question: 'Can I download TikTok sound or audio?', answer: 'When TikTok returns an audio-only stream for the post, you can select it directly in the format list and save it in its source format, or convert the downloaded file to MP3 with the TubeSavely app.' }
     ],
     relatedLinks: [
       { label: 'TikTok No Watermark Downloader', to: '/tiktok-no-watermark' },
@@ -362,7 +362,7 @@ export const landingPages: Record<string, PlatformPage> = {
     benefits: ['免费在线解析下载公开 YouTube 视频', '支持 MP4、1080p 高清、4K 与纯音频（取决于来源）', '无需安装软件或 Chrome 扩展，浏览器里直接用', '开源客户端额外支持本地格式转换与压缩'],
     faqs: [
       { question: 'YouTube视频下载是免费的吗？', answer: '是的，TubeSavely 的解析和下载都是免费的，无需强制登录即可使用。' },
-      { question: '怎么在线下载 YouTube 4K 视频或提取 MP3？', answer: '复制公开视频链接粘贴到 TubeSavely 即可查看来源返回的 4K 视频流与纯音频轨道；如需本地转换为 MP3，也可使用开源 TubeSavely 客户端。' },
+      { question: '怎么在线下载 YouTube 4K 视频或提取 MP3？', answer: '复制公开视频链接粘贴到 TubeSavely 即可查看来源返回的 4K 视频流与纯音频轨道；选择纯音频轨道下载，浏览器里直接得到 192kbps MP3 文件。' },
       { question: '能选画质和 MP4 格式吗？', answer: '可以。TubeSavely 会显示来源为该视频提供的格式和画质选项，MP4 通常都有；具体可选画质取决于视频和来源提供的格式。' },
       { question: '需要安装软件或浏览器扩展吗？', answer: '不需要。TubeSavely 直接在浏览器里运行，粘贴链接即可下载，不用装桌面软件或扩展。' },
       { question: '链接下载失败怎么办？', answer: '先确认链接是公开的、视频仍然可以观看。私有、年龄限制、地区限制或已删除的视频可能无法下载；来源平台的播放方式偶尔也会变化。' }

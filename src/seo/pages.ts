@@ -110,8 +110,8 @@ export const seoPages: SeoPage[] = [
     description: '免费在线下载公开 YouTube Shorts 短视频，粘贴链接即可查看高清 MP4、无水印源格式或音频轨道并直接保存。',
   }),
   ...pagePair('tiktok-video-downloader', {
-    path: '/tiktok-video-downloader', platform: 'tiktok', title: 'TikTok Video Downloader - Free Online HD & MP3',
-    description: 'Free online TikTok video downloader. Paste a public link to check HD, 4K, no-watermark video, or MP3 audio formats returned by the source.',
+    path: '/tiktok-video-downloader', platform: 'tiktok', title: 'TikTok Video Downloader - Free Online HD & Audio',
+    description: 'Free online TikTok video downloader. Paste a public link to check HD, 4K, no-watermark video, or audio formats returned by the source.',
   }, {
     path: '/zh-CN/tiktok-video-downloader', platform: 'tiktok-zh', title: 'TikTok 视频下载网站 - 免费在线高清与音频保存 | TubeSavely',
     description: '免费在线 TikTok 视频下载网站，粘贴公开视频链接即可查看 HD/4K、无水印或音频格式并保存，无需安装软件。',
