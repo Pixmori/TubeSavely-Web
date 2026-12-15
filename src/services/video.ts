@@ -43,7 +43,12 @@ export const createVideoService = (api: AxiosInstance) => ({
         onDownloadProgress: (progressEvent) => {
           if (onProgress) {
             const loaded = progressEvent.loaded || 0
-            const total = progressEvent.total || 0
+            // Streamed/muxed downloads have no Content-Length; the server
+            // sends its size estimate (e.g. MP3 output size, which differs
+            // from the source track size) in X-Estimated-Content-Length.
+            const xhr = (progressEvent as any).event?.target
+            const estimated = Number(xhr?.getResponseHeader?.('x-estimated-content-length')) || 0
+            const total = progressEvent.total || estimated
             let progress = 0
             if (total > 0) {
               progress = Math.min(100, Math.round((loaded * 100) / total))
