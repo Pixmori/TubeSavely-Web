@@ -53,7 +53,7 @@
               <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('Check source formats across platforms') }}</span>
             </router-link>
             <router-link :to="localizedPath('/tiktok-video-download-no-watermark')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">
-              <span class="font-semibold text-gray-800 dark:text-white">{{ t('TikTok Video Download No Watermark') }}</span>
+              <span class="font-semibold text-gray-800 dark:text-white">{{ t('TikTok Watermark-Free Download Guide') }}</span>
               <span class="mt-2 block text-sm text-gray-500 dark:text-gray-400">{{ t('From the TikTok share link to the saved file') }}</span>
             </router-link>
             <router-link :to="localizedPath('/twitter-video-downloader')" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-[#f32b2b]/50 hover:bg-[#f32b2b]/5 transition-colors">

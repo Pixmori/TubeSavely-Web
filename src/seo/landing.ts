@@ -82,7 +82,7 @@ export const landingPages: Record<string, PlatformPage> = {
       { question: 'What if a Threads or Facebook link has no formats?', answer: 'Check that the link opens a public video. Availability can also depend on the source platform, account restrictions, and region.' },
     ],
     relatedLinks: [
-      { label: 'TikTok Video Download No Watermark', to: '/tiktok-video-download-no-watermark' },
+      { label: 'TikTok No Watermark Downloader', to: '/tiktok-no-watermark' },
       { label: 'Instagram Video Downloader', to: '/instagram-video-downloader' },
     ],
   },
@@ -103,12 +103,12 @@ export const landingPages: Record<string, PlatformPage> = {
       { question: 'Threads 或 Facebook 链接无结果怎么办？', answer: '先确认链接可公开访问。平台限制、账号权限和地区也可能影响结果。' },
     ],
     relatedLinks: [
-      { label: 'TikTok Video Download No Watermark', to: '/tiktok-video-download-no-watermark' },
+      { label: 'TikTok No Watermark Downloader', to: '/tiktok-no-watermark' },
       { label: 'Instagram Video Downloader', to: '/instagram-video-downloader' },
     ],
   },
   'tiktok-watermark-guide': {
-    heading: 'TikTok Video Download No Watermark',
+    heading: 'How to Download TikTok Videos Without a Watermark',
     intro: 'Start with TikTok’s Share → Copy link on the original post. This guide walks through opening the shared link, checking the returned formats, and saving the available source version on your device.',
     benefitsTitle: 'From the Share menu to a saved file',
     benefitsIntro: 'If TikTok opens a shortened link, confirm it points to the original public post before pasting it into TubeSavely. You can review format and quality before saving a file.',
@@ -125,7 +125,6 @@ export const landingPages: Record<string, PlatformPage> = {
     ],
     relatedLinks: [
       { label: 'TikTok No Watermark Downloader', to: '/tiktok-no-watermark' },
-      { label: 'Video Downloader No Watermark', to: '/video-downloader-no-watermark' },
     ],
   },
   'tiktok-watermark-guide-zh': {
@@ -165,7 +164,7 @@ export const landingPages: Record<string, PlatformPage> = {
     relatedLinks: [{ label: 'TikTok No Watermark Downloader', to: '/tiktok-no-watermark' }],
   },
   'instagram-zh': {
-    heading: 'Instagram 视频下载与无水印格式',
+    heading: 'Instagram Reels 和视频下载',
     intro: '粘贴公开的 Instagram 视频或 Reels 链接，查看是否有无水印版本。TubeSavely 只提供来源返回的格式。',
     benefitsTitle: '保存公开 Reels 和视频',
     benefitsIntro: 'Reels 和普通视频都可以通过公开链接提交。可用清晰度会随原始内容变化。',
@@ -184,7 +183,7 @@ export const landingPages: Record<string, PlatformPage> = {
     relatedLinks: [{ label: 'Video Downloader No Watermark', to: '/video-downloader-no-watermark' }],
   },
   'youtube-mp4-zh': {
-    heading: '下载 YouTube 视频为 MP4',
+    heading: '免费在线下载 YouTube 视频，支持高清 MP4',
     intro: '想在浏览器或设备上播放 YouTube 视频？解析你有权保存的公开视频，查看是否提供 MP4，再选择适合的画质。',
     benefitsTitle: '按设备选择 MP4 和清晰度',
     benefitsIntro: '先根据解析结果检查文件格式、画质和大小。较高画质通常需要更多存储空间，实际选项取决于原始视频。',
@@ -197,7 +196,7 @@ export const landingPages: Record<string, PlatformPage> = {
     faqs: [
       { question: '每个 YouTube 视频都能下载为 MP4 吗？', answer: '可用格式取决于来源。若结果没有 MP4，可以查看当前返回的其他格式。' },
       { question: '为什么没有 1080p 或更高画质？', answer: '画质取决于来源提供的版本，解析结果会列出当前可用选项。' },
-      { question: '需要付费吗？', answer: 'TubeSavely 提供免费的解析和下载，无需强制登录即可使用。' },
+      { question: '可以免费在线下载 YouTube 视频吗？', answer: '可以。用浏览器粘贴链接即可免费解析和下载，无需安装软件或登录。' },
     ],
     relatedLinks: [{ label: 'YouTube Video Downloader', to: '/youtube-video-downloader' }],
   },
@@ -217,7 +216,10 @@ export const landingPages: Record<string, PlatformPage> = {
       { question: '如果结果只返回带水印格式呢？', answer: '可以按需选择现有格式，或在获得授权后向创作者获取原始文件。' },
       { question: '私密和地区受限视频可以用吗？', answer: '仅支持可访问的公开视频。地区或权限限制可能使视频无法解析。' },
     ],
-    relatedLinks: [{ label: 'TikTok Video Downloader', to: '/tiktok-video-downloader' }],
+    relatedLinks: [
+      { label: 'TikTok Video Downloader', to: '/tiktok-video-downloader' },
+      { label: 'TikTok Watermark-Free Download Guide', to: '/tiktok-video-download-no-watermark' },
+    ],
   },
   youtube: {
     heading: 'YouTube Video Downloader',
@@ -253,11 +255,12 @@ export const landingPages: Record<string, PlatformPage> = {
       { question: 'Does it work with every TikTok video?', answer: 'No. Private, removed, region-restricted, or otherwise inaccessible videos may not be available. Platform changes can also affect extraction.' },
       { question: 'Does TubeSavely remove the TikTok watermark?', answer: 'TubeSavely does not promise watermark removal. The result depends on the media formats provided by the source.' },
       { question: 'Can I download someone else’s TikTok video?', answer: 'Only download videos when you have permission or another lawful basis to do so. Respect the creator’s rights and TikTok’s terms.' }
-    ]
+    ],
+    relatedLinks: [{ label: 'TikTok No Watermark Downloader', to: '/tiktok-no-watermark' }],
   },
   instagram: {
-    heading: 'Instagram Video Downloader Without Watermark',
-    intro: 'Check whether a public Instagram Reel or video is available without a watermark. Copy the original share link and review the formats Instagram makes available. TubeSavely cannot guarantee a watermark-free version.',
+    heading: 'Instagram Reels Downloader',
+    intro: 'Paste the share link for a public Instagram Reel or video, then choose an available format to save it. Watermark-free versions are available when Instagram provides them.',
     benefitsTitle: 'Check what the source provides for your Reel',
     benefitsIntro: 'TubeSavely can process supported Instagram video links when the source makes the media accessible. Private accounts, login-gated posts, and restricted content may not be available.',
     steps: [
@@ -279,8 +282,8 @@ export const landingPages: Record<string, PlatformPage> = {
   // existing /youtube-video-downloader page. Copy is written to differ from
   // that page so the two YouTube pages do not compete on identical text.
   'download-youtube-video': {
-    heading: 'Download YouTube Video',
-    intro: 'Download a YouTube video in minutes: paste the link of a video you are allowed to save and pick an MP4 format in the quality you want. TubeSavely runs entirely in your browser — nothing to install.',
+    heading: 'Download YouTube Videos Online for Free',
+    intro: 'Paste a public YouTube link you have permission to download, then choose MP4 and the quality you want. HD is available when the source offers it.',
     benefitsTitle: 'Download YouTube videos as MP4, in HD when available',
     benefitsIntro: 'TubeSavely lists the MP4 formats the source makes available for your link, so you can see the quality options before you save anything. HD options appear when the source provides them.',
     steps: [
@@ -290,9 +293,9 @@ export const landingPages: Record<string, PlatformPage> = {
     ],
     benefits: ['Free MP4 downloads from public YouTube links', 'HD quality when the source provides it', 'No software to install — works in the browser', 'See formats and quality before you download'],
     faqs: [
-      { question: 'Is it free to download a YouTube video?', answer: 'Yes. TubeSavely does not charge for parsing or downloading, and sign-in is optional.' },
+      { question: 'Can I download YouTube videos online for free?', answer: 'Yes. Paste a public YouTube link in your browser to check formats and download for free. Sign-in is optional.' },
       { question: 'Can I download a YouTube video as MP4?', answer: 'TubeSavely shows the formats returned for your link. MP4 is commonly available; the exact options depend on the video and the formats the source provides.' },
-      { question: 'Can I choose HD quality?', answer: 'When the source returns HD formats for a video, they appear in the format list and you can pick one. Not every video offers HD.' },
+      { question: 'Can I download a YouTube video in HD?', answer: 'Yes, when the source offers an HD format such as 720p or 1080p. Check the available resolutions before downloading.' },
       { question: 'Do I need to install any software?', answer: 'No. TubeSavely runs in your browser. Paste a link and download — there is no desktop app to install.' },
       { question: 'What should I do if a YouTube link fails?', answer: 'Check that the link is public and the video is still available. Private, age-restricted, region-restricted, or removed videos may not work, and the source platform sometimes changes how it delivers videos.' }
     ],
@@ -321,7 +324,7 @@ export const landingPages: Record<string, PlatformPage> = {
     ],
     relatedLinks: [
       { label: 'TikTok Video Downloader', to: '/tiktok-video-downloader' },
-      { label: 'TikTok Video Download No Watermark', to: '/tiktok-video-download-no-watermark' },
+      { label: 'TikTok Watermark-Free Download Guide', to: '/tiktok-video-download-no-watermark' },
     ]
   },
   // Chinese page. All copy is in Chinese; the template labels above are

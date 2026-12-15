@@ -4,6 +4,8 @@
       <router-link :to="localizedPath('/download')" class="hover:text-[#f32b2b] transition-colors">{{ t('Download App') }}</router-link>
       <router-link :to="localizedPath('/platforms')" class="hover:text-[#f32b2b] transition-colors">{{ t('Supported Platforms') }}</router-link>
       <router-link :to="localizedPath('/youtube-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('YouTube Video Downloader') }}</router-link>
+      <router-link :to="localizedPath('/download-youtube-video')" class="hover:text-[#f32b2b] transition-colors">{{ t('Download YouTube Video as MP4') }}</router-link>
+      <router-link :to="localizedPath('/tiktok-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('TikTok Video Downloader') }}</router-link>
       <router-link :to="localizedPath('/tiktok-no-watermark')" class="hover:text-[#f32b2b] transition-colors">{{ t('TikTok No Watermark Downloader') }}</router-link>
       <router-link :to="localizedPath('/instagram-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Instagram Video Downloader') }}</router-link>
       <router-link :to="localizedPath('/twitter-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Twitter / X Video Downloader') }}</router-link>
@@ -12,7 +14,6 @@
       <router-link :to="localizedPath('/douyin-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Douyin Video Downloader') }}</router-link>
       <router-link :to="localizedPath('/xiaohongshu-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Xiaohongshu Video Downloader') }}</router-link>
       <router-link :to="localizedPath('/video-downloader-no-watermark')" class="hover:text-[#f32b2b] transition-colors">{{ t('Video Downloader No Watermark') }}</router-link>
-      <router-link :to="localizedPath('/tiktok-video-download-no-watermark')" class="hover:text-[#f32b2b] transition-colors">{{ t('TikTok Video Download No Watermark') }}</router-link>
     </nav>
     <p>&copy; {{ currentYear }} {{ t('TubeSavely. All rights reserved.') }}</p>
     <nav class="mt-2.5 flex flex-wrap justify-center gap-x-6 gap-y-2" :aria-label="t('Legal links')">

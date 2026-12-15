@@ -96,18 +96,18 @@ export const seoPages: SeoPage[] = [
     description: '粘贴公开的 TikTok 视频链接，即可在 TubeSavely 查看可用格式并保存视频。',
   }),
   ...pagePair('instagram-video-downloader', {
-    path: '/instagram-video-downloader', platform: 'instagram', title: 'Instagram Video Downloader Without Watermark | TubeSavely',
-    description: 'Check whether a public Instagram Reel or video is available without a watermark. TubeSavely shows the formats returned by the source.',
+    path: '/instagram-video-downloader', platform: 'instagram', title: 'Instagram Reels Downloader - Free Online | TubeSavely',
+    description: 'Download public Instagram Reels and videos online for free. Paste the share link and choose a format provided by Instagram.',
   }, {
-    path: '/zh-CN/instagram-video-downloader', platform: 'instagram-zh', title: 'Instagram 视频下载与无水印格式 | TubeSavely',
+    path: '/zh-CN/instagram-video-downloader', platform: 'instagram-zh', title: 'Instagram Reels 和视频下载 | TubeSavely',
     description: '解析公开的 Instagram 视频和 Reels。结果取决于来源提供的格式，可先检查是否有无水印选项。',
   }),
   ...pagePair('download-youtube-video', {
     path: '/download-youtube-video', platform: 'download-youtube-video',
-    title: 'Download YouTube Video - Online MP4 Downloader | TubeSavely',
-    description: 'Download YouTube videos for free with TubeSavely. Paste a public YouTube link and choose an available MP4 or HD format.',
+    title: 'Download YouTube Video Online Free in HD | TubeSavely',
+    description: 'Download YouTube videos online for free. Paste a public link and choose MP4 or an HD format when the source offers it.',
   }, {
-    path: '/zh-CN/download-youtube-video', platform: 'youtube-mp4-zh', title: '下载 YouTube 视频为 MP4 | TubeSavely',
+    path: '/zh-CN/download-youtube-video', platform: 'youtube-mp4-zh', title: '免费在线下载 YouTube 视频，支持高清 MP4 | TubeSavely',
     description: '在浏览器中将支持的 YouTube 视频下载为 MP4。查看可用的清晰度和格式，无需安装软件。',
   }),
   ...pagePair('tiktok-no-watermark', {
@@ -128,7 +128,7 @@ export const seoPages: SeoPage[] = [
   }),
   ...pagePair('tiktok-video-download-no-watermark', {
     path: '/tiktok-video-download-no-watermark', platform: 'tiktok-watermark-guide',
-    title: 'How to Save TikTok Videos Without Watermark | TubeSavely',
+    title: 'How to Download TikTok Videos Without Watermark | TubeSavely',
     description: 'Step-by-step guide to copying a TikTok share link, inspecting returned source formats, and locating the saved video on your device.',
   }, {
     path: '/zh-CN/tiktok-video-download-no-watermark', platform: 'tiktok-watermark-guide-zh',
