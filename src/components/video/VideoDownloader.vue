@@ -172,14 +172,14 @@
             >
               <div class="flex flex-col items-start gap-1">
                 <div class="flex items-center justify-between w-full">
-                  <span class="font-semibold">{{ t(format.label || format.format_note || 'Original') }}</span>
-                  <span class="text-xs opacity-75">{{ format.ext.toUpperCase() }}</span>
+                  <span class="font-semibold">{{ t(displayFormatLabel(format)) }}</span>
+                  <span class="text-xs opacity-75">{{ displayFormatExt(format) }}</span>
                 </div>
                 <div class="flex flex-col text-xs opacity-75 text-left">
                   <span v-if="format.width && format.height">{{ t('Resolution:') }} {{ format.width }}x{{ format.height }}</span>
-                  <span v-if="format.vcodec || format.acodec">{{ t('Codec:') }} {{ format.vcodec !== 'none' ? format.vcodec : format.acodec }}</span>
-                  <span v-if="format.filesize">{{ t('Size:') }} {{ (format.filesize / 1024 / 1024).toFixed(1) }} MB</span>
-                  <span v-if="format.tbr">{{ t('Bitrate:') }} {{ (format.tbr / 1000).toFixed(1) }} Mbps</span>
+                  <span v-if="format.vcodec || format.acodec">{{ t('Codec:') }} {{ displayFormatCodec(format) }}</span>
+                  <span v-if="displayFormatSize(format)">{{ t('Size:') }} {{ (displayFormatSize(format) / 1024 / 1024).toFixed(1) }} MB</span>
+                  <span v-if="displayFormatBitrate(format)">{{ t('Bitrate:') }} {{ (displayFormatBitrate(format) / 1000).toFixed(1) }} Mbps</span>
                 </div>
               </div>
             </button>
@@ -446,6 +446,29 @@ const handleParse = async () => {
 }
 
 const isAudioSelected = computed(() => selectedFormat.value?.vcodec === 'none')
+
+// YouTube audio-only tracks are transcoded to 192kbps MP3 on download, so
+// the format card shows the MP3 size/bitrate the user actually receives,
+// not the source track's.
+const isYouTubeAudio = (format: VideoFormat) =>
+  format.vcodec === 'none' && /(youtube\.com|youtu\.be)/i.test(videoStore.videoInfo?.url || '')
+const displayFormatExt = (format: VideoFormat) =>
+  isYouTubeAudio(format) ? 'MP3' : format.ext.toUpperCase()
+const displayFormatLabel = (format: VideoFormat) => {
+  const label = format.label || format.format_note || 'Original'
+  return isYouTubeAudio(format) ? label.replace(/\b(m4a|webm|opus)\b/i, 'MP3') : label
+}
+const displayFormatCodec = (format: VideoFormat) =>
+  isYouTubeAudio(format) ? 'mp3' : (format.vcodec !== 'none' ? format.vcodec : format.acodec)
+const displayFormatSize = (format: VideoFormat) => {
+  if (isYouTubeAudio(format)) {
+    const duration = parseInt(videoStore.videoInfo?.duration || '0')
+    if (duration > 0) return duration * 192 * 1000 / 8
+  }
+  return format.filesize || 0
+}
+const displayFormatBitrate = (format: VideoFormat) =>
+  isYouTubeAudio(format) ? 192 : (format.tbr || 0)
 
 // YouTube audio-only downloads are transcoded to MP3 by the server.
 const displayExt = computed(() => {
