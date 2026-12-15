@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
 import { seoTags } from './head'
+import { landingPages } from './landing'
 import { getIndexAlternates, getSeoPage, seoPages, siteOrigin } from './pages'
 
 it('keeps every public URL paired with the corresponding locale and canonical', () => {
@@ -106,6 +107,19 @@ it('includes og:image, summary_large_image, and keeps English titles and descrip
     if (page.locale === 'en') {
       expect(page.title.length, page.path).toBeLessThanOrEqual(60)
       expect(page.description.length, page.path).toBeLessThanOrEqual(160)
+    }
+  }
+})
+
+it('backs every platform landing page with content, FAQs, and valid related links', () => {
+  for (const page of seoPages) {
+    if (!page.platform) continue
+    const content = landingPages[page.platform]
+    expect(content, page.path).toBeDefined()
+    expect(content.heading.length, page.path).toBeGreaterThan(0)
+    expect(content.faqs.length, page.path).toBeGreaterThanOrEqual(3)
+    for (const link of content.relatedLinks ?? []) {
+      expect(getSeoPage(link.to), `${page.path} -> ${link.to}`).toBeDefined()
     }
   }
 })

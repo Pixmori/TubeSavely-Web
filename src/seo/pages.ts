@@ -26,25 +26,25 @@ function pagePair(name: string, en: PageVersion, zh: PageVersion): SeoPage[] {
 
 export const seoPages: SeoPage[] = [
   ...pagePair('home', {
-    path: '/', title: 'TubeSavely - Free Online Video Downloader',
-    description: 'Save supported public videos with TubeSavely. Parse links in your browser or download the app to save, compress, and convert videos.',
+    path: '/', title: 'TubeSavely - Free Online Video Downloader & MP3/MP4',
+    description: 'Free online video downloader for YouTube, TikTok, Instagram, Facebook, X, and Pinterest. Save HD/4K MP4 or audio, or get the open-source app.',
   }, {
-    path: '/zh-CN', title: 'TubeSavely - 免费在线视频下载',
-    description: '使用 TubeSavely 免费在线下载公开视频，支持 YouTube、TikTok、Instagram 等平台，并提供客户端支持视频下载、压缩与格式转换。',
+    path: '/zh-CN', title: 'TubeSavely - 免费在线视频下载网站（MP4/MP3/4K）',
+    description: '免费在线视频下载网站，支持 YouTube、推特/X、TikTok、Instagram、Facebook、Pinterest、B站、抖音与小红书公开视频解析下载，并提供开源客户端支持压缩与格式转换。',
   }),
   ...pagePair('download', {
-    path: '/download', title: 'Download TubeSavely App - Video Downloader & Converter',
-    description: 'Download TubeSavely for Android, iOS, Windows, macOS, and Linux to save public videos and compress or convert video formats locally.',
+    path: '/download', title: 'Download TubeSavely App - Free Video Downloader APK',
+    description: 'Download the open-source TubeSavely app from GitHub for Android APK, iOS, Windows, macOS, and Linux. Save HD/4K videos, extract MP3, and compress.',
   }, {
-    path: '/zh-CN/download', title: '下载 TubeSavely 客户端 - 视频下载、压缩与格式转换',
-    description: '下载 TubeSavely 移动端与桌面客户端，支持 Android、iOS、Windows、macOS 和 Linux，提供公开视频下载、视频压缩与格式转换功能。',
+    path: '/zh-CN/download', title: '下载 TubeSavely 开源客户端 - Android APK 视频下载与转换工具',
+    description: '从 GitHub 下载开源 TubeSavely 客户端，提供 Android APK、iOS、Windows、macOS 与 Linux 安装包，支持公开视频下载、MP3 音频提取、视频压缩与格式转换。',
   }),
   ...pagePair('platforms', {
     path: '/platforms', title: 'Supported Video Download Platforms | TubeSavely',
-    description: 'Browse video platforms supported by TubeSavely, including guides for YouTube, TikTok, Instagram, X/Twitter, Facebook, Bilibili, Douyin, and Xiaohongshu.',
+    description: 'Browse supported platforms on TubeSavely: YouTube (MP3/MP4/Shorts), Pinterest, TikTok, Instagram, Facebook, X/Twitter, Reddit, Bilibili, Douyin, RedNote.',
   }, {
     path: '/zh-CN/platforms', title: '支持的视频下载平台 | TubeSavely',
-    description: '查看 TubeSavely 支持的平台，获取 YouTube、TikTok、Instagram、X/Twitter、Facebook、Bilibili、抖音与小红书公开视频下载指南。',
+    description: '查看 TubeSavely 支持的视频下载平台，包含 YouTube（MP3/MP4/Shorts）、Pinterest、推特/X、TikTok、Instagram、Facebook、Reddit、B站、抖音与小红书下载网站指南。',
   }),
   ...pagePair('about', {
     path: '/about', title: 'About TubeSavely | Video Downloader',
@@ -82,32 +82,74 @@ export const seoPages: SeoPage[] = [
     description: '查看如何申请永久删除 TubeSavely 账户及关联个人数据，了解删除范围、处理周期与保留说明。',
   }),
   ...pagePair('youtube-video-downloader', {
-    path: '/youtube-video-downloader', platform: 'youtube', title: 'YouTube Video Downloader - Free Online | TubeSavely',
-    description: 'Download supported YouTube videos for free with TubeSavely. Paste a public video link, inspect available formats, and save MP4 or HD.',
+    path: '/youtube-video-downloader', platform: 'youtube', title: 'YouTube Video Downloader - Free Online 4K & MP4',
+    description: 'Free online YouTube video downloader. Paste a public link to inspect MP4, HD, 4K, and audio formats and save directly in your browser without software.',
   }, {
-    path: '/youtube-shipin-xiazai', platform: 'youtube-zh', title: 'YouTube视频下载 - 免费在线下载 | TubeSavely',
-    description: '免费在线下载 YouTube 视频，粘贴公开视频链接即可选择可用格式保存。无需安装软件，支持 MP4。',
+    path: '/youtube-shipin-xiazai', platform: 'youtube-zh', title: 'YouTube视频下载网站 - 免费在线高清 4K MP4 下载 | TubeSavely',
+    description: '免费在线 YouTube 视频下载网站，粘贴公开视频链接即可解析下载 MP4、HD/4K 或纯音频，无需安装软件或浏览器扩展。',
+  }),
+  ...pagePair('youtube-to-mp3', {
+    path: '/youtube-to-mp3', platform: 'youtube-to-mp3', title: 'YouTube to MP3 Converter - Free Online Audio Downloader',
+    description: 'Extract audio from public YouTube videos online for free. Check available audio tracks in your browser or convert to MP3 with the TubeSavely app.',
+  }, {
+    path: '/zh-CN/youtube-to-mp3', platform: 'youtube-to-mp3-zh', title: 'YouTube 转 MP3 - 免费在线音频提取下载 | TubeSavely',
+    description: '免费在线提取公开 YouTube 视频音频，查看来源返回的纯音频轨道并保存，或使用 TubeSavely 客户端转换为 MP3 格式。',
+  }),
+  ...pagePair('youtube-to-mp4', {
+    path: '/youtube-to-mp4', platform: 'youtube-to-mp4', title: 'YouTube to MP4 Converter - Free Online HD & 4K',
+    description: 'Free online YouTube to MP4 converter and downloader. Paste a public link to inspect MP4, 1080p HD, and 4K formats and save directly in your browser.',
+  }, {
+    path: '/zh-CN/youtube-to-mp4', platform: 'youtube-to-mp4-zh', title: 'YouTube 转 MP4 - 免费在线高清 1080p/4K 下载 | TubeSavely',
+    description: '免费在线 YouTube 转 MP4 下载网站，粘贴公开视频链接即可查看可用的 MP4、1080p 高清与 4K 格式并直接保存。',
+  }),
+  ...pagePair('youtube-shorts-downloader', {
+    path: '/youtube-shorts-downloader', platform: 'youtube-shorts', title: 'YouTube Shorts Downloader - Free Online HD & MP3',
+    description: 'Free online YouTube Shorts downloader. Paste a public Shorts link to inspect HD MP4, watermark-free source formats, or audio tracks in your browser.',
+  }, {
+    path: '/zh-CN/youtube-shorts-downloader', platform: 'youtube-shorts-zh', title: 'YouTube Shorts 短视频下载 - 免费在线高清保存 | TubeSavely',
+    description: '免费在线下载公开 YouTube Shorts 短视频，粘贴链接即可查看高清 MP4、无水印源格式或音频轨道并直接保存。',
   }),
   ...pagePair('tiktok-video-downloader', {
-    path: '/tiktok-video-downloader', platform: 'tiktok', title: 'TikTok Video Downloader - Free Online | TubeSavely',
-    description: 'Download supported TikTok videos for free with TubeSavely. Paste a public video link, review available formats, and save your video.',
+    path: '/tiktok-video-downloader', platform: 'tiktok', title: 'TikTok Video Downloader - Free Online HD & MP3',
+    description: 'Free online TikTok video downloader. Paste a public link to check HD, 4K, no-watermark video, or MP3 audio formats returned by the source.',
   }, {
-    path: '/zh-CN/tiktok-video-downloader', platform: 'tiktok-zh', title: 'TikTok 视频下载 - 免费在线工具 | TubeSavely',
-    description: '粘贴公开的 TikTok 视频链接，即可在 TubeSavely 查看可用格式并保存视频。',
+    path: '/zh-CN/tiktok-video-downloader', platform: 'tiktok-zh', title: 'TikTok 视频下载网站 - 免费在线高清与音频保存 | TubeSavely',
+    description: '免费在线 TikTok 视频下载网站，粘贴公开视频链接即可查看 HD/4K、无水印或音频格式并保存，无需安装软件。',
   }),
   ...pagePair('instagram-video-downloader', {
-    path: '/instagram-video-downloader', platform: 'instagram', title: 'Instagram Video Downloader Without Watermark | TubeSavely',
-    description: 'Check whether a public Instagram Reel or video is available without a watermark. TubeSavely shows the formats returned by the source.',
+    path: '/instagram-video-downloader', platform: 'instagram', title: 'Instagram Reels & Video Downloader - Free HD Online',
+    description: 'Free online Instagram Reels, video, and audio downloader. Paste a public share link to check HD and watermark-free formats provided by Instagram.',
   }, {
-    path: '/zh-CN/instagram-video-downloader', platform: 'instagram-zh', title: 'Instagram 视频下载与无水印格式 | TubeSavely',
-    description: '解析公开的 Instagram 视频和 Reels。结果取决于来源提供的格式，可先检查是否有无水印选项。',
+    path: '/zh-CN/instagram-video-downloader', platform: 'instagram-zh', title: 'Instagram Reels 和视频下载网站 - 免费高清无水印检查 | TubeSavely',
+    description: '免费在线解析公开的 Instagram Reels、视频与音频。结果取决于来源提供的格式，可先检查高清与无水印选项。',
+  }),
+  ...pagePair('instagram-story-downloader', {
+    path: '/instagram-story-downloader', platform: 'instagram-story', title: 'Instagram Story Downloader - Free Online Saver',
+    description: 'Check and save publicly accessible Instagram Stories online for free. Paste a public Story link to inspect available HD video and audio formats.',
+  }, {
+    path: '/zh-CN/instagram-story-downloader', platform: 'instagram-story-zh', title: 'Instagram Story 下载 - 免费在线公开快拍保存 | TubeSavely',
+    description: '免费在线查看并保存可公开访问的 Instagram Story 快拍，粘贴公开链接即可检查来源返回的高清视频与音频格式。',
+  }),
+  ...pagePair('pinterest-video-downloader', {
+    path: '/pinterest-video-downloader', platform: 'pinterest', title: 'Pinterest Video Downloader - Free Online HD & 4K',
+    description: 'Free online Pinterest video downloader. Paste a public Pin link to inspect HD, 4K, and watermark-free MP4 formats and save directly in your browser.',
+  }, {
+    path: '/zh-CN/pinterest-video-downloader', platform: 'pinterest-zh', title: 'Pinterest 视频下载网站 - 免费在线高清 4K 保存 | TubeSavely',
+    description: '免费在线 Pinterest 视频下载网站，粘贴公开 Pin 链接即可解析高清 HD/4K 与无水印 MP4 格式并保存，无需安装软件。',
+  }),
+  ...pagePair('reddit-video-downloader', {
+    path: '/reddit-video-downloader', platform: 'reddit', title: 'Reddit Video Downloader with Sound - Free Online',
+    description: 'Free online Reddit video downloader. Paste a public Reddit post URL to inspect video and audio streams and save Reddit videos with sound when available.',
+  }, {
+    path: '/zh-CN/reddit-video-downloader', platform: 'reddit-zh', title: 'Reddit 视频下载（支持带声音） - 免费在线 | TubeSavely',
+    description: '免费在线 Reddit 视频下载工具，粘贴公开帖子链接即可查看视频与音频流，在来源支持时保存带声音的 Reddit 视频。',
   }),
   ...pagePair('download-youtube-video', {
     path: '/download-youtube-video', platform: 'download-youtube-video',
-    title: 'Download YouTube Video - Online MP4 Downloader | TubeSavely',
-    description: 'Download YouTube videos for free with TubeSavely. Paste a public YouTube link and choose an available MP4 or HD format.',
+    title: 'Download YouTube Video Online Free in HD | TubeSavely',
+    description: 'Download YouTube videos online for free. Paste a public link and choose MP4 or an HD format when the source offers it.',
   }, {
-    path: '/zh-CN/download-youtube-video', platform: 'youtube-mp4-zh', title: '下载 YouTube 视频为 MP4 | TubeSavely',
+    path: '/zh-CN/download-youtube-video', platform: 'youtube-mp4-zh', title: '免费在线下载 YouTube 视频，支持高清 MP4 | TubeSavely',
     description: '在浏览器中将支持的 YouTube 视频下载为 MP4。查看可用的清晰度和格式，无需安装软件。',
   }),
   ...pagePair('tiktok-no-watermark', {
@@ -128,7 +170,7 @@ export const seoPages: SeoPage[] = [
   }),
   ...pagePair('tiktok-video-download-no-watermark', {
     path: '/tiktok-video-download-no-watermark', platform: 'tiktok-watermark-guide',
-    title: 'How to Save TikTok Videos Without Watermark | TubeSavely',
+    title: 'How to Download TikTok Videos Without Watermark | TubeSavely',
     description: 'Step-by-step guide to copying a TikTok share link, inspecting returned source formats, and locating the saved video on your device.',
   }, {
     path: '/zh-CN/tiktok-video-download-no-watermark', platform: 'tiktok-watermark-guide-zh',
@@ -137,30 +179,30 @@ export const seoPages: SeoPage[] = [
   }),
   ...pagePair('twitter-video-downloader', {
     path: '/twitter-video-downloader', platform: 'twitter',
-    title: 'Twitter / X Video Downloader - Free Online | TubeSavely',
-    description: 'Download public videos from X (Twitter) with TubeSavely. Paste a post link, review available MP4 resolutions, and save in your browser.',
+    title: 'Twitter / X Video Downloader - Free Online HD & GIF',
+    description: 'Free online Twitter and X video downloader. Paste a public post link to inspect HD MP4 or GIF formats and save X videos without watermark when available.',
   }, {
     path: '/zh-CN/twitter-video-downloader', platform: 'twitter-zh',
-    title: 'Twitter / X 视频下载 - 免费在线保存 | TubeSavely',
-    description: '免费在线解析公开的 X（Twitter）视频推文链接，查看可用 MP4 清晰度并在浏览器中保存视频。',
+    title: '推特 / X 视频下载网站 - 免费在线解析下载 | TubeSavely',
+    description: '免费在线推特（Twitter / X）视频下载网站与解析工具。粘贴公开推文链接，查看可用高清 MP4 或 GIF 格式并直接保存，无需安装软件。',
   }),
   ...pagePair('facebook-video-downloader', {
     path: '/facebook-video-downloader', platform: 'facebook',
-    title: 'Facebook Video Downloader - Free Online | TubeSavely',
-    description: 'Save public Facebook videos and Reels with TubeSavely. Paste a share link, check available source formats, and download online.',
+    title: 'Facebook Video Downloader - Free Online HD & 4K Reels',
+    description: 'Free online Facebook video and Reels downloader. Paste a public link to check HD, 4K, and watermark-free source formats and save directly in your browser.',
   }, {
     path: '/zh-CN/facebook-video-downloader', platform: 'facebook-zh',
-    title: 'Facebook 视频下载 - 免费在线工具 | TubeSavely',
-    description: '粘贴公开的 Facebook 视频或 Reels 分享链接，查看来源提供的格式与清晰度并在线下载。',
+    title: 'Facebook 视频下载网站 - 免费在线高清 4K Reels 保存 | TubeSavely',
+    description: '免费在线 Facebook 视频与 Reels 下载网站。粘贴公开分享链接，检查来源提供的 HD/4K 或无水印格式并直接保存到设备。',
   }),
   ...pagePair('bilibili-video-downloader', {
     path: '/bilibili-video-downloader', platform: 'bilibili',
-    title: 'Bilibili Video Downloader - Free Online | TubeSavely',
-    description: 'Download supported public Bilibili videos online with TubeSavely. Paste a video link, inspect available formats, and save to your device.',
+    title: 'Bilibili Video Downloader - Free Online HD & Audio',
+    description: 'Free online Bilibili video downloader. Paste a public video link to inspect available HD, 4K, and audio formats and save directly in your browser.',
   }, {
     path: '/zh-CN/bilibili-video-downloader', platform: 'bilibili-zh',
-    title: 'Bilibili 哔哩哔哩视频下载 - 免费在线 | TubeSavely',
-    description: '在线解析公开的 Bilibili（B站）视频链接，查看可用格式和清晰度并保存视频，无需安装软件。',
+    title: 'B站 / Bilibili 视频下载工具 - 免费在线解析 | TubeSavely',
+    description: '免费在线 B站（Bilibili 哔哩哔哩）视频下载工具。粘贴公开视频链接，查看可用清晰度、4K 或纯音频格式并保存，无需安装软件。',
   }),
   ...pagePair('douyin-video-downloader', {
     path: '/douyin-video-downloader', platform: 'douyin',
@@ -168,17 +210,17 @@ export const seoPages: SeoPage[] = [
     description: 'Parse public Douyin share links with TubeSavely, check available source formats, and save supported videos directly in your browser.',
   }, {
     path: '/zh-CN/douyin-video-downloader', platform: 'douyin-zh',
-    title: '抖音 Douyin 视频下载 - 免费在线解析 | TubeSavely',
-    description: '粘贴公开的抖音分享文本或视频链接，查看来源提供的格式并在线保存视频，无需安装额外软件。',
+    title: '抖音 Douyin 视频下载网站 - 免费在线解析 | TubeSavely',
+    description: '免费在线抖音视频下载网站，粘贴公开的抖音分享口令或视频链接，查看来源提供的格式并在线保存视频，无需安装软件。',
   }),
   ...pagePair('xiaohongshu-video-downloader', {
     path: '/xiaohongshu-video-downloader', platform: 'xiaohongshu',
-    title: 'Xiaohongshu Video Downloader - Free Online | TubeSavely',
-    description: 'Save supported public Xiaohongshu (RED) videos with TubeSavely. Paste a share link, review available formats, and download online.',
+    title: 'RedNote / Xiaohongshu Video Downloader - Free HD 4K',
+    description: 'Free online RedNote (Xiaohongshu) video downloader. Paste a public share link to check HD, 4K, and watermark-free source formats and save in your browser.',
   }, {
     path: '/zh-CN/xiaohongshu-video-downloader', platform: 'xiaohongshu-zh',
-    title: '小红书视频下载 - 免费在线保存 | TubeSavely',
-    description: '粘贴公开的小红书分享链接，查看来源返回的可用视频格式并直接在线保存，支持浏览器与客户端。',
+    title: '小红书视频下载网站 - 免费在线解析保存 | TubeSavely',
+    description: '免费在线小红书（RedNote）视频下载网站。粘贴公开分享链接，查看来源返回的高清或无水印格式并直接在线保存，支持浏览器与客户端。',
   }),
 ]
 
