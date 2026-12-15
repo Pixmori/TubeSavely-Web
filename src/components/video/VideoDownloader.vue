@@ -178,7 +178,7 @@
                 <div class="flex flex-col text-xs opacity-75 text-left">
                   <span v-if="format.width && format.height">{{ t('Resolution:') }} {{ format.width }}x{{ format.height }}</span>
                   <span v-if="format.vcodec || format.acodec">{{ t('Codec:') }} {{ displayFormatCodec(format) }}</span>
-                  <span v-if="displayFormatSize(format)">{{ t('Size:') }} {{ (displayFormatSize(format) / 1024 / 1024).toFixed(1) }} MB</span>
+                  <span v-if="displayFormatSize(format)">{{ t('Size:') }} {{ formatBytes(displayFormatSize(format)) }}</span>
                   <span v-if="displayFormatBitrate(format)">{{ t('Bitrate:') }} {{ (displayFormatBitrate(format) / 1000).toFixed(1) }} Mbps</span>
                 </div>
               </div>
