@@ -163,11 +163,11 @@
               @click="selectFormat(format)"
               :disabled="isBusy"
               :class="[
-                'px-4 py-3 rounded-lg text-sm font-medium transition-colors shadow-sm w-full',
+                'px-4 py-3 rounded-lg text-sm font-medium border-2 shadow-sm w-full',
                 isBusy ? 'opacity-60 cursor-not-allowed' : '',
                 selectedFormat?.format_id === format.format_id
-                  ? 'bg-[#f32b2b]/10 text-[#f32b2b] border-2 border-[#f32b2b] shadow-[#f32b2b]/10'
-                  : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-[#f32b2b] hover:bg-[#f32b2b]/5'
+                  ? 'bg-[#f32b2b]/10 text-[#f32b2b] border-[#f32b2b] shadow-[#f32b2b]/10'
+                  : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-[#f32b2b] hover:bg-[#f32b2b]/5'
               ]"
             >
               <div class="flex flex-col items-start gap-1">
