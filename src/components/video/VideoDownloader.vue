@@ -214,7 +214,7 @@
         <div class="flex items-center justify-between text-xs sm:text-sm text-gray-700 dark:text-gray-200 font-medium">
           <div class="flex items-center gap-2">
             <div class="w-4 h-4 border-2 border-[#f32b2b]/30 border-t-[#f32b2b] rounded-full animate-spin"></div>
-            <span>{{ videoStore.downloadStatus === 'preparing' ? t('Preparing video stream...') : t('Downloading video...') }}</span>
+            <span>{{ videoStore.downloadStatus === 'preparing' ? t(isAudioSelected ? 'Preparing audio stream...' : 'Preparing video stream...') : t(isAudioSelected ? 'Downloading audio...' : 'Downloading video...') }}</span>
           </div>
           <div class="flex items-center gap-2">
             <span v-if="videoStore.downloadTotal > 0" class="text-xs opacity-75 font-mono">
@@ -247,7 +247,7 @@
         </div>
 
         <div class="flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400">
-          <span>{{ selectedFormat?.format_note || `${selectedFormat?.height || 720}p` }} · {{ selectedFormat?.ext?.toUpperCase() }}</span>
+          <span>{{ selectedFormat?.format_note || `${selectedFormat?.height || 720}p` }} · {{ displayExt }}</span>
           <span>{{ t('The file will be saved automatically once transfer finishes') }}</span>
         </div>
       </div>
@@ -444,6 +444,15 @@ const handleParse = async () => {
     await videoStore.parseVideo()
   }
 }
+
+const isAudioSelected = computed(() => selectedFormat.value?.vcodec === 'none')
+
+// YouTube audio-only downloads are transcoded to MP3 by the server.
+const displayExt = computed(() => {
+  const isYouTube = /(youtube\.com|youtu\.be)/i.test(videoStore.videoInfo?.url || '')
+  if (isYouTube && isAudioSelected.value) return 'MP3'
+  return selectedFormat.value?.ext?.toUpperCase()
+})
 
 const isBusy = computed(() => {
   return videoStore.downloadStatus === 'preparing' || videoStore.downloadStatus === 'downloading'

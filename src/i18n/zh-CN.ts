@@ -172,6 +172,8 @@ export default {
   'Show all {0} formats': '显示全部 {0} 种格式',
   'Preparing video stream...': '正在准备视频流…',
   'Downloading video...': '正在下载视频…',
+  'Preparing audio stream...': '正在准备音频流…',
+  'Downloading audio...': '正在下载音频…',
   'Cancel': '取消',
   'The file will be saved automatically once transfer finishes': '传输完成后会自动保存文件',
   'Preparing download...': '正在准备下载…',
