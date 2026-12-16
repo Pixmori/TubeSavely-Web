@@ -90,7 +90,7 @@ export const seoPages: SeoPage[] = [
   }),
   ...pagePair('youtube-to-mp3', {
     path: '/youtube-to-mp3', platform: 'youtube-to-mp3', title: 'YouTube to MP3 Converter - Free Online Audio Downloader',
-    description: 'Convert public YouTube videos to MP3 online for free. Paste a link, pick an audio track, and download a 192kbps MP3 file directly in your browser — no sign-in or app required.',
+    description: 'Convert public YouTube videos to MP3 online for free. Paste a link and download a 192kbps MP3 in your browser — no sign-in or app required.',
   }, {
     path: '/zh-CN/youtube-to-mp3', platform: 'youtube-to-mp3-zh', title: 'YouTube 转 MP3 - 免费在线音频提取下载 | TubeSavely',
     description: '免费在线把公开 YouTube 视频转成 MP3：粘贴链接、选择音频轨道，即可在浏览器直接下载 192kbps MP3 文件，无需登录或安装客户端。',
