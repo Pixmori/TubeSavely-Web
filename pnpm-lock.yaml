@@ -189,8 +189,8 @@ importers:
         version: 5.6.1(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.2.11)(rollup@4.34.9)(vite@8.4.1(@types/node@26.6.11)(jiti@1.21.7)(yaml@2.7.0))(vue@3.5.47(typescript@5.9.3))
     devDependencies:
       '@iconify/vue':
-        specifier: ^5.0.5
-        version: 5.0.5(vue@3.5.47(typescript@5.9.3))
+        specifier: ^5.0.6
+        version: 5.0.6(vue@3.5.47(typescript@5.9.3))
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.1(@types/node@26.6.11)(jiti@1.21.7)(yaml@2.7.0))
@@ -265,8 +265,8 @@ packages:
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
 
-  '@iconify/vue@5.0.5':
-    resolution: {integrity: sha512-O4SHjEKCQ2KTupa0tOd7MIuDdi8Pg6y9fCvsqccX8nYW8Wuy+ZbEgpzw7gZTN3ThyFjY9uo29ZLZ8MQjjMJRBw==}
+  '@iconify/vue@5.0.6':
+    resolution: {integrity: sha512-Ed63Difh5rXCDC1XysRb2vP0f+sg4zG9tcQL5FJEvQZF9dVCBaq8NH13T6CUPrh0vXGxzajiuH5kU9tZfTZI3w==}
     peerDependencies:
       vue: '>=3.0.0'
 
@@ -1531,7 +1531,7 @@ snapshots:
 
   '@iconify/types@2.0.0': {}
 
-  '@iconify/vue@5.0.5(vue@3.5.47(typescript@5.9.3))':
+  '@iconify/vue@5.0.6(vue@3.5.47(typescript@5.9.3))':
     dependencies:
       '@iconify/types': 2.0.0
       vue: 3.5.47(typescript@5.9.3)
