@@ -6,7 +6,7 @@ import { useToastStore } from './toast'
 import type { VideoFormat, VideoCreate, VideoStatus } from '../types/video'
 import { getErrorMessage } from '../utils/error'
 import { useUserStore } from './user'
-import { normalizeFormats } from '../utils/video'
+import { buildDirectMediaInfo, downloadHlsInBrowser, normalizeFormats } from '../utils/video'
 
 export const useVideoStore = defineStore('video', () => {
   const userStore = useUserStore()
@@ -101,6 +101,19 @@ export const useVideoStore = defineStore('video', () => {
       error.value = ''
       videoInfo.value = null
       availableFormats.value = []
+
+      const directMedia = !/\.m3u8($|\?)/i.test(url) ? buildDirectMediaInfo(url) : null
+      if (directMedia) {
+        availableFormats.value = normalizeFormats(directMedia.formats)
+        videoInfo.value = { ...directMedia, formats: availableFormats.value }
+        if (availableFormats.value.length > 0 && availableFormats.value.every(f => f.vcodec === 'none')) {
+          format.value = 'audio'
+        } else if (format.value === 'audio') {
+          format.value = 'auto'
+        }
+        return
+      }
+
       const response = await videoService.parse(url)
       if (response.data.code === 200) {
         videoInfo.value = response.data.data
@@ -108,6 +121,9 @@ export const useVideoStore = defineStore('video', () => {
         if (response.data.data?.formats) {
           availableFormats.value = normalizeFormats(response.data.data.formats)
           videoInfo.value = { ...response.data.data, formats: availableFormats.value }
+          if (availableFormats.value.length > 0 && availableFormats.value.every(f => f.vcodec === 'none')) {
+            format.value = 'audio'
+          }
 
           if (userStore.isLoggedIn) {
             userStore.fetchProfile()
@@ -281,6 +297,43 @@ export const useVideoStore = defineStore('video', () => {
           downloadStatus.value = 'preparing'
           downloadProgress.value = 0
           downloadLoaded.value = 0
+        }
+      }
+
+      if (directHttpUrl && /\.m3u8($|\?)/i.test(directHttpUrl) && !/(youtube\.com|youtu\.be|xiaohongshu\.com|xhslink\.com|rednote\.com|bilibili\.com|kuaishou\.com)/i.test(pageUrl)) {
+        try {
+          downloadStatus.value = 'downloading'
+          const { blob, ext } = await downloadHlsInBrowser(
+            directHttpUrl,
+            controller.signal,
+            (progress, loaded) => {
+              downloadLoaded.value = loaded
+              downloadProgress.value = progress
+            },
+          )
+          downloadTotal.value = blob.size
+          downloadLoaded.value = blob.size
+          downloadProgress.value = 100
+          const objectUrl = URL.createObjectURL(blob)
+          const link = document.createElement('a')
+          link.href = objectUrl
+          link.download = `${fileName}.${ext}`
+          document.body.appendChild(link)
+          link.click()
+          link.remove()
+          setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+
+          downloadStatus.value = 'completed'
+          scheduleStatusReset('completed', 2500)
+          return
+        } catch (err) {
+          if ((err as Error)?.name === 'AbortError') throw err
+          console.warn('[HLS] browser download failed, falling back to server:', err)
+          // CORS blocked or encrypted HLS -> fall back to server download
+          downloadStatus.value = 'preparing'
+          downloadProgress.value = 0
+          downloadLoaded.value = 0
+          downloadTotal.value = 0
         }
       }
 

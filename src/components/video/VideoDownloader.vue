@@ -1,79 +1,94 @@
 <template>
   <div
-    class="relative form-container bg-white/40 dark:bg-gray-800/40 border border-white/20 dark:border-gray-700/30 rounded-2xl backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.04),0_16px_64px_rgba(0,0,0,0.06)] p-6 lg:p-8"
+    class="relative form-container bg-white/40 dark:bg-gray-800/40 border border-white/20 dark:border-gray-700/30 rounded-2xl backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.04),0_16px_64px_rgba(0,0,0,0.06)] p-4 sm:p-6 lg:p-8"
   >
     <!-- URL Input -->
-    <div class="relative mb-8 lg:mb-10">
-      <div class="relative flex items-center gap-2">
-        <!-- Format Selection -->
-        <div class="relative w-24" ref="formatMenuRef">
-          <button
-            @click="toggleFormatMenu"
-            class="w-full flex items-center justify-between px-2 py-[0.75rem] min-h-[46px] bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-[#f32b2b]/30 transition-colors group shadow-sm"
-          >
-            <div class="flex items-center gap-1">
-              <Icon
-                :icon="selectedOption.icon"
-                class="w-4 h-4 text-gray-600 dark:text-gray-300 group-hover:text-[#f32b2b] transition-colors"
-              />
-              <span class="text-xs font-medium text-gray-700 dark:text-gray-200">{{ t(selectedOption.label) }}</span>
-            </div>
-            <Icon
-              :icon="isFormatMenuOpen ? 'ri:arrow-up-s-line' : 'ri:arrow-down-s-line'"
-              class="w-4 h-4 text-gray-400 dark:text-gray-500"
-            />
-          </button>
-
-          <Transition
-            enter-active-class="transition duration-100 ease-out"
-            enter-from-class="transform scale-95 opacity-0"
-            enter-to-class="transform scale-100 opacity-100"
-            leave-active-class="transition duration-75 ease-in"
-            leave-from-class="transform scale-100 opacity-100"
-            leave-to-class="transform scale-95 opacity-0"
-          >
-            <div
-              v-if="isFormatMenuOpen"
-              class="absolute z-10 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg overflow-hidden"
+    <div class="relative mb-6 sm:mb-8 lg:mb-10">
+      <div class="relative flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-2">
+        <div class="flex items-center gap-2 sm:contents">
+          <!-- Format Selection -->
+          <div class="relative w-24 shrink-0" ref="formatMenuRef">
+            <button
+              @click="toggleFormatMenu"
+              class="w-full flex items-center justify-between px-2 py-[0.75rem] min-h-[46px] bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-[#f32b2b]/30 transition-colors group shadow-sm"
             >
-              <button
-                v-for="option in formatOptions"
-                :key="option.id"
-                @click="selectFormatOption(option)"
-                class="w-full flex items-center gap-1.5 px-2 py-1.5 hover:bg-[#f32b2b]/5 transition-colors"
-                :class="[
-                  videoStore.format === option.id
-                    ? 'text-[#f32b2b] bg-[#f32b2b]/5'
-                    : 'text-gray-700 dark:text-gray-200'
-                ]"
+              <div class="flex items-center gap-1">
+                <Icon
+                  :icon="selectedOption.icon"
+                  class="w-4 h-4 text-gray-600 dark:text-gray-300 group-hover:text-[#f32b2b] transition-colors"
+                />
+                <span class="text-xs font-medium text-gray-700 dark:text-gray-200">{{ t(selectedOption.label) }}</span>
+              </div>
+              <Icon
+                :icon="isFormatMenuOpen ? 'ri:arrow-up-s-line' : 'ri:arrow-down-s-line'"
+                class="w-4 h-4 text-gray-400 dark:text-gray-500"
+              />
+            </button>
+
+            <Transition
+              enter-active-class="transition duration-100 ease-out"
+              enter-from-class="transform scale-95 opacity-0"
+              enter-to-class="transform scale-100 opacity-100"
+              leave-active-class="transition duration-75 ease-in"
+              leave-from-class="transform scale-100 opacity-100"
+              leave-to-class="transform scale-95 opacity-0"
+            >
+              <div
+                v-if="isFormatMenuOpen"
+                class="absolute z-20 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg overflow-hidden"
               >
-                <Icon :icon="option.icon" class="w-4 h-4" />
-                <span class="text-xs font-medium">{{ t(option.label) }}</span>
-              </button>
-            </div>
-          </Transition>
+                <button
+                  v-for="option in formatOptions"
+                  :key="option.id"
+                  @click="selectFormatOption(option)"
+                  class="w-full flex items-center gap-1.5 px-2 py-1.5 hover:bg-[#f32b2b]/5 transition-colors"
+                  :class="[
+                    videoStore.format === option.id
+                      ? 'text-[#f32b2b] bg-[#f32b2b]/5'
+                      : 'text-gray-700 dark:text-gray-200'
+                  ]"
+                >
+                  <Icon :icon="option.icon" class="w-4 h-4" />
+                  <span class="text-xs font-medium">{{ t(option.label) }}</span>
+                </button>
+              </div>
+            </Transition>
+          </div>
+
+          <div class="relative flex-1 min-w-0 flex items-center">
+            <input
+              v-model="videoStore.videoUrl"
+              type="text"
+              inputmode="url"
+              :placeholder="placeholder ?? t('Paste video URL here...')"
+              :disabled="videoStore.isLoading || isBusy"
+              @keyup.enter="handleParse"
+              class="w-full min-w-0 form-input bg-white dark:bg-gray-800 text-gray-800 dark:text-white pr-11 sm:pr-[168px]"
+            />
+            <button
+              v-if="videoStore.videoUrl"
+              @click="videoStore.setVideoUrl('')"
+              :aria-label="t('Clear video URL')"
+              class="sm:hidden absolute right-2 p-2 hover:bg-[#f32b2b]/5 dark:hover:bg-[#f32b2b]/10 rounded-full transition-all duration-300 group"
+            >
+              <Icon :icon="clearIcon" class="w-5 h-5 text-gray-400 dark:text-gray-500 group-hover:text-[#f32b2b]" />
+            </button>
+          </div>
         </div>
 
-        <input
-          v-model="videoStore.videoUrl"
-          type="text"
-          :placeholder="placeholder ?? t('Paste video URL here...')"
-          :disabled="videoStore.isLoading || isBusy"
-          class="flex-1 form-input bg-white dark:bg-gray-800 text-gray-800 dark:text-white pr-[168px]"
-        />
-        <div class="absolute right-2 flex items-center space-x-2">
+        <div class="flex sm:absolute sm:right-2 items-center space-x-2">
           <button
             v-if="videoStore.videoUrl"
             @click="videoStore.setVideoUrl('')"
             :aria-label="t('Clear video URL')"
-            class="p-2 hover:bg-[#f32b2b]/5 dark:hover:bg-[#f32b2b]/10 rounded-full transition-all duration-300 group"
+            class="hidden sm:inline-flex p-2 hover:bg-[#f32b2b]/5 dark:hover:bg-[#f32b2b]/10 rounded-full transition-all duration-300 group"
           >
             <Icon :icon="clearIcon" class="w-5 h-5 text-gray-400 dark:text-gray-500 group-hover:text-[#f32b2b]" />
           </button>
           <button
             v-if="!videoStore.videoUrl"
             @click="handlePaste"
-            class="flex items-center gap-1.5 px-3 py-1.5 bg-[#f32b2b]/5 dark:bg-[#f32b2b]/10 hover:bg-[#f32b2b]/10 dark:hover:bg-[#f32b2b]/20 text-[#f32b2b] rounded-lg transition-colors"
+            class="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-1.5 bg-[#f32b2b]/5 dark:bg-[#f32b2b]/10 hover:bg-[#f32b2b]/10 dark:hover:bg-[#f32b2b]/20 text-[#f32b2b] rounded-lg transition-colors"
           >
             <Icon :icon="pasteIcon" class="w-4 h-4" />
             <span class="text-sm font-medium">{{ t('Paste') }}</span>
@@ -82,7 +97,7 @@
             v-else
             @click="handleParse"
             :disabled="videoStore.isLoading || isBusy"
-            class="flex items-center gap-1.5 px-3 py-1.5 bg-[#f32b2b]/5 dark:bg-[#f32b2b]/10 hover:bg-[#f32b2b]/10 dark:hover:bg-[#f32b2b]/20 text-[#f32b2b] rounded-lg transition-colors disabled:opacity-50"
+            class="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-1.5 bg-[#f32b2b]/5 dark:bg-[#f32b2b]/10 hover:bg-[#f32b2b]/10 dark:hover:bg-[#f32b2b]/20 text-[#f32b2b] rounded-lg transition-colors disabled:opacity-50"
           >
             <Icon v-if="!videoStore.isLoading" :icon="parseIcon" class="w-4 h-4" />
             <div v-else class="w-4 h-4 border-2 border-[#f32b2b]/30 border-t-[#f32b2b] rounded-full animate-spin"></div>
@@ -97,10 +112,10 @@
       <!-- Video Info -->
       <div
         v-if="videoStore.videoInfo"
-        class="mt-4 p-6 bg-white/30 dark:bg-gray-800/30 rounded-xl border border-white/20 dark:border-gray-700/30 shadow-lg backdrop-blur-xl"
+        class="mt-4 p-4 sm:p-6 bg-white/30 dark:bg-gray-800/30 rounded-xl border border-white/20 dark:border-gray-700/30 shadow-lg backdrop-blur-xl"
       >
-        <div class="flex items-start gap-6">
-          <div class="relative group">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-start gap-4 sm:gap-6">
+          <div class="relative group self-center sm:self-start w-full sm:w-auto">
             <div
               class="absolute -inset-2 bg-gradient-to-r from-[#f32b2b]/20 to-[#ff4b4b]/20 rounded-xl blur-xl group-hover:blur-2xl transition-all"
             ></div>
@@ -108,18 +123,18 @@
               v-if="videoStore.videoInfo.thumbnail && !thumbnailError"
               :src="videoStore.videoInfo.thumbnail"
               :alt="t('Video thumbnail')"
-              class="relative w-32 h-32 object-cover rounded-lg shadow-md group-hover:shadow-xl transition-all"
+              class="relative w-full sm:w-32 h-44 sm:h-32 object-cover rounded-lg shadow-md group-hover:shadow-xl transition-all"
               @error="thumbnailError = true"
             />
             <div
               v-else
-              class="relative w-32 h-32 rounded-lg shadow-md bg-gray-200/60 dark:bg-gray-700/60 flex items-center justify-center"
+              class="relative w-full sm:w-32 h-36 sm:h-32 rounded-lg shadow-md bg-gray-200/60 dark:bg-gray-700/60 flex items-center justify-center"
             >
               <Icon icon="ri:video-line" class="w-10 h-10 text-gray-400 dark:text-gray-500" />
             </div>
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="text-xl font-semibold text-gray-800 dark:text-white truncate">
+            <h3 class="text-lg sm:text-xl font-semibold text-gray-800 dark:text-white line-clamp-2 sm:truncate">
               {{ videoStore.videoInfo.title }}
             </h3>
             <div class="flex items-center gap-2 mt-2">
@@ -582,6 +597,9 @@ const filteredFormats = computed(() => {
   // hiding .m3u8 unconditionally left them with an empty format list.
   let candidates = pick(false)
   if (!candidates.length) candidates = pick(true)
+  if (!candidates.length && mode === 'auto') {
+    candidates = videoStore.videoInfo!.formats.filter(format => format.vcodec !== 'none' && !!format.url)
+  }
 
   return deduplicateFormatsForMode(candidates, mode)
     .sort((a, b) => {
