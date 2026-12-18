@@ -1,4 +1,54 @@
-import type { VideoFormat } from '../types/video'
+import type { VideoCreate, VideoFormat } from '../types/video'
+
+const DIRECT_VIDEO_EXTS = new Set(['mp4', 'mov', 'm4v', 'webm', 'm3u8', 'flv', 'mkv', 'avi', 'ts'])
+const DIRECT_AUDIO_EXTS = new Set(['mp3', 'm4a', 'aac', 'wav', 'flac', 'ogg', 'opus', 'wma'])
+
+export function buildDirectMediaInfo(rawUrl: string): VideoCreate | null {
+  let parsed: URL
+  try {
+    parsed = new URL(rawUrl.trim())
+  } catch {
+    return null
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null
+
+  const path = parsed.pathname.toLowerCase()
+  const dotIdx = path.lastIndexOf('.')
+  if (dotIdx < 0 || dotIdx >= path.length - 1) return null
+  const ext = path.substring(dotIdx + 1)
+  const isVideo = DIRECT_VIDEO_EXTS.has(ext)
+  const isAudio = DIRECT_AUDIO_EXTS.has(ext)
+  if (!isVideo && !isAudio) return null
+
+  const rawSegment = parsed.pathname.split('/').filter(Boolean).pop() || ''
+  let title = rawSegment
+  try {
+    title = decodeURIComponent(rawSegment)
+  } catch { /* keep raw segment */ }
+  title = title.replace(/\.[^.]+$/, '')
+  if (!title) title = `Media_${Date.now()}`
+
+  const normalizedExt = ext === 'm3u8' ? 'mp4' : ext
+  const directFormat: VideoFormat = {
+    format_id: isAudio ? 'bestaudio' : 'best',
+    ext: normalizedExt,
+    quality: isAudio ? 'Audio' : 'Original',
+    label: isAudio ? `Audio ${normalizedExt.toUpperCase()}` : `Original ${normalizedExt.toUpperCase()}`,
+    url: parsed.toString(),
+    vcodec: isAudio ? 'none' : undefined,
+    acodec: isAudio ? ext : undefined,
+  }
+
+  return {
+    url: parsed.toString(),
+    title,
+    duration: '',
+    thumbnail: '',
+    platform: 'DirectLink',
+    video_id: String(Date.now()),
+    formats: [directFormat],
+  }
+}
 
 function codecFamily(codec?: string): string {
   if (!codec || codec === 'none') return 'none'
@@ -137,4 +187,176 @@ export async function requireMediaBlob(blob: Blob): Promise<Blob> {
   }
   if (!blob.size) throw new Error('The downloaded file is empty.')
   return blob
+}
+
+export async function downloadHlsInBrowser(
+  m3u8Url: string,
+  signal: AbortSignal,
+  onProgress?: (progress: number, loaded: number) => void,
+): Promise<{ blob: Blob; ext: 'mp4' | 'ts' }> {
+  const fetchText = async (url: string) => {
+    const resp = await fetch(url, { signal, referrerPolicy: 'no-referrer' })
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
+    return resp.text()
+  }
+
+  let playlistUrl = m3u8Url
+  let text = await fetchText(playlistUrl)
+  if (!text.includes('#EXTM3U')) {
+    throw new Error('Not a valid M3U8 playlist')
+  }
+
+  // Master playlist -> pick highest bandwidth variant
+  if (text.includes('#EXT-X-STREAM-INF')) {
+    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean)
+    let bestUrl = ''
+    let bestBandwidth = -1
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i]
+      if (line.startsWith('#EXT-X-STREAM-INF')) {
+        const bwMatch = line.match(/BANDWIDTH=(\d+)/i)
+        const bw = bwMatch ? Number(bwMatch[1]) : 0
+        const nextLine = lines[i + 1]
+        if (nextLine && !nextLine.startsWith('#') && bw >= bestBandwidth) {
+          bestBandwidth = bw
+          bestUrl = new URL(nextLine, playlistUrl).toString()
+        }
+      }
+    }
+    if (!bestUrl) throw new Error('No playable HLS variant found')
+    playlistUrl = bestUrl
+    text = await fetchText(playlistUrl)
+  }
+
+  // Encrypted HLS cannot be concatenated raw in browser; fall back to server
+  const keyMatch = text.match(/#EXT-X-KEY:[^\r\n]*METHOD=([^,\r\n]+)/i)
+  if (keyMatch && keyMatch[1].toUpperCase() !== 'NONE') {
+    throw new Error('Encrypted HLS requires server-side decryption')
+  }
+
+  const segmentUrls: string[] = []
+  let isFmp4 = false
+  let totalDurationSec = 0
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim()
+    if (!line) continue
+    if (line.startsWith('#EXTINF:')) {
+      const dur = parseFloat(line.slice(8).split(',')[0])
+      if (Number.isFinite(dur) && dur > 0) totalDurationSec += dur
+      continue
+    }
+    if (line.startsWith('#EXT-X-MAP:')) {
+      const uriMatch = line.match(/URI="([^"]+)"/i)
+      if (uriMatch) {
+        isFmp4 = true
+        segmentUrls.push(new URL(uriMatch[1], playlistUrl).toString())
+      }
+      continue
+    }
+    if (line.startsWith('#')) continue
+    segmentUrls.push(new URL(line, playlistUrl).toString())
+  }
+
+  if (!segmentUrls.length) {
+    throw new Error('No HLS segments found')
+  }
+
+  const parts: ArrayBuffer[] = new Array(segmentUrls.length)
+  let completed = 0
+  let loaded = 0
+  let nextIdx = 0
+
+  const worker = async () => {
+    for (;;) {
+      const idx = nextIdx++
+      if (idx >= segmentUrls.length) return
+      const resp = await fetch(segmentUrls[idx], { signal, referrerPolicy: 'no-referrer' })
+      if (!resp.ok) throw new Error(`Segment HTTP ${resp.status}`)
+      const buf = await resp.arrayBuffer()
+      parts[idx] = buf
+      completed += 1
+      loaded += buf.byteLength
+      if (onProgress) {
+        const progress = Math.min(99, Math.round((completed * 100) / segmentUrls.length))
+        onProgress(progress, loaded)
+      }
+    }
+  }
+
+  const concurrency = Math.min(6, segmentUrls.length)
+  await Promise.all(Array.from({ length: concurrency }, worker))
+
+  if (isFmp4) {
+    const blob = new Blob(parts, { type: 'video/mp4' })
+    if (!blob.size) throw new Error('The downloaded file is empty.')
+    return { blob, ext: 'mp4' }
+  }
+
+  // Remux MPEG-TS segments into standard MP4 in-browser via mux.js
+  try {
+    const muxModule = await import('mux.js')
+    const muxjs = (muxModule.default || muxModule) as {
+      mp4: {
+        Transmuxer: new (opts?: { keepOriginalTimestamps?: boolean }) => {
+          on(event: 'data', cb: (seg: { initSegment: Uint8Array; data: Uint8Array }) => void): void
+          push(data: Uint8Array): void
+          flush(): void
+        }
+      }
+    }
+    const transmuxer = new muxjs.mp4.Transmuxer({ keepOriginalTimestamps: true })
+    const mp4Chunks: Uint8Array<ArrayBuffer>[] = []
+    let initEmitted = false
+    transmuxer.on('data', (segment) => {
+      if (!initEmitted && segment.initSegment?.byteLength) {
+        const initBuf = new Uint8Array(segment.initSegment)
+        if (totalDurationSec > 0) {
+          patchMp4Duration(initBuf, totalDurationSec)
+        }
+        mp4Chunks.push(initBuf)
+        initEmitted = true
+      }
+      if (segment.data?.byteLength) {
+        mp4Chunks.push(new Uint8Array(segment.data))
+      }
+    })
+    for (const part of parts) {
+      transmuxer.push(new Uint8Array(part))
+      transmuxer.flush()
+    }
+    if (mp4Chunks.length > 0) {
+      const mp4Blob = new Blob(mp4Chunks, { type: 'video/mp4' })
+      if (mp4Blob.size > 0) {
+        return { blob: mp4Blob, ext: 'mp4' }
+      }
+    }
+  } catch (err) {
+    console.warn('[HLS] mux.js remux failed, falling back to .ts:', err)
+  }
+
+  const blob = new Blob(parts, { type: 'video/mp2t' })
+  if (!blob.size) throw new Error('The downloaded file is empty.')
+  return { blob, ext: 'ts' }
+}
+
+function patchMp4Duration(initBuf: Uint8Array, durationSec: number): void {
+  const dv = new DataView(initBuf.buffer, initBuf.byteOffset, initBuf.byteLength)
+  let mvhdTimescale = 90000
+  for (let i = 0; i <= initBuf.length - 8; i++) {
+    const tag = String.fromCharCode(
+      initBuf[i + 4],
+      initBuf[i + 5],
+      initBuf[i + 6],
+      initBuf[i + 7],
+    )
+    if (tag === 'mvhd' && initBuf[i + 8] === 0 && i + 28 <= initBuf.length) {
+      const ts = dv.getUint32(i + 20)
+      if (ts > 0) mvhdTimescale = ts
+      dv.setUint32(i + 24, Math.round(durationSec * mvhdTimescale))
+    } else if (tag === 'tkhd' && initBuf[i + 8] === 0 && i + 32 <= initBuf.length) {
+      dv.setUint32(i + 28, Math.round(durationSec * mvhdTimescale))
+    } else if (tag === 'mehd' && initBuf[i + 8] === 0 && i + 16 <= initBuf.length) {
+      dv.setUint32(i + 12, Math.round(durationSec * mvhdTimescale))
+    }
+  }
 }

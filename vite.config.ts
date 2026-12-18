@@ -14,7 +14,7 @@ export default defineConfig({
     }
   },
   optimizeDeps: {
-    include: ['axios']
+    include: ['axios', 'mux.js']
   },
   server: {
     port: 5173,
