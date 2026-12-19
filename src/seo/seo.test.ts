@@ -121,5 +121,20 @@ it('backs every platform landing page with content, FAQs, and valid related link
     for (const link of content.relatedLinks ?? []) {
       expect(getSeoPage(link.to), `${page.path} -> ${link.to}`).toBeDefined()
     }
+    for (const segment of content.crossPlatform?.segments ?? []) {
+      if (!segment.to) continue
+      expect(segment.label?.length, `${page.path} cross-platform anchor`).toBeGreaterThan(0)
+      const target = getSeoPage(segment.to)
+      expect(target, `${page.path} -> ${segment.to}`).toBeDefined()
+      expect(target?.name, `${page.path} must not cross-link to itself`).not.toBe(page.name)
+    }
+  }
+})
+
+it('gives the core YouTube pages in-body cross-platform links in both locales', () => {
+  for (const path of ['/youtube-video-downloader', '/youtube-shipin-xiazai', '/youtube-to-mp3', '/zh-CN/youtube-to-mp3', '/youtube-to-mp4', '/zh-CN/youtube-to-mp4']) {
+    const page = getSeoPage(path)!
+    const links = landingPages[page.platform!].crossPlatform?.segments.filter(segment => segment.to) ?? []
+    expect(links.length, path).toBeGreaterThanOrEqual(3)
   }
 })

@@ -57,6 +57,12 @@
             <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
               {{ t('TubeSavely supports public videos across major social and video platforms, showing original resolutions, MP4 video streams, and audio tracks when provided by the source.') }}
             </p>
+            <p v-if="locale === 'zh-CN'" class="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
+              以 YouTube 为例，你可以<router-link :to="localizedPath('/youtube-to-mp3')" class="font-semibold text-[#f32b2b] hover:underline">把 YouTube 视频转成 MP3</router-link>、<router-link :to="localizedPath('/youtube-to-mp4')" class="font-semibold text-[#f32b2b] hover:underline">把 YouTube 视频下载为 MP4</router-link>，或用<router-link :to="localizedPath('/youtube-shorts-downloader')" class="font-semibold text-[#f32b2b] hover:underline">YouTube Shorts 短视频下载</router-link>保存公开短视频。其他平台也是同样的流程，比如<router-link :to="localizedPath('/pinterest-video-downloader')" class="font-semibold text-[#f32b2b] hover:underline">Pinterest 视频下载</router-link>、<router-link :to="localizedPath('/reddit-video-downloader')" class="font-semibold text-[#f32b2b] hover:underline">Reddit 视频下载</router-link>，以及检查公开链接的<router-link :to="localizedPath('/instagram-story-downloader')" class="font-semibold text-[#f32b2b] hover:underline">Instagram Story 快拍下载</router-link>。
+            </p>
+            <p v-else class="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
+              For YouTube specifically, you can <router-link :to="localizedPath('/youtube-to-mp3')" class="font-semibold text-[#f32b2b] hover:underline">convert YouTube videos to MP3</router-link>, <router-link :to="localizedPath('/youtube-to-mp4')" class="font-semibold text-[#f32b2b] hover:underline">download YouTube videos as MP4</router-link>, or save a public clip with the <router-link :to="localizedPath('/youtube-shorts-downloader')" class="font-semibold text-[#f32b2b] hover:underline">YouTube Shorts downloader</router-link>. The same flow covers other platforms too, from the <router-link :to="localizedPath('/pinterest-video-downloader')" class="font-semibold text-[#f32b2b] hover:underline">Pinterest video downloader</router-link> and <router-link :to="localizedPath('/reddit-video-downloader')" class="font-semibold text-[#f32b2b] hover:underline">Reddit video downloader</router-link> to checking public links with the <router-link :to="localizedPath('/instagram-story-downloader')" class="font-semibold text-[#f32b2b] hover:underline">Instagram Story downloader</router-link>.
+            </p>
             <div class="flex flex-wrap gap-2">
               <router-link :to="localizedPath('/platforms')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
                 {{ t('Supported Platforms') }}
@@ -114,7 +120,7 @@
 </template>
 
 <script setup lang="ts">
-import { t, localizedPath } from '@/i18n'
+import { locale, t, localizedPath } from '@/i18n'
 import { homeFaqs } from '@/seo/landing'
 import Logo from '../components/logo.vue'
 import Navigation from '../components/layout/Navigation.vue'
