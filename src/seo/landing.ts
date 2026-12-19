@@ -16,6 +16,14 @@ type PlatformPage = {
   responsibilityText?: string
   relatedHeading?: string
   relatedLinks?: { label: string; to: string }[]
+  // In-body cross-platform paragraph, set only on core pages (home-adjacent
+  // YouTube pages) with page-specific copy. Segments render in order;
+  // a segment with `to`/`label` is a link, otherwise plain text. `to` is
+  // the English path; localizedPath resolves the locale alternate.
+  crossPlatform?: {
+    heading: string
+    segments: { text?: string; label?: string; to?: string }[]
+  }
 }
 
 export const homeFaqs: { question: string; answer: string }[] = [
@@ -243,6 +251,18 @@ export const landingPages: Record<string, PlatformPage> = {
       { label: 'YouTube to MP4 Converter', to: '/youtube-to-mp4' },
       { label: 'YouTube Shorts Downloader', to: '/youtube-shorts-downloader' },
     ],
+    crossPlatform: {
+      heading: 'Saving videos from other platforms?',
+      segments: [
+        { text: 'TubeSavely works the same way for public links from other sites. Open the ' },
+        { label: 'TikTok video downloader', to: '/tiktok-video-downloader' },
+        { text: ' for TikTok share links, ' },
+        { label: 'download Instagram Reels and videos', to: '/instagram-video-downloader' },
+        { text: ' from public posts, or ' },
+        { label: 'download Bilibili videos', to: '/bilibili-video-downloader' },
+        { text: ' when you need a copy of a public Bilibili upload. In each case you see the formats the source returns before you save anything.' },
+      ],
+    },
   },
   tiktok: {
     heading: 'TikTok Video Downloader',
@@ -372,6 +392,18 @@ export const landingPages: Record<string, PlatformPage> = {
       { label: 'YouTube to MP4 Converter', to: '/youtube-to-mp4' },
       { label: 'YouTube Shorts Downloader', to: '/youtube-shorts-downloader' },
     ],
+    crossPlatform: {
+      heading: '也要下载其他平台的视频？',
+      segments: [
+        { text: '同样的粘贴链接流程也适用于其他平台的公开视频：抖音分享口令可以直接用' },
+        { label: '抖音视频下载', to: '/douyin-video-downloader' },
+        { text: '解析，小红书公开视频笔记可以用' },
+        { label: '小红书视频下载', to: '/xiaohongshu-video-downloader' },
+        { text: '保存，B站公开视频则可以用' },
+        { label: 'B站视频下载', to: '/bilibili-video-downloader' },
+        { text: '查看可用清晰度。每个平台都会先展示来源返回的格式，再由你决定下载哪一种。' },
+      ],
+    },
   },
   twitter: {
     heading: 'Twitter / X Video Downloader',
@@ -585,6 +617,18 @@ export const landingPages: Record<string, PlatformPage> = {
       { label: 'YouTube Video Downloader', to: '/youtube-video-downloader' },
       { label: 'YouTube Shorts Downloader', to: '/youtube-shorts-downloader' },
     ],
+    crossPlatform: {
+      heading: 'Need video from another platform?',
+      segments: [
+        { text: 'If the clip you want lives outside YouTube, start from the platform page instead: the ' },
+        { label: 'Pinterest video downloader', to: '/pinterest-video-downloader' },
+        { text: ' checks public Video Pins, the ' },
+        { label: 'Reddit video downloader', to: '/reddit-video-downloader' },
+        { text: ' lists the video and audio streams of public posts, and you can ' },
+        { label: 'download Bilibili videos', to: '/bilibili-video-downloader' },
+        { text: ' or pick an audio track when the source returns one.' },
+      ],
+    },
   },
   'youtube-to-mp3-zh': {
     heading: 'YouTube 转 MP3 音频提取下载',
@@ -608,6 +652,18 @@ export const landingPages: Record<string, PlatformPage> = {
       { label: 'YouTube Video Downloader', to: '/youtube-video-downloader' },
       { label: 'YouTube Shorts Downloader', to: '/youtube-shorts-downloader' },
     ],
+    crossPlatform: {
+      heading: '想保存的内容不在 YouTube 上？',
+      segments: [
+        { text: '如果视频来自其他平台，可以从对应平台页开始：' },
+        { label: 'Pinterest 视频下载', to: '/pinterest-video-downloader' },
+        { text: '可以解析公开的视频 Pin，' },
+        { label: 'Reddit 视频下载', to: '/reddit-video-downloader' },
+        { text: '会列出公开帖子的视频与音频流，' },
+        { label: 'B站视频下载', to: '/bilibili-video-downloader' },
+        { text: '则可以在来源返回独立音轨时只保存音频。下载前都能先看清可用格式。' },
+      ],
+    },
   },
   'youtube-to-mp4': {
     heading: 'YouTube to MP4 Converter & Downloader',
@@ -631,6 +687,18 @@ export const landingPages: Record<string, PlatformPage> = {
       { label: 'YouTube Video Downloader', to: '/youtube-video-downloader' },
       { label: 'Download YouTube Video', to: '/download-youtube-video' },
     ],
+    crossPlatform: {
+      heading: 'Saving videos from social platforms?',
+      segments: [
+        { text: 'Public posts on other platforms work the same way: ' },
+        { label: 'download Twitter / X videos', to: '/twitter-video-downloader' },
+        { text: ' from public posts, use the ' },
+        { label: 'Facebook video downloader', to: '/facebook-video-downloader' },
+        { text: ' for public videos and Reels, or check whether a public link works with the ' },
+        { label: 'Instagram Story downloader', to: '/instagram-story-downloader' },
+        { text: ' before a Story expires. Available formats always depend on what the source returns.' },
+      ],
+    },
   },
   'youtube-to-mp4-zh': {
     heading: 'YouTube 转 MP4 在线高清下载',
@@ -654,6 +722,18 @@ export const landingPages: Record<string, PlatformPage> = {
       { label: 'YouTube Video Downloader', to: '/youtube-video-downloader' },
       { label: 'Download YouTube Video', to: '/download-youtube-video' },
     ],
+    crossPlatform: {
+      heading: '也要保存社交平台的视频？',
+      segments: [
+        { text: '其他平台的公开内容也是同样的流程：' },
+        { label: '推特 / X 视频下载', to: '/twitter-video-downloader' },
+        { text: '可以解析公开推文里的视频，' },
+        { label: 'Facebook 视频下载', to: '/facebook-video-downloader' },
+        { text: '适用于公开视频与 Reels，' },
+        { label: 'Instagram Story 快拍下载', to: '/instagram-story-downloader' },
+        { text: '则可以先检查公开 Story 链接当前是否返回可用格式。可用格式始终取决于来源实际提供的内容。' },
+      ],
+    },
   },
   'youtube-shorts': {
     heading: 'YouTube Shorts Downloader',

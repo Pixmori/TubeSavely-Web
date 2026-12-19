@@ -62,6 +62,16 @@
           </ul>
         </section>
 
+        <section v-if="page.crossPlatform" class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 p-8">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">{{ page.crossPlatform.heading }}</h2>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+            <template v-for="(segment, index) in page.crossPlatform.segments" :key="index">
+              <router-link v-if="segment.to && segment.label" :to="localizedPath(segment.to)" class="font-semibold text-[#f32b2b] hover:underline">{{ segment.label }}</router-link>
+              <template v-else>{{ segment.text }}</template>
+            </template>
+          </p>
+        </section>
+
         <section class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 p-8">
           <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">{{ page.faqHeading ?? t('Frequently asked questions') }}</h2>
           <div class="space-y-6">
