@@ -30,7 +30,7 @@
         </h3>
         <ul class="space-y-1">
           <li v-for="asset in group.assets" :key="asset.file">
-            <a :href="`${releasesUrl}/latest/download/${asset.file}`"
+            <a :href="asset.abi ? androidDownloads[asset.abi] ?? `${releasesUrl}/latest` : `${releasesUrl}/latest/download/${asset.file}`"
               class="flex min-h-11 items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-red-500/10 dark:text-gray-200">
               <span class="flex items-center gap-2">
                 <Icon :icon="asset.icon" aria-hidden="true" class="size-4 shrink-0 text-gray-500 dark:text-gray-400" />
@@ -48,6 +48,7 @@
 
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
+import { onMounted, ref } from 'vue'
 import { t, localizedPath } from '@/i18n'
 
 withDefaults(defineProps<{ showGuideLink?: boolean }>(), {
@@ -55,14 +56,39 @@ withDefaults(defineProps<{ showGuideLink?: boolean }>(), {
 })
 
 const releasesUrl = 'https://github.com/Pixmori/TubeSavely/releases'
+const androidAbis = ['arm64-v8a', 'armeabi-v7a'] as const
+type AndroidAbi = typeof androidAbis[number]
+type DownloadAsset = { label: string; file: string; icon: string; abi?: AndroidAbi; note?: string }
+const androidDownloads = ref<Partial<Record<AndroidAbi, string>>>({})
 
-const groups = [
+onMounted(async () => {
+  try {
+    const response = await fetch('https://api.github.com/repos/Pixmori/TubeSavely/releases/latest', {
+      signal: AbortSignal.timeout(5000),
+    })
+    if (!response.ok) return
+    const { tag_name: tag, assets } = await response.json()
+    if (typeof tag !== 'string' || !Array.isArray(assets)) return
+
+    for (const abi of androidAbis) {
+      const names = [`TubeSavely-Android-${abi}-release.apk`, `app-${abi}-release.apk`]
+      const filename = names.find(name => assets.some(asset => asset?.name === name))
+      if (filename) {
+        androidDownloads.value[abi] = `${releasesUrl}/download/${encodeURIComponent(tag)}/${filename}`
+      }
+    }
+  } catch {
+    // The release page remains available when GitHub's API cannot be reached.
+  }
+})
+
+const groups: { title: string; icon: string; assets: DownloadAsset[] }[] = [
   {
     title: 'Mobile apps',
     icon: 'ri:smartphone-line',
     assets: [
-      { label: 'Android · ARM64 APK', file: 'app-arm64-v8a-release.apk', icon: 'ri:android-line' },
-      { label: 'Android · ARMv7 APK', file: 'app-armeabi-v7a-release.apk', icon: 'ri:android-line' },
+      { label: 'Android · ARM64 APK', file: 'TubeSavely-Android-arm64-v8a-release.apk', abi: androidAbis[0], icon: 'ri:android-line' },
+      { label: 'Android · ARMv7 APK', file: 'TubeSavely-Android-armeabi-v7a-release.apk', abi: androidAbis[1], icon: 'ri:android-line' },
       { label: 'iOS · unsigned build', file: 'TubeSavely-iOS-unsigned.ipa', icon: 'ri:apple-line', note: 'Requires signing before installation.' },
     ],
   },
