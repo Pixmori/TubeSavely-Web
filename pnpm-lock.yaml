@@ -171,7 +171,7 @@ importers:
         version: 1.7.23(vue@3.5.47(typescript@5.9.3))
       '@vercel/analytics':
         specifier: ^2.0.1
-        version: 2.0.1(vue-router@5.7.1(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.2.11)(rollup@4.34.9)(vite@8.4.3(@types/node@26.6.12)(jiti@1.21.7)(yaml@2.7.0))(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))
+        version: 2.0.1(vue-router@5.7.3(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.2.11)(rollup@4.34.9)(vite@8.4.3(@types/node@26.6.12)(jiti@1.21.7)(yaml@2.7.0))(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))
       axios:
         specifier: ^1.22.0
         version: 1.22.0(debug@4.4.3)
@@ -185,8 +185,8 @@ importers:
         specifier: ^3.5.47
         version: 3.5.47(typescript@5.9.3)
       vue-router:
-        specifier: ^5.7.1
-        version: 5.7.1(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.2.11)(rollup@4.34.9)(vite@8.4.3(@types/node@26.6.12)(jiti@1.21.7)(yaml@2.7.0))(vue@3.5.47(typescript@5.9.3))
+        specifier: ^5.7.3
+        version: 5.7.3(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.2.11)(rollup@4.34.9)(vite@8.4.3(@types/node@26.6.12)(jiti@1.21.7)(yaml@2.7.0))(vue@3.5.47(typescript@5.9.3))
     devDependencies:
       '@iconify/vue':
         specifier: ^5.0.6
@@ -1453,14 +1453,14 @@ packages:
   vscode-uri@3.1.0:
     resolution: {integrity: sha512-/BpdSx+yCQGnCvecbyXdxHDkuk55/G3xwnC0GqY4gmQ3j+A+g8kzzgB4Nk/SINjqn6+waqw3EgbVF2QKExkRxQ==}
 
-  vue-router@5.7.1:
-    resolution: {integrity: sha512-D1kuSYLISxtBVeS+DZUqImvmuNHJdzI8vUCvfbKb5OhzHxmthYyM8ETDTMoHNhKUukUuNlY14nezAsJcDRAnyA==}
+  vue-router@5.7.3:
+    resolution: {integrity: sha512-laIsPU54BsEMCz7nsYj/8Aa9KtZgmFeLOj+Cgd35JmF+9bYMTbuaf0CINNo39dzB5u8JA9H/Xefzw9p6r+ZbIg==}
     peerDependencies:
       '@pinia/colada': ^2.0.2
-      '@vue/compiler-sfc': ^3.5.34 || ^3.6.0-0 || ^4.0.0
+      '@vue/compiler-sfc': ^3.5.34 || ^3.6.0-0 || ^4.0.0-0
       pinia: ^3.0.4 || ^4.0.2
       vite: ^7.3.0 || ^8.0.0
-      vue: ^3.5.34 || ^3.6.0-0 || ^4.0.0
+      vue: ^3.5.34 || ^3.6.0-0 || ^4.0.0-0
     peerDependenciesMeta:
       '@pinia/colada':
         optional: true
@@ -1809,10 +1809,10 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@vercel/analytics@2.0.1(vue-router@5.7.1(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.2.11)(rollup@4.34.9)(vite@8.4.3(@types/node@26.6.12)(jiti@1.21.7)(yaml@2.7.0))(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))':
+  '@vercel/analytics@2.0.1(vue-router@5.7.3(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.2.11)(rollup@4.34.9)(vite@8.4.3(@types/node@26.6.12)(jiti@1.21.7)(yaml@2.7.0))(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))':
     optionalDependencies:
       vue: 3.5.47(typescript@5.9.3)
-      vue-router: 5.7.1(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.2.11)(rollup@4.34.9)(vite@8.4.3(@types/node@26.6.12)(jiti@1.21.7)(yaml@2.7.0))(vue@3.5.47(typescript@5.9.3))
+      vue-router: 5.7.3(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.2.11)(rollup@4.34.9)(vite@8.4.3(@types/node@26.6.12)(jiti@1.21.7)(yaml@2.7.0))(vue@3.5.47(typescript@5.9.3))
 
   '@vitejs/plugin-vue@6.1.1(vite@8.4.3(@types/node@26.6.12)(jiti@1.21.7)(yaml@2.7.0))(vue@3.5.47(typescript@5.9.3))':
     dependencies:
@@ -2493,7 +2493,7 @@ snapshots:
 
   vscode-uri@3.1.0: {}
 
-  vue-router@5.7.1(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.2.11)(rollup@4.34.9)(vite@8.4.3(@types/node@26.6.12)(jiti@1.21.7)(yaml@2.7.0))(vue@3.5.47(typescript@5.9.3)):
+  vue-router@5.7.3(@vue/compiler-sfc@3.5.43)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3)))(rolldown@1.2.11)(rollup@4.34.9)(vite@8.4.3(@types/node@26.6.12)(jiti@1.21.7)(yaml@2.7.0))(vue@3.5.47(typescript@5.9.3)):
     dependencies:
       '@vue-macros/common': 3.1.4(vue@3.5.47(typescript@5.9.3))
       '@vue/devtools-api': 8.2.1
