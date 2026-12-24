@@ -1,22 +1,49 @@
+import es from '@/i18n/es'
 import zhCN from '@/i18n/zh-CN'
 import { downloadFaqs, homeFaqs, landingPages } from '@/seo/landing'
-import { getIndexAlternates, siteOrigin, type SeoPage } from '@/seo/pages'
+import { getIndexAlternates, getSeoPage, siteOrigin, type Locale, type SeoPage } from '@/seo/pages'
 
-const zhMessages: Readonly<Partial<Record<string, string>>> = zhCN
+const catalogs: Partial<Record<Locale, Readonly<Partial<Record<string, string>>>>> = {
+  'zh-CN': zhCN,
+  es,
+}
+
+const ogLocales: Record<Locale, string> = {
+  en: 'en_US',
+  'zh-CN': 'zh_CN',
+  es: 'es_ES',
+  fr: 'fr_FR',
+  ja: 'ja_JP',
+  'zh-TW': 'zh_TW',
+}
+
+const breadcrumbNames: Partial<Record<Locale, { platforms: string, download: string }>> = {
+  'zh-CN': { platforms: '支持的平台', download: '下载客户端' },
+  es: { platforms: 'Plataformas compatibles', download: 'Descargar la app' },
+}
+
+// Path of a page in the given locale, falling back to the English version
+// when that locale has no version of the page.
+function localizedSeoPath(englishPath: string, locale: Locale) {
+  return getSeoPage(englishPath)?.alternates[locale] ?? englishPath
+}
 const releasesLatestUrl = 'https://github.com/Pixmori/TubeSavely/releases/latest'
 
 function localizeFaqs(faqs: { question: string; answer: string }[], locale: SeoPage['locale']) {
-  if (locale !== 'zh-CN') return faqs
+  const messages = catalogs[locale]
+  if (!messages) return faqs
   return faqs.map(({ question, answer }) => ({
-    question: zhMessages[question] ?? question,
-    answer: zhMessages[answer] ?? answer,
+    question: messages[question] ?? question,
+    answer: messages[answer] ?? answer,
   }))
 }
 
 function createClientSchemas(description: string, downloadPageUrl: string, locale: SeoPage['locale']) {
   const featureList = locale === 'zh-CN'
     ? ['视频下载', '视频压缩', '视频格式转换']
-    : ['Video Downloading', 'Video Compression', 'Video Format Conversion']
+    : locale === 'es'
+      ? ['Descarga de videos', 'Compresión de video', 'Conversión de formatos']
+      : ['Video Downloading', 'Video Compression', 'Video Format Conversion']
   return [
     {
       '@type': 'SoftwareApplication',
@@ -78,7 +105,7 @@ export function seoTags(page?: SeoPage, options?: { title?: string }): SeoTag[] 
     { name: 'meta', attributes: { property: 'og:description', content: page.description } },
     { name: 'meta', attributes: { property: 'og:type', content: 'website' } },
     { name: 'meta', attributes: { property: 'og:url', content: url } },
-    { name: 'meta', attributes: { property: 'og:locale', content: page.locale === 'zh-CN' ? 'zh_CN' : 'en_US' } },
+    { name: 'meta', attributes: { property: 'og:locale', content: ogLocales[page.locale] } },
     { name: 'meta', attributes: { property: 'og:image', content: ogImage } },
     { name: 'meta', attributes: { property: 'og:image:width', content: '1200' } },
     { name: 'meta', attributes: { property: 'og:image:height', content: '630' } },
@@ -91,14 +118,11 @@ export function seoTags(page?: SeoPage, options?: { title?: string }): SeoTag[] 
   )
 
   const indexAlternates = getIndexAlternates(page)
-  const alternateLocale = page.locale === 'zh-CN' ? 'en' : 'zh-CN'
-  if (indexAlternates[alternateLocale]) {
+  for (const locale of Object.keys(indexAlternates) as (Locale | 'x-default')[]) {
+    if (locale === 'x-default' || locale === page.locale) continue
     tags.push({
       name: 'meta',
-      attributes: {
-        property: 'og:locale:alternate',
-        content: alternateLocale === 'zh-CN' ? 'zh_CN' : 'en_US',
-      },
+      attributes: { property: 'og:locale:alternate', content: ogLocales[locale] },
     })
   }
 
@@ -121,14 +145,14 @@ export function seoTags(page?: SeoPage, options?: { title?: string }): SeoTag[] 
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'TubeSavely', item: new URL(page.locale === 'zh-CN' ? '/zh-CN' : '/', siteOrigin).href },
-        { '@type': 'ListItem', position: 2, name: page.locale === 'zh-CN' ? '支持的平台' : 'Supported Platforms', item: new URL(page.locale === 'zh-CN' ? '/zh-CN/platforms' : '/platforms', siteOrigin).href },
+        { '@type': 'ListItem', position: 1, name: 'TubeSavely', item: new URL(localizedSeoPath('/', page.locale), siteOrigin).href },
+        { '@type': 'ListItem', position: 2, name: breadcrumbNames[page.locale]?.platforms ?? 'Supported Platforms', item: new URL(localizedSeoPath('/platforms', page.locale), siteOrigin).href },
         { '@type': 'ListItem', position: 3, name: landingPages[page.platform].heading, item: url },
       ],
     }
     tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(breadcrumbSchema) })
   } else if (page.name === 'home') {
-    const downloadUrl = new URL(page.locale === 'zh-CN' ? '/zh-CN/download' : '/download', siteOrigin).href
+    const downloadUrl = new URL(localizedSeoPath('/download', page.locale), siteOrigin).href
     const appSchema = {
       '@context': 'https://schema.org',
       '@graph': [
@@ -173,8 +197,8 @@ export function seoTags(page?: SeoPage, options?: { title?: string }): SeoTag[] 
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'TubeSavely', item: new URL(page.locale === 'zh-CN' ? '/zh-CN' : '/', siteOrigin).href },
-        { '@type': 'ListItem', position: 2, name: page.locale === 'zh-CN' ? '下载客户端' : 'Download App', item: url },
+        { '@type': 'ListItem', position: 1, name: 'TubeSavely', item: new URL(localizedSeoPath('/', page.locale), siteOrigin).href },
+        { '@type': 'ListItem', position: 2, name: breadcrumbNames[page.locale]?.download ?? 'Download App', item: url },
       ],
     }
     tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(breadcrumbSchema) })
@@ -188,8 +212,8 @@ export function seoTags(page?: SeoPage, options?: { title?: string }): SeoTag[] 
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'TubeSavely', item: new URL(page.locale === 'zh-CN' ? '/zh-CN' : '/', siteOrigin).href },
-        { '@type': 'ListItem', position: 2, name: page.locale === 'zh-CN' ? '支持的平台' : 'Supported Platforms', item: url },
+        { '@type': 'ListItem', position: 1, name: 'TubeSavely', item: new URL(localizedSeoPath('/', page.locale), siteOrigin).href },
+        { '@type': 'ListItem', position: 2, name: breadcrumbNames[page.locale]?.platforms ?? 'Supported Platforms', item: url },
       ],
     }
     tags.push({ name: 'script', attributes: { type: 'application/ld+json' }, text: JSON.stringify(breadcrumbSchema) })

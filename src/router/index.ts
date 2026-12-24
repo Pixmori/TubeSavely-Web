@@ -24,7 +24,7 @@ export function createAppRouter() {
     routes: [
       ...seoPages.map((page: SeoPage) => ({
         path: page.path,
-        name: page.locale === 'en' ? page.name : `${page.name}-zh`,
+        name: page.locale === 'en' ? page.name : `${page.name}-${page.locale}`,
         component: page.platform ? platformLanding : publicViews[page.name as keyof typeof publicViews],
         meta: { platform: page.platform },
       })),

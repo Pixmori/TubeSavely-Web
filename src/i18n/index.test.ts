@@ -30,3 +30,16 @@ it('prioritizes a saved language over the browser language', async () => {
   expect(locale.value).toBe('zh-CN')
   expect(t('Log out')).toBe('Log out')
 })
+
+it('detects Spanish browsers and translates UI strings', async () => {
+  const setItem = vi.fn()
+  vi.stubGlobal('localStorage', { getItem: () => null, setItem })
+  vi.stubGlobal('navigator', { languages: ['es-MX', 'en-US'] })
+
+  const { locale, localeHomePath, t } = await import('./index')
+  expect(locale.value).toBe('es')
+  expect(t('Download {0}', '1080p')).toContain('1080p')
+  expect(t('Download {0}', '1080p')).not.toBe('Download 1080p')
+  expect(localeHomePath('es')).toBe('/es')
+  expect(localeHomePath('zh-CN')).toBe('/zh-CN')
+})

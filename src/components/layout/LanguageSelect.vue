@@ -63,12 +63,13 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { Icon } from '@iconify/vue'
-import { locale, t } from '@/i18n'
+import { locale, localeHomePath, t } from '@/i18n'
 import { getSeoPage, type Locale } from '@/seo/pages'
 
 const languageOptions: { value: Locale; label: string; shortLabel: string }[] = [
   { value: 'en', label: 'English', shortLabel: 'EN' },
   { value: 'zh-CN', label: '简体中文', shortLabel: '中文' },
+  { value: 'es', label: 'Español', shortLabel: 'ES' },
 ]
 
 const route = useRoute()
@@ -81,7 +82,9 @@ const currentShortLabel = computed(() => {
 
 const alternatePathFor = (targetLocale: Locale): string | undefined => {
   if (targetLocale === locale.value) return undefined
-  return getSeoPage(route.path)?.alternates[targetLocale]
+  // Pages without a version in the target locale land on that locale's
+  // home page instead of a 404 or a language-only switch.
+  return getSeoPage(route.path)?.alternates[targetLocale] ?? localeHomePath(targetLocale)
 }
 
 const selectLanguage = (targetLocale: Locale) => {

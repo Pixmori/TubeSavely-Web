@@ -14,7 +14,7 @@ it('keeps every public URL paired with the corresponding locale and canonical', 
       expect(alternate?.locale).toBe(language)
       expect(alternate?.alternates[page.locale]).toBe(page.path)
       const tag = tags.find(tag => tag.attributes?.hreflang === language)
-      if (getIndexAlternates(page)[language as 'en' | 'zh-CN']) {
+      if (getIndexAlternates(page)[language as keyof ReturnType<typeof getIndexAlternates>]) {
         expect(tag?.attributes?.href).toBe(new URL(path, siteOrigin).href)
       } else {
         expect(tag).toBeUndefined()
@@ -44,7 +44,7 @@ it('excludes account and unknown URLs from the public metadata', () => {
 
 it('emits bidirectional hreflang and x-default across all public landing pages', () => {
   const en = getSeoPage('/tiktok-video-download-no-watermark')!
-  const zh = getSeoPage(en.alternates['zh-CN'])!
+  const zh = getSeoPage(en.alternates['zh-CN']!)!
   expect(zh.alternates.en).toBe(en.path)
   expect(seoTags(zh).find(tag => tag.attributes?.name === 'robots')?.attributes?.content)
     .toBe('index, follow')
@@ -98,8 +98,14 @@ it('includes og:image, summary_large_image, and keeps English titles and descrip
     const tags = seoTags(page)
     expect(tags.find(tag => tag.attributes?.property === 'og:site_name')?.attributes?.content)
       .toBe('TubeSavely')
-    expect(tags.find(tag => tag.attributes?.property === 'og:locale:alternate')?.attributes?.content)
-      .toBe(page.locale === 'zh-CN' ? 'en_US' : 'zh_CN')
+    const ogAlternates = tags
+      .filter(tag => tag.attributes?.property === 'og:locale:alternate')
+      .map(tag => tag.attributes?.content)
+    const ogLocales: Record<string, string> = { en: 'en_US', 'zh-CN': 'zh_CN', es: 'es_ES' }
+    for (const language of Object.keys(page.alternates)) {
+      if (language === page.locale) continue
+      expect(ogAlternates, page.path).toContain(ogLocales[language])
+    }
     expect(tags.find(tag => tag.attributes?.property === 'og:image')?.attributes?.content)
       .toBe(`${siteOrigin}/og-image.png`)
     expect(tags.find(tag => tag.attributes?.name === 'twitter:card')?.attributes?.content)
@@ -137,4 +143,42 @@ it('gives the core YouTube pages in-body cross-platform links in both locales', 
     const links = landingPages[page.platform!].crossPlatform?.segments.filter(segment => segment.to) ?? []
     expect(links.length, path).toBeGreaterThanOrEqual(3)
   }
+})
+
+it('serves the eight Spanish core pages with native-keyword titles and full hreflang', () => {
+  const spanishPaths = [
+    '/es', '/es/youtube-to-mp3', '/es/download-youtube-video', '/es/youtube-to-mp4',
+    '/es/tiktok-video-downloader', '/es/instagram-video-downloader', '/es/platforms', '/es/download',
+  ]
+  for (const path of spanishPaths) {
+    const page = getSeoPage(path)
+    expect(page?.locale, path).toBe('es')
+    expect(page?.alternates.en, path).toBeDefined()
+    expect(page?.alternates['zh-CN'], path).toBeDefined()
+    const tags = seoTags(page)
+    expect(tags.find(tag => tag.attributes?.property === 'og:locale')?.attributes?.content, path).toBe('es_ES')
+    for (const hreflang of ['en', 'zh-CN', 'es', 'x-default']) {
+      expect(tags.find(tag => tag.attributes?.hreflang === hreflang), `${path} ${hreflang}`).toBeDefined()
+    }
+  }
+  expect(getSeoPage('/es/youtube-to-mp3')?.title).toContain('YouTube a MP3')
+  expect(getSeoPage('/es/download-youtube-video')?.title).toContain('Descargar videos de YouTube')
+  expect(getSeoPage('/es/tiktok-video-downloader')?.title).toContain('Descargar video de TikTok')
+
+  // Pages without a Spanish version must not claim one.
+  const reddit = getSeoPage('/reddit-video-downloader')!
+  expect(reddit.alternates.es).toBeUndefined()
+  expect(seoTags(reddit).find(tag => tag.attributes?.hreflang === 'es')).toBeUndefined()
+
+  const mp3 = getSeoPage('/es/youtube-to-mp3')!
+  const faq = seoTags(mp3).filter(tag => tag.name === 'script')
+    .map(tag => JSON.parse(tag.text!))
+    .find(schema => schema['@type'] === 'FAQPage')
+  expect(faq?.mainEntity[0].name).toContain('YouTube a MP3')
+
+  const esHome = getSeoPage('/es')!
+  const homeFaq = seoTags(esHome).filter(tag => tag.name === 'script')
+    .map(tag => JSON.parse(tag.text!))
+    .find(schema => schema['@type'] === 'FAQPage')
+  expect(homeFaq?.mainEntity[0].name).toContain('gratis')
 })
