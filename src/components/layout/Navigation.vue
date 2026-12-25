@@ -180,14 +180,6 @@
 
   <!-- Spacer -->
   <div class="h-16"></div>
-
-  <!-- 将模态框移到这里，并增加 z-index -->
-  <Teleport to="body">
-    <SupportedServices 
-      :is-open="showPlatform" 
-      @close="showPlatform = false" 
-    />
-  </Teleport>
 </template>
 
 <script setup lang="ts">
@@ -198,11 +190,9 @@ import { useUserStore } from '../../stores/user'
 import { useThemeStore } from '../../stores/theme'
 import LanguageSelect from './LanguageSelect.vue'
 import UserMenu from '@/components/user/UserMenu.vue'
-import SupportedServices from '../common/SupportedPlatform.vue'
 
 const userStore = useUserStore()
 const themeStore = useThemeStore()
-const showPlatform = ref(false)
 const isMobileMenuOpen = ref(false)
 
 const navItems: { name: string; path: string; icon: string }[] = [

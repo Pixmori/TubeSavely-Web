@@ -2,7 +2,6 @@ import type { VideoBase, VideoFormat, Video, VideoCreate, VideoDownload } from '
 import type { User, UserLogin, UserCreate } from './user'
 import type { ApiResult } from './api'
 import type { Feedback, FeedbackCreate } from './feedback'
-import type { Task, TaskCreate } from './task'
 import type { Payment, PaymentCreate } from './payment'
 
 export interface AuthService {
@@ -32,13 +31,6 @@ export interface FeedbackService {
   submit(data: FeedbackCreate): ApiResult<Feedback>
   getHistory(): ApiResult<Feedback[]>
   getById(id: number): ApiResult<Feedback>
-}
-
-export interface TaskService {
-  create(data: TaskCreate): ApiResult<Task>
-  getById(id: number): ApiResult<Task>
-  getUserTasks(): ApiResult<Task[]>
-  cancel(id: number): ApiResult<Task>
 }
 
 export interface PaymentService {
