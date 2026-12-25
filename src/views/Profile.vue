@@ -68,19 +68,13 @@
             <div v-else v-for="video in recentVideoHistory" :key="video.id"
               class="flex items-center justify-between p-3 bg-white/30 dark:bg-gray-700/30 rounded-lg border border-white/10 dark:border-gray-600/30">
               <div class="flex items-center space-x-4">
-                <div class="w-10 h-10 rounded-lg bg-[#f32b2b]/10 flex items-center justify-center  flex-shrink-0">
-                  <Icon
-                    :icon="video.author === 'completed' ? 'ri:check-line' : video.author === 'failed' ? 'ri:close-line' : 'ri:download-line'"
-                    :class="[
-                      'w-5 h-5',
-                      video.author === 'completed' ? 'text-green-500' :
-                        video.author === 'failed' ? 'text-[#f32b2b]' :
-                          'text-[#f32b2b]'
-                    ]" />
+                <div class="w-10 h-10 rounded-lg bg-[#f32b2b]/10 flex items-center justify-center flex-shrink-0">
+                  <Icon icon="ri:video-line" class="w-5 h-5 text-[#f32b2b]" />
                 </div>
                 <div>
-                  <p class="text-gray-800 dark:text-white font-medium">{{ video.title }} - <span>{{ video.author
-                      }}</span></p>
+                  <p class="text-gray-800 dark:text-white font-medium">
+                    {{ video.title }}<span v-if="video.author" class="text-gray-500 dark:text-gray-400"> - {{ video.author }}</span>
+                  </p>
                   <p class="text-sm text-gray-500 dark:text-gray-400">{{ formatDate(video.created_at) }}</p>
                 </div>
               </div>
@@ -137,7 +131,7 @@ const getRecentVideoHistory = async () => {
   try {
     isLoadingVideos.value = true
     const result = await videoStore.getVideoHistory(0, 5) // 只获取最近5条记录
-    recentVideoHistory.value = result?.records!!
+    recentVideoHistory.value = result?.records ?? []
   } catch (error) {
     toastStore.showToast('Failed to load videos history', 'error')
   } finally {

@@ -4,10 +4,16 @@
       <router-link :to="localizedPath('/download')" class="hover:text-[#f32b2b] transition-colors">{{ t('Download App') }}</router-link>
       <router-link :to="localizedPath('/platforms')" class="hover:text-[#f32b2b] transition-colors">{{ t('Supported Platforms') }}</router-link>
       <router-link :to="localizedPath('/youtube-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('YouTube Video Downloader') }}</router-link>
+      <router-link :to="localizedPath('/youtube-to-mp3')" class="hover:text-[#f32b2b] transition-colors">{{ t('YouTube to MP3 Converter') }}</router-link>
+      <router-link :to="localizedPath('/youtube-to-mp4')" class="hover:text-[#f32b2b] transition-colors">{{ t('YouTube to MP4 Converter') }}</router-link>
+      <router-link :to="localizedPath('/youtube-shorts-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('YouTube Shorts Downloader') }}</router-link>
       <router-link :to="localizedPath('/download-youtube-video')" class="hover:text-[#f32b2b] transition-colors">{{ t('Download YouTube Video as MP4') }}</router-link>
       <router-link :to="localizedPath('/tiktok-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('TikTok Video Downloader') }}</router-link>
       <router-link :to="localizedPath('/tiktok-no-watermark')" class="hover:text-[#f32b2b] transition-colors">{{ t('TikTok No Watermark Downloader') }}</router-link>
       <router-link :to="localizedPath('/instagram-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Instagram Video Downloader') }}</router-link>
+      <router-link :to="localizedPath('/instagram-story-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Instagram Story Downloader') }}</router-link>
+      <router-link :to="localizedPath('/pinterest-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Pinterest Video Downloader') }}</router-link>
+      <router-link :to="localizedPath('/reddit-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Reddit Video Downloader') }}</router-link>
       <router-link :to="localizedPath('/twitter-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Twitter / X Video Downloader') }}</router-link>
       <router-link :to="localizedPath('/facebook-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Facebook Video Downloader') }}</router-link>
       <router-link :to="localizedPath('/bilibili-video-downloader')" class="hover:text-[#f32b2b] transition-colors">{{ t('Bilibili Video Downloader') }}</router-link>

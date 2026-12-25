@@ -1,8 +1,26 @@
 import type { AxiosInstance, InternalAxiosRequestConfig } from 'axios'
 import type { ToastStore } from '../stores/toast'
 
-export const createInterceptors = (api: AxiosInstance, toastStore: ToastStore) => {
-  let refreshPromise: Promise<string | null> | null = null
+export interface InterceptorOptions {
+  onSessionExpired?: () => void
+}
+
+type RetriableRequestConfig = InternalAxiosRequestConfig & {
+  _retry?: boolean
+  _skipErrorToast?: boolean
+}
+
+export function isErrorToastShown(error: unknown): boolean {
+  return Boolean(error && typeof error === 'object' && (error as { _toastShown?: boolean })._toastShown)
+}
+
+export const createInterceptors = (
+  api: AxiosInstance,
+  toastStore: ToastStore,
+  options?: InterceptorOptions,
+) => {
+  type RefreshAttempt = { promise: Promise<string | null>; expiredHandled: boolean }
+  let activeRefresh: RefreshAttempt | null = null
 
   api.interceptors.request.use(
     (config) => {
@@ -29,7 +47,7 @@ export const createInterceptors = (api: AxiosInstance, toastStore: ToastStore) =
   api.interceptors.response.use(
     (response) => response,
     async (error) => {
-      const originalRequest = error.config as (InternalAxiosRequestConfig & { _retry?: boolean }) | undefined
+      const originalRequest = error.config as RetriableRequestConfig | undefined
       const status = error.response?.status
       const url = originalRequest?.url || ''
       const isRefreshRequest = url.includes('/auth/refresh')
@@ -37,12 +55,14 @@ export const createInterceptors = (api: AxiosInstance, toastStore: ToastStore) =
       const authorization = originalRequest?.headers.get('Authorization')
       const hasSession = authorization !== false && Boolean(localStorage.getItem('token') || localStorage.getItem('userState'))
 
+      let failedAttempt: RefreshAttempt | null = null
       if (status === 401 && hasSession && !isRefreshRequest && !isLoginRequest && originalRequest && !originalRequest._retry) {
         originalRequest._retry = true
 
-        try {
-          if (!refreshPromise) {
-            refreshPromise = api.post('/auth/refresh')
+        if (!activeRefresh) {
+          const attempt: RefreshAttempt = {
+            expiredHandled: false,
+            promise: api.post('/auth/refresh')
               .then((response) => {
                 const token = response.data?.data?.access_token as string | undefined
                 if (!token) return null
@@ -53,32 +73,54 @@ export const createInterceptors = (api: AxiosInstance, toastStore: ToastStore) =
                 return token
               })
               .finally(() => {
-                refreshPromise = null
-              })
+                if (activeRefresh === attempt) activeRefresh = null
+              }),
           }
+          activeRefresh = attempt
+        }
 
-          const newToken = await refreshPromise
+        const attempt = activeRefresh
+        try {
+          const newToken = await attempt.promise
           if (newToken) {
             originalRequest.headers.set('Authorization', `Bearer ${newToken}`)
             return api(originalRequest)
           }
+          failedAttempt = attempt
         } catch {
-          // Fall through to the normal expired-session cleanup.
+          failedAttempt = attempt
         }
       }
 
       let errorMessage = ''
+      let alreadyNotified = false
       if (status === 401) {
         if (hasSession) {
           localStorage.removeItem('token')
           localStorage.removeItem('userState')
           errorMessage = error.response?.data?.detail || error.response?.data?.msg || 'Session expired, please login again'
+          if (url === '/feedback/' && originalRequest && authorization) {
+            originalRequest.headers.set('Authorization', false)
+            return api(originalRequest)
+          }
+          if (!isRefreshRequest) {
+            if (failedAttempt) {
+              if (failedAttempt.expiredHandled) {
+                alreadyNotified = true
+              } else {
+                failedAttempt.expiredHandled = true
+                options?.onSessionExpired?.()
+              }
+            } else {
+              options?.onSessionExpired?.()
+            }
+          }
         } else {
           errorMessage = error.response?.data?.detail || error.response?.data?.msg || 'Authentication required'
-        }
-        if (url === '/feedback/' && originalRequest && authorization) {
-          originalRequest.headers.set('Authorization', false)
-          return api(originalRequest)
+          if (url === '/feedback/' && originalRequest && authorization) {
+            originalRequest.headers.set('Authorization', false)
+            return api(originalRequest)
+          }
         }
       } else if (error.response) {
         errorMessage = error.response.data?.detail || error.response.data?.msg || error.response.data?.message || 'Server error'
@@ -89,8 +131,14 @@ export const createInterceptors = (api: AxiosInstance, toastStore: ToastStore) =
       }
 
       const isCanceled = error.code === 'ERR_CANCELED' || error.name === 'CanceledError' || error.name === 'AbortError'
-      if (!isRefreshRequest && !isCanceled) {
-        toastStore.showToast(errorMessage, 'error')
+      const skipFeedbackToast = url === '/feedback/' && (status === 429 || !status)
+      if (!isRefreshRequest && !isCanceled && !originalRequest?._skipErrorToast && !skipFeedbackToast) {
+        if (!alreadyNotified) {
+          toastStore.showToast(errorMessage, 'error')
+        }
+        if (error && typeof error === 'object') {
+          (error as { _toastShown?: boolean })._toastShown = true
+        }
       }
       return Promise.reject(error)
     }

@@ -479,4 +479,10 @@ export default {
   'How to save supported Bilibili videos': 'Cómo guardar videos compatibles de Bilibili',
   'How to save supported Douyin videos': 'Cómo guardar videos compatibles de Douyin',
   'How to save supported Xiaohongshu videos': 'Cómo guardar videos compatibles de Xiaohongshu',
+  'Unable to read clipboard. Please paste manually.': 'No se pudo leer el portapapeles. Pega el enlace manualmente.',
+  '{0} left': '{0} restante',
+  'Breadcrumb': 'Ruta de navegación',
+  'iQIYI': 'iQIYI',
+  'Preview': 'Vista previa',
+  'Audio': 'Audio',
 }

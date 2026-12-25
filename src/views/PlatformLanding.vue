@@ -4,8 +4,8 @@
     <div class="relative flex flex-col items-center min-h-screen max-w-5xl mx-auto px-4 py-16">
       <Navigation />
 
-      <main class="w-full mt-5 space-y-10">
-        <nav aria-label="Breadcrumb" class="text-sm text-gray-500 dark:text-gray-400">
+      <main v-if="page" class="w-full mt-5 space-y-10">
+        <nav :aria-label="t('Breadcrumb')" class="text-sm text-gray-500 dark:text-gray-400">
           <ol class="flex flex-wrap items-center gap-1.5">
             <li>
               <router-link :to="localizedPath('/')" class="hover:text-[#f32b2b] transition-colors">TubeSavely</router-link>
@@ -96,14 +96,27 @@
 
 <script setup lang="ts">
 import { localizedPath, t } from '@/i18n'
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { landingPages } from '@/seo/landing'
+import { getLoadedLandingPage, loadLandingPage } from '@/seo/landing/loader'
+import type { SeoPage } from '@/seo/pages'
+import { getSeoPage } from '@/seo/pages'
 import Navigation from '../components/layout/Navigation.vue'
 import BackgroundEffect from '../components/BackgroundEffect.vue'
 import Footer from '../components/layout/Footer.vue'
 import VideoDownloader from '../components/video/VideoDownloader.vue'
 
 const route = useRoute()
-const page = computed(() => landingPages[String(route.meta.platform)])
+const platformKey = computed(() => String(route.meta.platform))
+const page = computed(() => getLoadedLandingPage(platformKey.value))
+
+watch(
+  [platformKey, () => route.path],
+  ([key, path]) => {
+    if (!key || getLoadedLandingPage(key)) return
+    const seoPage: SeoPage | undefined = getSeoPage(path)
+    void loadLandingPage(key, seoPage?.locale ?? 'en')
+  },
+  { immediate: true },
+)
 </script>

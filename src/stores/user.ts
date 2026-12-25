@@ -8,6 +8,7 @@ import type { User, UserLogin, UserCreate, UserUpdate, UserPasswordUpdate } from
 import { useToastStore } from './toast'
 import { getErrorMessage } from '../utils/error'
 import type { UserPreferences } from '../types/preferences'
+import { isErrorToastShown } from '../services/interceptors'
 
 
 export const useUserStore = defineStore('user', () => {
@@ -78,6 +79,14 @@ export const useUserStore = defineStore('user', () => {
     }
   }
 
+  let sessionRestorePromise: Promise<boolean> | null = null
+
+  const clearSession = () => {
+    localUser.value = null
+    localStorage.removeItem('token')
+    localStorage.removeItem('userState')
+  }
+
   const restoreSession = async () => {
     try {
       const response = await authService.refresh()
@@ -91,9 +100,23 @@ export const useUserStore = defineStore('user', () => {
     } catch {
       // Missing/expired refresh sessions are expected for signed-out users.
     }
-    authService.logout()
-    setUser(null)
+    clearSession()
     return false
+  }
+
+  const ensureSessionRestored = async (): Promise<boolean> => {
+    if (import.meta.env.SSR) return false
+    if (!sessionRestorePromise) {
+      sessionRestorePromise = (async () => {
+        const token = localStorage.getItem('token')
+        if (token) {
+          const profileLoaded = await fetchProfile()
+          if (profileLoaded) return true
+        }
+        return restoreSession()
+      })()
+    }
+    return sessionRestorePromise
   }
 
   const login = async (loginData: UserLogin) => {
@@ -117,7 +140,7 @@ export const useUserStore = defineStore('user', () => {
     } catch (err: any) {
       const errorMessage = err.response?.data?.msg || err.message || 'Login failed'
       error.value = errorMessage
-      toastStore.showToast(errorMessage, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(errorMessage, 'error')
       return false
     } finally {
       isLoading.value = false
@@ -145,7 +168,7 @@ export const useUserStore = defineStore('user', () => {
     } catch (err: any) {
       const errorMessage = err.response?.data?.msg || err.message || 'Registration failed'
       error.value = errorMessage
-      toastStore.showToast(errorMessage, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(errorMessage, 'error')
       return false
     } finally {
       isLoading.value = false
@@ -169,7 +192,7 @@ export const useUserStore = defineStore('user', () => {
     } catch (err) {
       const message = getErrorMessage(err)
       error.value = message
-      toastStore.showToast(message, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(message, 'error')
       return false
     } finally {
       isLoading.value = false
@@ -196,7 +219,7 @@ export const useUserStore = defineStore('user', () => {
     } catch (err) {
       const message = getErrorMessage(err)
       error.value = message
-      toastStore.showToast(message, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(message, 'error')
       return false
     } finally {
       isLoading.value = false
@@ -225,7 +248,7 @@ export const useUserStore = defineStore('user', () => {
         authService.logout()
         setUser(null)
       }
-      toastStore.showToast(message, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(message, 'error')
       return false
     } finally {
       isLoading.value = false
@@ -245,7 +268,7 @@ export const useUserStore = defineStore('user', () => {
       return true
     } catch (err) {
       const message = getErrorMessage(err)
-      toastStore.showToast(message, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(message, 'error')
       return false
     } finally {
       isLoading.value = false
@@ -265,7 +288,7 @@ export const useUserStore = defineStore('user', () => {
       return true
     } catch (err) {
       const message = getErrorMessage(err)
-      toastStore.showToast(message, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(message, 'error')
       return false
     } finally {
       isLoading.value = false
@@ -296,7 +319,7 @@ export const useUserStore = defineStore('user', () => {
       }
     } catch (err) {
       const message = getErrorMessage(err)
-      toastStore.showToast(message, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(message, 'error')
       return false
     } finally {
       isLoading.value = false
@@ -310,7 +333,7 @@ export const useUserStore = defineStore('user', () => {
       return response.data
     } catch (err) {
       const message = getErrorMessage(err)
-      toastStore.showToast(message, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(message, 'error')
       return false
     } finally {
       isLoading.value = false
@@ -341,6 +364,8 @@ export const useUserStore = defineStore('user', () => {
     login,
     register,
     restoreSession,
+    ensureSessionRestored,
+    clearSession,
     logout,
     socialLogin,
     handleOAuthCallback,

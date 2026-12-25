@@ -3,7 +3,8 @@ import { useUserStore } from '../stores/user'
 import Home from '../views/Home.vue'
 import { updateSeo } from '../utils/seo'
 import { getSeoPage, seoPages, type SeoPage } from '@/seo/pages'
-import { locale, localizedPath, routeLocale } from '@/i18n'
+import { locale, loadLocale, localizedPath, routeLocale } from '@/i18n'
+import { loadLandingPage } from '@/seo/landing/loader'
 
 const publicViews = {
   'home': Home,
@@ -97,9 +98,19 @@ export function createAppRouter() {
     }
   })
 
-  router.beforeEach(to => {
+  router.beforeEach(async to => {
+    const page = getSeoPage(to.path)
+    const targetLocale = page?.locale ?? locale.value
+    await Promise.all([
+      loadLocale(targetLocale),
+      page?.platform ? loadLandingPage(page.platform, page.locale) : Promise.resolve(),
+    ])
+
     if (!to.meta.requiresAuth && !to.meta.guest) return
     const userStore = useUserStore()
+    if (!import.meta.env.SSR && to.meta.requiresAuth && !userStore.isLoggedIn) {
+      await userStore.ensureSessionRestored()
+    }
     if (to.meta.requiresAuth && !userStore.isLoggedIn) {
       return { path: '/login', query: { redirect: to.fullPath } }
     }

@@ -12,6 +12,7 @@ import type {
 import type { ApiResponse } from '../types/api'
 import type { AxiosResponse } from 'axios'
 import { Paging } from '@/types/paging'
+import { isErrorToastShown } from '@/services/interceptors'
 
 
 export const usePaymentStore = defineStore('payment', () => {
@@ -43,7 +44,7 @@ export const usePaymentStore = defineStore('payment', () => {
     } catch (err: any) {
       const errorMessage = err.message || 'Failed to create payment'
       error.value = errorMessage
-      toastStore.showToast(errorMessage, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(errorMessage, 'error')
       return null
     } finally {
       isLoading.value = false
@@ -59,7 +60,7 @@ export const usePaymentStore = defineStore('payment', () => {
     } catch (err: any) {
       const errorMessage = err.message || 'Failed to get payment status'
       error.value = errorMessage
-      toastStore.showToast(errorMessage, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(errorMessage, 'error')
       return null
     } finally {
       isLoading.value = false
@@ -76,7 +77,7 @@ export const usePaymentStore = defineStore('payment', () => {
     } catch (err: any) {
       const errorMessage = err.message || 'Failed to verify payment'
       error.value = errorMessage
-      toastStore.showToast(errorMessage, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(errorMessage, 'error')
       return null
     } finally {
       isLoading.value = false
@@ -94,7 +95,7 @@ export const usePaymentStore = defineStore('payment', () => {
     } catch (err: any) {
       const errorMessage = err.message || 'Failed to get payment history'
       error.value = errorMessage
-      toastStore.showToast(errorMessage, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(errorMessage, 'error')
       return null
     } finally {
       isLoading.value = false

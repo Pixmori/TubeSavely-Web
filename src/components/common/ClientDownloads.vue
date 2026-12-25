@@ -46,6 +46,68 @@
   </section>
 </template>
 
+<script lang="ts">
+const releasesUrl = 'https://github.com/Pixmori/TubeSavely/releases'
+const releaseCacheKey = 'tubesavely-android-releases'
+const releaseCacheTtlMs = 15 * 60 * 1000
+const androidAbis = ['arm64-v8a', 'armeabi-v7a'] as const
+type AndroidAbi = typeof androidAbis[number]
+type AndroidDownloadMap = Partial<Record<AndroidAbi, string>>
+type DownloadAsset = { label: string; file: string; icon: string; abi?: AndroidAbi; note?: string }
+
+let releaseFetchPromise: Promise<AndroidDownloadMap> | null = null
+
+async function fetchAndroidDownloads(): Promise<AndroidDownloadMap> {
+  try {
+    const raw = globalThis.sessionStorage?.getItem(releaseCacheKey)
+    if (raw) {
+      const cached = JSON.parse(raw) as { timestamp: number; urls: AndroidDownloadMap }
+      if (Date.now() - cached.timestamp < releaseCacheTtlMs && cached.urls) {
+        return cached.urls
+      }
+    }
+  } catch {
+    // Ignore storage read errors and fall back to network.
+  }
+
+  if (!releaseFetchPromise) {
+    releaseFetchPromise = (async () => {
+      const urls: AndroidDownloadMap = {}
+      const response = await fetch('https://api.github.com/repos/Pixmori/TubeSavely/releases/latest', {
+        signal: AbortSignal.timeout(5000),
+      })
+      if (!response.ok) return urls
+      const { tag_name: tag, assets } = await response.json()
+      if (typeof tag !== 'string' || !Array.isArray(assets)) return urls
+
+      for (const abi of androidAbis) {
+        const names = [`TubeSavely-Android-${abi}-release.apk`, `app-${abi}-release.apk`]
+        const filename = names.find(name => assets.some(asset => asset?.name === name))
+        if (filename) {
+          urls[abi] = `${releasesUrl}/download/${encodeURIComponent(tag)}/${filename}`
+        }
+      }
+
+      if (Object.keys(urls).length > 0) {
+        try {
+          globalThis.sessionStorage?.setItem(
+            releaseCacheKey,
+            JSON.stringify({ timestamp: Date.now(), urls }),
+          )
+        } catch {
+          // Ignore storage write errors.
+        }
+      }
+      return urls
+    })().finally(() => {
+      releaseFetchPromise = null
+    })
+  }
+
+  return releaseFetchPromise
+}
+</script>
+
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
 import { onMounted, ref } from 'vue'
@@ -55,28 +117,11 @@ withDefaults(defineProps<{ showGuideLink?: boolean }>(), {
   showGuideLink: true,
 })
 
-const releasesUrl = 'https://github.com/Pixmori/TubeSavely/releases'
-const androidAbis = ['arm64-v8a', 'armeabi-v7a'] as const
-type AndroidAbi = typeof androidAbis[number]
-type DownloadAsset = { label: string; file: string; icon: string; abi?: AndroidAbi; note?: string }
-const androidDownloads = ref<Partial<Record<AndroidAbi, string>>>({})
+const androidDownloads = ref<AndroidDownloadMap>({})
 
 onMounted(async () => {
   try {
-    const response = await fetch('https://api.github.com/repos/Pixmori/TubeSavely/releases/latest', {
-      signal: AbortSignal.timeout(5000),
-    })
-    if (!response.ok) return
-    const { tag_name: tag, assets } = await response.json()
-    if (typeof tag !== 'string' || !Array.isArray(assets)) return
-
-    for (const abi of androidAbis) {
-      const names = [`TubeSavely-Android-${abi}-release.apk`, `app-${abi}-release.apk`]
-      const filename = names.find(name => assets.some(asset => asset?.name === name))
-      if (filename) {
-        androidDownloads.value[abi] = `${releasesUrl}/download/${encodeURIComponent(tag)}/${filename}`
-      }
-    }
+    androidDownloads.value = await fetchAndroidDownloads()
   } catch {
     // The release page remains available when GitHub's API cannot be reached.
   }

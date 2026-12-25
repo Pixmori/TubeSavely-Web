@@ -27,7 +27,7 @@
       <div
         v-if="isOpen"
         role="menu"
-        class="absolute right-0 z-50 mt-1.5 w-32 origin-top-right rounded-lg border border-gray-200/70 bg-white/95 p-1 shadow-lg backdrop-blur-xl focus:outline-none dark:border-gray-700/60 dark:bg-gray-900/95"
+        class="absolute right-0 z-50 mt-1.5 w-36 origin-top-right rounded-lg border border-gray-200/70 bg-white/95 p-1 shadow-lg backdrop-blur-xl focus:outline-none dark:border-gray-700/60 dark:bg-gray-900/95"
       >
         <template v-for="option in languageOptions" :key="option.value">
           <RouterLink
@@ -63,13 +63,17 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { Icon } from '@iconify/vue'
-import { locale, localeHomePath, t } from '@/i18n'
-import { getSeoPage, type Locale } from '@/seo/pages'
+import { loadLocale, locale, t } from '@/i18n'
+import type { Locale } from '@/seo/pages'
+import { resolveLocaleSwitchPath } from '@/utils/locale-route'
 
 const languageOptions: { value: Locale; label: string; shortLabel: string }[] = [
   { value: 'en', label: 'English', shortLabel: 'EN' },
-  { value: 'zh-CN', label: '简体中文', shortLabel: '中文' },
+  { value: 'zh-CN', label: '简体中文', shortLabel: '简中' },
+  { value: 'zh-TW', label: '繁體中文', shortLabel: '繁中' },
   { value: 'es', label: 'Español', shortLabel: 'ES' },
+  { value: 'fr', label: 'Français', shortLabel: 'FR' },
+  { value: 'ja', label: '日本語', shortLabel: 'JA' },
 ]
 
 const route = useRoute()
@@ -81,15 +85,17 @@ const currentShortLabel = computed(() => {
 })
 
 const alternatePathFor = (targetLocale: Locale): string | undefined => {
-  if (targetLocale === locale.value) return undefined
-  // Pages without a version in the target locale land on that locale's
-  // home page instead of a 404 or a language-only switch.
-  return getSeoPage(route.path)?.alternates[targetLocale] ?? localeHomePath(targetLocale)
+  return resolveLocaleSwitchPath(route.path, locale.value, targetLocale)
 }
 
-const selectLanguage = (targetLocale: Locale) => {
-  locale.value = targetLocale
+let selectionSeq = 0
+const selectLanguage = async (targetLocale: Locale) => {
+  const currentSeq = ++selectionSeq
   isOpen.value = false
+  await loadLocale(targetLocale)
+  if (currentSeq === selectionSeq) {
+    locale.value = targetLocale
+  }
 }
 
 const itemClass = (targetLocale: Locale) => [

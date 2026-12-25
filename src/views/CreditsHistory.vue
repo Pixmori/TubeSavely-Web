@@ -56,7 +56,7 @@
           <!-- Pagination -->
           <div v-if="paging.records.length > 0" class="mt-6 flex items-center justify-between">
             <p class="text-sm text-gray-500 dark:text-gray-400">
-              {{ t('Showing {0}-{1} of {2} credits', paging.current, paging.pages, paging.total) }}
+              {{ t('Showing {0}-{1} of {2} credits', rangeStart, rangeEnd, paging.total) }}
             </p>
             <div class="flex items-center space-x-2">
               <button @click="loadPage(currentPage - 1)" :aria-label="t('Previous page')" :disabled="currentPage === 1"
@@ -90,7 +90,7 @@
 
 <script setup lang="ts">
 import { locale, t } from '@/i18n'
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { Icon } from '@iconify/vue'
 import BackgroundEffect from '../components/BackgroundEffect.vue'
 import Navigation from '../components/layout/Navigation.vue'
@@ -112,13 +112,18 @@ const paging = ref<Paging<CreditBase>>({
   pages: 0
 })
 
+const rangeStart = computed(() => paging.value.total === 0 ? 0 : (paging.value.current - 1) * pageSize + 1)
+const rangeEnd = computed(() => Math.min(paging.value.current * pageSize, paging.value.total))
+
 const isLoading = ref(true)
 const loadPage = async (page: number) => {
   try {
     isLoading.value = true
     const result = await userStore.getCreditHistory(page, pageSize)
-    paging.value = result!!
-    currentPage.value = page
+    if (result) {
+      paging.value = result
+      currentPage.value = page
+    }
   } catch (error) {
     toastStore.showToast('Failed to load credits history', 'error')
   } finally {

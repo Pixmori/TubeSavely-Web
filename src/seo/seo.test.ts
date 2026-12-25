@@ -101,7 +101,14 @@ it('includes og:image, summary_large_image, and keeps English titles and descrip
     const ogAlternates = tags
       .filter(tag => tag.attributes?.property === 'og:locale:alternate')
       .map(tag => tag.attributes?.content)
-    const ogLocales: Record<string, string> = { en: 'en_US', 'zh-CN': 'zh_CN', es: 'es_ES' }
+    const ogLocales: Record<string, string> = {
+      en: 'en_US',
+      'zh-CN': 'zh_CN',
+      'zh-TW': 'zh_TW',
+      es: 'es_ES',
+      fr: 'fr_FR',
+      ja: 'ja_JP',
+    }
     for (const language of Object.keys(page.alternates)) {
       if (language === page.locale) continue
       expect(ogAlternates, page.path).toContain(ogLocales[language])
@@ -137,48 +144,73 @@ it('backs every platform landing page with content, FAQs, and valid related link
   }
 })
 
-it('gives the core YouTube pages in-body cross-platform links in both locales', () => {
-  for (const path of ['/youtube-video-downloader', '/youtube-shipin-xiazai', '/youtube-to-mp3', '/zh-CN/youtube-to-mp3', '/youtube-to-mp4', '/zh-CN/youtube-to-mp4']) {
+it('gives the core YouTube pages in-body cross-platform links in all locales', () => {
+  for (const path of [
+    '/youtube-video-downloader', '/youtube-shipin-xiazai', '/zh-TW/youtube-video-downloader',
+    '/es/youtube-video-downloader', '/fr/youtube-video-downloader', '/ja/youtube-video-downloader',
+    '/youtube-to-mp3', '/zh-CN/youtube-to-mp3', '/zh-TW/youtube-to-mp3',
+    '/es/youtube-to-mp3', '/fr/youtube-to-mp3', '/ja/youtube-to-mp3',
+    '/youtube-to-mp4', '/zh-CN/youtube-to-mp4', '/zh-TW/youtube-to-mp4',
+    '/es/youtube-to-mp4', '/fr/youtube-to-mp4', '/ja/youtube-to-mp4',
+  ]) {
     const page = getSeoPage(path)!
     const links = landingPages[page.platform!].crossPlatform?.segments.filter(segment => segment.to) ?? []
     expect(links.length, path).toBeGreaterThanOrEqual(3)
   }
 })
 
-it('serves the eight Spanish core pages with native-keyword titles and full hreflang', () => {
-  const spanishPaths = [
-    '/es', '/es/youtube-to-mp3', '/es/download-youtube-video', '/es/youtube-to-mp4',
-    '/es/tiktok-video-downloader', '/es/instagram-video-downloader', '/es/platforms', '/es/download',
-  ]
-  for (const path of spanishPaths) {
-    const page = getSeoPage(path)
-    expect(page?.locale, path).toBe('es')
-    expect(page?.alternates.en, path).toBeDefined()
-    expect(page?.alternates['zh-CN'], path).toBeDefined()
-    const tags = seoTags(page)
-    expect(tags.find(tag => tag.attributes?.property === 'og:locale')?.attributes?.content, path).toBe('es_ES')
-    for (const hreflang of ['en', 'zh-CN', 'es', 'x-default']) {
-      expect(tags.find(tag => tag.attributes?.hreflang === hreflang), `${path} ${hreflang}`).toBeDefined()
+it('serves all 26 page groups in all 6 locales with full bidirectional hreflang', () => {
+  const allLocales = ['en', 'es', 'fr', 'ja', 'zh-CN', 'zh-TW']
+  const groups = new Map<string, typeof seoPages>()
+  for (const page of seoPages) {
+    const list = groups.get(page.name) ?? []
+    list.push(page)
+    groups.set(page.name, list)
+  }
+  expect(groups.size).toBe(26)
+
+  for (const [name, versions] of groups) {
+    const locales = versions.map(page => page.locale).sort()
+    expect(locales, name).toEqual(allLocales)
+
+    for (const page of versions) {
+      const tags = seoTags(page)
+      for (const hreflang of [...allLocales, 'x-default']) {
+        expect(tags.find(tag => tag.attributes?.hreflang === hreflang), `${page.path} ${hreflang}`).toBeDefined()
+      }
     }
   }
-  expect(getSeoPage('/es/youtube-to-mp3')?.title).toContain('YouTube a MP3')
-  expect(getSeoPage('/es/download-youtube-video')?.title).toContain('Descargar videos de YouTube')
-  expect(getSeoPage('/es/tiktok-video-downloader')?.title).toContain('Descargar video de TikTok')
 
-  // Pages without a Spanish version must not claim one.
-  const reddit = getSeoPage('/reddit-video-downloader')!
-  expect(reddit.alternates.es).toBeUndefined()
-  expect(seoTags(reddit).find(tag => tag.attributes?.hreflang === 'es')).toBeUndefined()
+  for (const [path, expectedLocale] of [
+    ['/fr/youtube-to-mp3', 'fr'],
+    ['/ja/youtube-to-mp3', 'ja'],
+    ['/zh-TW/youtube-to-mp3', 'zh-TW'],
+    ['/fr/about', 'fr'],
+    ['/ja/about', 'ja'],
+    ['/zh-TW/about', 'zh-TW'],
+  ] as const) {
+    const page = getSeoPage(path)!
+    expect(page.locale, path).toBe(expectedLocale)
+  }
 
-  const mp3 = getSeoPage('/es/youtube-to-mp3')!
-  const faq = seoTags(mp3).filter(tag => tag.name === 'script')
+  const frHome = getSeoPage('/fr')!
+  const frDownloadGraph = seoTags(getSeoPage('/fr/download')!)
+    .filter(tag => tag.name === 'script')
+    .map(tag => JSON.parse(tag.text!))
+    .find(schema => Array.isArray(schema['@graph']))?.['@graph'] ?? []
+  expect(frDownloadGraph.some((node: { featureList?: string[] }) => node.featureList?.includes('Compression vidéo'))).toBe(true)
+
+  const jaHomeFaq = seoTags(getSeoPage('/ja')!)
+    .filter(tag => tag.name === 'script')
     .map(tag => JSON.parse(tag.text!))
     .find(schema => schema['@type'] === 'FAQPage')
-  expect(faq?.mainEntity[0].name).toContain('YouTube a MP3')
+  expect(jaHomeFaq?.mainEntity[0].name).toContain('無料')
 
-  const esHome = getSeoPage('/es')!
-  const homeFaq = seoTags(esHome).filter(tag => tag.name === 'script')
+  const zhTwHomeFaq = seoTags(getSeoPage('/zh-TW')!)
+    .filter(tag => tag.name === 'script')
     .map(tag => JSON.parse(tag.text!))
     .find(schema => schema['@type'] === 'FAQPage')
-  expect(homeFaq?.mainEntity[0].name).toContain('gratis')
+  expect(zhTwHomeFaq?.mainEntity[0].name).toContain('免費')
+
+  expect(seoTags(frHome).filter(tag => tag.name === 'script').length).toBeGreaterThanOrEqual(2)
 })

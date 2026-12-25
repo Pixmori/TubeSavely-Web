@@ -73,6 +73,7 @@ import { isAxiosError } from 'axios'
 import { ref, reactive } from 'vue'
 import { useToastStore } from '../stores/toast'
 import { useApi } from '../composables/useApi'
+import { isErrorToastShown } from '../services/interceptors'
 import type { FeedbackCreate } from '../types/feedback'
 import Navigation from '../components/layout/Navigation.vue'
 import BackgroundEffect from '../components/BackgroundEffect.vue'
@@ -141,10 +142,12 @@ const handleSubmit = async () => {
     formData.email = ''
     formData.content = ''
   } catch (error) {
-    const message = isAxiosError(error) && error.response?.status === 429
-      ? 'Too many feedback submissions. Please try again later.'
-      : 'Failed to send feedback. Please try again later.'
-    toastStore.showToast(message, 'error')
+    if (!isErrorToastShown(error)) {
+      const message = isAxiosError(error) && error.response?.status === 429
+        ? 'Too many feedback submissions. Please try again later.'
+        : 'Failed to send feedback. Please try again later.'
+      toastStore.showToast(message, 'error')
+    }
   } finally {
     isSubmitting.value = false
   }

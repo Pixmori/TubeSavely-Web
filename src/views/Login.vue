@@ -112,11 +112,26 @@ const oauthState = ref<'loading' | 'success' | 'error'>('loading')
 const oauthMessage = ref('')
 const isProcessingOAuth = ref(false)
 
+const getSafeRedirectPath = (): string => {
+  const redirect = route.query.redirect
+  if (typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//') && !redirect.includes('\\')) {
+    try {
+      const target = new URL(redirect, window.location.origin)
+      if (target.origin === window.location.origin && target.pathname !== '/login' && target.pathname !== '/register') {
+        return `${target.pathname}${target.search}${target.hash}`
+      }
+    } catch {
+      // Fall back to the localized home route for malformed URLs.
+    }
+  }
+  return localizedPath('/')
+}
+
 const handleSubmit = async () => {
   try {
     const success = await userStore.login(form.value)
     if (success) {
-      await router.push(localizedPath('/'))
+      await router.push(getSafeRedirectPath())
     }
   } catch (error: Error | unknown) {
     console.error('Login error:', error)

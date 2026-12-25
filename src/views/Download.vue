@@ -5,7 +5,7 @@
     <div class="relative flex flex-col items-center min-h-screen max-w-4xl mx-auto px-4 py-16">
       <Navigation />
 
-      <nav aria-label="Breadcrumb" class="w-full mt-5 text-sm text-gray-500 dark:text-gray-400">
+      <nav :aria-label="t('Breadcrumb')" class="w-full mt-5 text-sm text-gray-500 dark:text-gray-400">
         <ol class="flex flex-wrap items-center gap-1.5">
           <li>
             <router-link :to="localizedPath('/')" class="hover:text-[#f32b2b] transition-colors">TubeSavely</router-link>
@@ -126,7 +126,7 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
 import { t, localizedPath } from '@/i18n'
-import { downloadFaqs } from '@/seo/landing'
+import { downloadFaqs } from '@/seo/faqs'
 import Navigation from '../components/layout/Navigation.vue'
 import BackgroundEffect from '../components/BackgroundEffect.vue'
 import Footer from '../components/layout/Footer.vue'

@@ -106,7 +106,7 @@ function formatLabel(format: VideoFormat): string {
   const codec = codecFamily(format.vcodec)
   if (codec !== 'none' && codec !== 'h264') parts.push(codec.toUpperCase())
   parts.push(format.ext.toUpperCase())
-  if ((format.format_note || '').includes('试看')) parts.push('试看')
+  if ((format.format_note || '').includes('试看')) parts.push('Preview')
   return parts.join(' ')
 }
 
@@ -174,6 +174,36 @@ export function deduplicateFormatsForMode(
   }
 
   return [...preferred.values()]
+}
+
+export function createTimedAbortSignal(parent: AbortSignal, ms: number): {
+  signal: AbortSignal
+  cleanup: () => void
+} {
+  if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.any === 'function' && typeof AbortSignal.timeout === 'function') {
+    return {
+      signal: AbortSignal.any([parent, AbortSignal.timeout(ms)]),
+      cleanup: () => {},
+    }
+  }
+
+  const controller = new AbortController()
+  const onParentAbort = () => controller.abort(parent.reason)
+  if (parent.aborted) {
+    controller.abort(parent.reason)
+    return { signal: controller.signal, cleanup: () => {} }
+  }
+  parent.addEventListener('abort', onParentAbort, { once: true })
+  const timer = setTimeout(() => {
+    controller.abort(new DOMException('The operation timed out.', 'TimeoutError'))
+  }, ms)
+  return {
+    signal: controller.signal,
+    cleanup: () => {
+      clearTimeout(timer)
+      parent.removeEventListener('abort', onParentAbort)
+    },
+  }
 }
 
 export async function requireMediaBlob(blob: Blob): Promise<Blob> {
@@ -327,6 +357,7 @@ export async function downloadHlsInBrowser(
     if (mp4Chunks.length > 0) {
       const mp4Blob = new Blob(mp4Chunks, { type: 'video/mp4' })
       if (mp4Blob.size > 0) {
+        parts.length = 0
         return { blob: mp4Blob, ext: 'mp4' }
       }
     }

@@ -40,21 +40,13 @@
               class="flex items-center justify-between p-4 bg-white/30 dark:bg-gray-700/30 rounded-lg border border-white/10 dark:border-gray-600/30 hover:bg-white/40 dark:hover:bg-gray-600/40 transition-all">
               <div class="flex items-center space-x-4 flex-1">
                 <div class="w-10 h-10 rounded-lg bg-[#f32b2b]/10 flex items-center justify-center flex-shrink-0">
-                  <Icon
-                    :icon="video.author === 'completed' ? 'ri:check-line' : video.author === 'failed' ? 'ri:close-line' : 'ri:download-line'"
-                    :class="[
-                      'w-6 h-6',
-                      video.author === 'completed' ? 'text-green-500' :
-                        video.author === 'failed' ? 'text-[#f32b2b]' :
-                          'text-[#f32b2b]'
-                    ]" />
+                  <Icon icon="ri:video-line" class="w-6 h-6 text-[#f32b2b]" />
                 </div>
                 <div class="flex-1 min-w-0">
                   <p class="text-gray-800 dark:text-white font-medium ">{{ video.title }}</p>
                   <div class="flex items-center space-x-4 mt-1">
                     <p class="text-sm text-gray-500 dark:text-gray-400">{{ formatDate(video.created_at) }}</p>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">{{ video.author }}</p>
-                    <!-- <p class="text-sm text-gray-500 dark:text-gray-400">{{ formatSize(video?.size) }}</p> -->
+                    <p v-if="video.author" class="text-sm text-gray-500 dark:text-gray-400">{{ video.author }}</p>
                   </div>
                 </div>
               </div>
@@ -90,7 +82,7 @@
         <!-- Pagination -->
         <div v-if="paging.records.length > 0" class="mt-6 flex items-center justify-between">
           <p class="text-sm text-gray-500 dark:text-gray-400">
-            {{ t('Showing {0}-{1} of {2} extractions', paging.current, paging.pages, paging.total) }}
+            {{ t('Showing {0}-{1} of {2} extractions', rangeStart, rangeEnd, paging.total) }}
           </p>
           <div class="flex items-center space-x-2">
             <button @click="loadPage(currentPage - 1)" :aria-label="t('Previous page')" :disabled="currentPage === 1"
@@ -134,7 +126,7 @@
 
 <script setup lang="ts">
 import { locale, t } from '@/i18n'
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { Icon } from '@iconify/vue'
 import { useToastStore } from '../stores/toast'
 import { useVideoStore } from '../stores/video'
@@ -162,14 +154,19 @@ const paging = ref<Paging<Video>>({
   pages: 0
 })
 
+const rangeStart = computed(() => paging.value.total === 0 ? 0 : (paging.value.current - 1) * pageSize + 1)
+const rangeEnd = computed(() => Math.min(paging.value.current * pageSize, paging.value.total))
+
 const currentPage = ref(1)
 const isLoading = ref(true)
 const loadPage = async (page: number) => {
   try {
     isLoading.value = true
     const result = await vidoStore.getVideoHistory(page, pageSize)
-    paging.value = result!!
-    currentPage.value = page  
+    if (result) {
+      paging.value = result
+      currentPage.value = page
+    }
   } catch (error) {
     toastStore.showToast('Failed to load videos history', 'error')
   } finally {

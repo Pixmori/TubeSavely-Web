@@ -9,6 +9,9 @@
           <!-- Format Selection -->
           <div class="relative w-24 shrink-0" ref="formatMenuRef">
             <button
+              type="button"
+              aria-haspopup="listbox"
+              :aria-expanded="isFormatMenuOpen"
               @click="toggleFormatMenu"
               class="w-full flex items-center justify-between px-2 py-[0.75rem] min-h-[46px] bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-[#f32b2b]/30 transition-colors group shadow-sm"
             >
@@ -35,11 +38,15 @@
             >
               <div
                 v-if="isFormatMenuOpen"
+                role="listbox"
                 class="absolute z-20 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg overflow-hidden"
               >
                 <button
                   v-for="option in formatOptions"
                   :key="option.id"
+                  type="button"
+                  role="option"
+                  :aria-selected="videoStore.format === option.id"
                   @click="selectFormatOption(option)"
                   class="w-full flex items-center gap-1.5 px-2 py-1.5 hover:bg-[#f32b2b]/5 transition-colors"
                   :class="[
@@ -67,6 +74,7 @@
             />
             <button
               v-if="videoStore.videoUrl"
+              type="button"
               @click="videoStore.setVideoUrl('')"
               :aria-label="t('Clear video URL')"
               class="sm:hidden absolute right-2 p-2 hover:bg-[#f32b2b]/5 dark:hover:bg-[#f32b2b]/10 rounded-full transition-all duration-300 group"
@@ -79,6 +87,7 @@
         <div class="flex sm:absolute sm:right-2 items-center space-x-2">
           <button
             v-if="videoStore.videoUrl"
+            type="button"
             @click="videoStore.setVideoUrl('')"
             :aria-label="t('Clear video URL')"
             class="hidden sm:inline-flex p-2 hover:bg-[#f32b2b]/5 dark:hover:bg-[#f32b2b]/10 rounded-full transition-all duration-300 group"
@@ -87,6 +96,7 @@
           </button>
           <button
             v-if="!videoStore.videoUrl"
+            type="button"
             @click="handlePaste"
             class="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-1.5 bg-[#f32b2b]/5 dark:bg-[#f32b2b]/10 hover:bg-[#f32b2b]/10 dark:hover:bg-[#f32b2b]/20 text-[#f32b2b] rounded-lg transition-colors"
           >
@@ -95,6 +105,7 @@
           </button>
           <button
             v-else
+            type="button"
             @click="handleParse"
             :disabled="videoStore.isLoading || isBusy"
             class="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-1.5 bg-[#f32b2b]/5 dark:bg-[#f32b2b]/10 hover:bg-[#f32b2b]/10 dark:hover:bg-[#f32b2b]/20 text-[#f32b2b] rounded-lg transition-colors disabled:opacity-50"
@@ -175,6 +186,7 @@
             <button
               v-for="format in visibleFormats"
               :key="format.format_id"
+              type="button"
               @click="selectFormat(format)"
               :disabled="isBusy"
               :class="[
@@ -187,7 +199,7 @@
             >
               <div class="flex flex-col items-start gap-1">
                 <div class="flex items-center justify-between w-full">
-                  <span class="font-semibold">{{ t(displayFormatLabel(format)) }}</span>
+                  <span class="font-semibold">{{ displayFormatLabel(format) }}</span>
                   <span class="text-xs opacity-75">{{ displayFormatExt(format) }}</span>
                 </div>
                 <div class="flex flex-col text-xs opacity-75 text-left">
@@ -241,6 +253,9 @@
             <span v-if="videoStore.downloadSpeed > 0" class="text-xs opacity-75 font-mono">
               {{ formatBytes(videoStore.downloadSpeed) }}/s
             </span>
+            <span v-if="formattedEta" class="text-xs opacity-75 font-mono">
+              · {{ t('{0} left', formattedEta) }}
+            </span>
             <button
               type="button"
               class="ml-1 px-2 py-1 rounded-md border border-[#f32b2b]/30 text-[#f32b2b] hover:bg-[#f32b2b]/10 transition-colors"
@@ -270,6 +285,7 @@
 
     <!-- Download Action Button with Interactive States -->
     <button
+      type="button"
       @click="handleButtonClick"
       :disabled="isButtonDisabled"
       class="w-full py-3.5 px-6 rounded-xl font-medium relative overflow-hidden transition-all duration-300 shadow-md flex items-center justify-center gap-2 select-none group"
@@ -340,7 +356,7 @@
         <!-- Case 8: Ready to Download -->
         <template v-else-if="selectedFormat">
           <Icon icon="ri:download-cloud-2-line" class="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
-          <span>{{ t('Download {0}', t(displayFormatLabel(selectedFormat))) }}</span>
+          <span>{{ t('Download {0}', displayFormatLabel(selectedFormat)) }}</span>
           <span v-if="displayFormatSize(selectedFormat)" class="text-xs bg-white/20 px-2 py-0.5 rounded-full font-normal opacity-90 hidden sm:inline">
             {{ formatBytes(displayFormatSize(selectedFormat)) }}
           </span>
@@ -369,8 +385,11 @@
 <script setup lang="ts">
 import { t, localizedPath } from '@/i18n'
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { Icon } from '@iconify/vue'
 import { useVideoStore } from '@/stores/video'
+import { useUserStore } from '@/stores/user'
+import { useToastStore } from '@/stores/toast'
 import type { VideoFormat } from '@/types/video'
 import { isValidUrl, normalizeVideoUrl } from '@/utils/url'
 import { formatBytes } from '@/utils/format'
@@ -384,7 +403,10 @@ withDefaults(defineProps<{
   showTerms: true,
 })
 
+const route = useRoute()
 const videoStore = useVideoStore()
+const userStore = useUserStore()
+const toastStore = useToastStore()
 
 const formatDuration = (duration: string) => {
   const seconds = parseInt(duration)
@@ -420,6 +442,20 @@ const formatOptions = [
   { id: 'mute', icon: 'ri:volume-off-vibrate-line', label: 'MUTE' },
 ]
 
+const formattedEta = computed(() => {
+  const remaining = videoStore.downloadTotal - videoStore.downloadLoaded
+  const speed = videoStore.downloadSpeed
+  if (remaining <= 0 || speed <= 0) return ''
+  const totalSeconds = Math.ceil(remaining / speed)
+  if (!Number.isFinite(totalSeconds) || totalSeconds <= 0) return ''
+  const hours = Math.floor(totalSeconds / 3600)
+  const minutes = Math.floor((totalSeconds % 3600) / 60)
+  const seconds = totalSeconds % 60
+  if (hours > 0) return `${hours}h ${minutes}m`
+  if (minutes > 0) return `${minutes}m ${seconds}s`
+  return `${seconds}s`
+})
+
 const handlePaste = async () => {
   try {
     const text = await navigator.clipboard.readText()
@@ -430,8 +466,8 @@ const handlePaste = async () => {
     }
 
     videoStore.setVideoUrl(realVideoUrl)
-  } catch (err) {
-    console.error('Failed to paste from clipboard')
+  } catch {
+    toastStore.showToast('Unable to read clipboard. Please paste manually.', 'error')
   }
 }
 
@@ -470,8 +506,9 @@ const isYouTubeAudio = (format: VideoFormat) =>
 const displayFormatExt = (format: VideoFormat) =>
   isYouTubeAudio(format) ? 'MP3' : format.ext.toUpperCase()
 const displayFormatLabel = (format: VideoFormat) => {
-  const label = format.label || format.format_note || 'Original'
-  return isYouTubeAudio(format) ? label.replace(/\b(m4a|webm|opus|mp4)\b/i, 'MP3') : label
+  const raw = format.label || format.format_note || 'Original'
+  const normalized = isYouTubeAudio(format) ? raw.replace(/\b(m4a|webm|opus|mp4)\b/i, 'MP3') : raw
+  return normalized.replace(/\b(Original|Audio|Preview)\b/g, token => t(token))
 }
 const displayFormatCodec = (format: VideoFormat) =>
   isYouTubeAudio(format) ? 'mp3' : (format.vcodec !== 'none' ? format.vcodec : format.acodec)
@@ -563,12 +600,31 @@ const handleClickOutside = (event: MouseEvent) => {
   }
 }
 
+const handleKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape' && isFormatMenuOpen.value) {
+    isFormatMenuOpen.value = false
+  }
+}
+
 onMounted(() => {
   document.addEventListener('click', handleClickOutside)
+  document.addEventListener('keydown', handleKeydown)
+
+  if (!import.meta.env.SSR) {
+    const rawQueryUrl = route.query.url
+    if (typeof rawQueryUrl === 'string' && rawQueryUrl.trim() && !videoStore.videoUrl) {
+      const normalized = normalizeVideoUrl(rawQueryUrl)
+      if (isValidUrl(normalized) && /^https?:\/\//i.test(normalized)) {
+        videoStore.videoUrl = normalized
+        void videoStore.parseVideo()
+      }
+    }
+  }
 })
 
 onUnmounted(() => {
   document.removeEventListener('click', handleClickOutside)
+  document.removeEventListener('keydown', handleKeydown)
 })
 
 const filteredFormats = computed(() => {
@@ -621,9 +677,29 @@ watch([() => videoStore.videoInfo, () => videoStore.format], () => {
   thumbnailError.value = false
 })
 
+function pickPreferredFormat(formats: VideoFormat[]): VideoFormat | null {
+  if (!formats.length) return null
+  const pref = userStore.preferences.defaultQuality
+  if (pref && pref !== 'best') {
+    const targetHeight = parseInt(pref, 10)
+    if (Number.isFinite(targetHeight)) {
+      const matched = formats.find(f => {
+        const displayH = f.width && f.height ? Math.min(f.width, f.height) : (f.height || 0)
+        return displayH === targetHeight
+      })
+      if (matched) return matched
+    }
+  }
+  return formats[0]
+}
+
 watch(filteredFormats, formats => {
   if (!formats.some(format => format.format_id === selectedFormat.value?.format_id)) {
-    selectedFormat.value = formats[0] || null
+    const preferred = pickPreferredFormat(formats)
+    selectedFormat.value = preferred
+    if (preferred && formats.indexOf(preferred) >= 4) {
+      showAllFormats.value = true
+    }
   }
 }, { immediate: true })
 

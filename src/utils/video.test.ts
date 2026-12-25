@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deduplicateFormatsForMode, normalizeFormats, requireMediaBlob } from './video'
+import { createTimedAbortSignal, deduplicateFormatsForMode, normalizeFormats, requireMediaBlob } from './video'
 
 describe('backend media response mapping', () => {
   it('preserves dimensions and backend preference for equal-quality mirrors', () => {
@@ -40,6 +40,13 @@ describe('backend media response mapping', () => {
   it('keeps valid formats with unknown dimensions', () => {
     expect(normalizeFormats([{ format_id: 'play', ext: 'mp4', quality: '', url: 'https://example.com/v.mp4' }])[0].label).toBe('Original MP4')
   })
+  it('labels preview streams in English token form so UI i18n translates them', () => {
+    const [format] = normalizeFormats([
+      { format_id: 'preview', ext: 'mp4', quality: '', height: 720, width: 1280, format_note: '试看', url: 'https://example.com/p.mp4' },
+    ])
+    expect(format.label).toBe('720p MP4 Preview')
+    expect(format.label).not.toContain('试看')
+  })
   it('rejects API errors returned as blobs rather than saving them as video', async () => {
     await expect(requireMediaBlob(new Blob([JSON.stringify({ code: 502, msg: 'Video expired' })], { type: 'application/json' }))).rejects.toThrow('Video expired')
     await expect(requireMediaBlob(new Blob(['<html>Bad gateway</html>'], { type: 'text/html' }))).rejects.toThrow('media file')
@@ -48,5 +55,24 @@ describe('backend media response mapping', () => {
   it('accepts a nonempty media response', async () => {
     const blob = new Blob(['fixture media'], { type: 'video/mp4' })
     await expect(requireMediaBlob(blob)).resolves.toBe(blob)
+  })
+})
+
+describe('createTimedAbortSignal', () => {
+  it('propagates parent abort and cleans up', () => {
+    const parent = new AbortController()
+    const { signal, cleanup } = createTimedAbortSignal(parent.signal, 5000)
+    expect(signal.aborted).toBe(false)
+    parent.abort(new Error('cancelled'))
+    expect(signal.aborted).toBe(true)
+    cleanup()
+  })
+
+  it('aborts after timeout expires', async () => {
+    const parent = new AbortController()
+    const { signal, cleanup } = createTimedAbortSignal(parent.signal, 25)
+    await new Promise(resolve => setTimeout(resolve, 60))
+    expect(signal.aborted).toBe(true)
+    cleanup()
   })
 })

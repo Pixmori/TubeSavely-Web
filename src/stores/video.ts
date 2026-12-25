@@ -6,7 +6,8 @@ import { useToastStore } from './toast'
 import type { VideoFormat, VideoCreate, VideoStatus } from '../types/video'
 import { getErrorMessage } from '../utils/error'
 import { useUserStore } from './user'
-import { buildDirectMediaInfo, downloadHlsInBrowser, normalizeFormats } from '../utils/video'
+import { buildDirectMediaInfo, createTimedAbortSignal, downloadHlsInBrowser, normalizeFormats } from '../utils/video'
+import { isErrorToastShown } from '../services/interceptors'
 
 export const useVideoStore = defineStore('video', () => {
   const userStore = useUserStore()
@@ -135,7 +136,7 @@ export const useVideoStore = defineStore('video', () => {
       }
     } catch (err) {
       error.value = getErrorMessage(err)
-      toastStore.showToast(error.value, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(error.value, 'error')
       videoInfo.value = null
       availableFormats.value = []
     } finally {
@@ -154,7 +155,7 @@ export const useVideoStore = defineStore('video', () => {
       }
     } catch (err) {
       error.value = getErrorMessage(err)
-      toastStore.showToast(error.value, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(error.value, 'error')
     } finally {
       isLoading.value = false
     }
@@ -220,14 +221,14 @@ export const useVideoStore = defineStore('video', () => {
           // Tencent CDN stalls Range requests from some networks even
           // though preflight passes; give the probe a short deadline and
           // fall back to a plain single-stream fetch when it stalls.
-          const probeSignal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)])
+          const { signal: probeSignal, cleanup: cleanupProbeSignal } = createTimedAbortSignal(controller.signal, 8000)
           const probe = await fetch(directHttpUrl, {
             signal: probeSignal,
             headers: { Range: 'bytes=0-0' },
           }).catch((err) => {
             if (controller.signal.aborted) throw err
             return null
-          })
+          }).finally(cleanupProbeSignal)
           const rangeTotal = Number((probe?.headers.get('content-range') || '').split('/')[1]) || 0
           let blob: Blob
           if (probe && probe.status === 206 && rangeTotal > 0) {
@@ -396,7 +397,7 @@ export const useVideoStore = defineStore('video', () => {
       document.body.appendChild(link)
       link.click()
       link.remove()
-      window.URL.revokeObjectURL(url)
+      setTimeout(() => window.URL.revokeObjectURL(url), 60000)
 
       downloadStatus.value = 'completed'
       toastStore.showToast('Download completed successfully!', 'success')
@@ -424,7 +425,7 @@ export const useVideoStore = defineStore('video', () => {
       }
       error.value = errorMessage
       downloadStatus.value = 'failed'
-      toastStore.showToast(errorMessage, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(errorMessage, 'error')
 
       // 失败后3.5秒重置回常态
       scheduleStatusReset('failed', 3500)
@@ -461,7 +462,7 @@ export const useVideoStore = defineStore('video', () => {
       }
     } catch (err) {
       error.value = getErrorMessage(err)
-      toastStore.showToast(error.value, 'error')
+      if (!isErrorToastShown(err)) toastStore.showToast(error.value, 'error')
     } finally {
       isLoading.value = false
     }

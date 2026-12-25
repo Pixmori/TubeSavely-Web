@@ -479,4 +479,10 @@ export default {
   'How to save supported Bilibili videos': '了解如何保存支持的 B站 / Bilibili 视频',
   'How to save supported Douyin videos': '了解如何保存支持的抖音视频',
   'How to save supported Xiaohongshu videos': '了解如何保存支持的小红书（RedNote）视频',
+  'Unable to read clipboard. Please paste manually.': '无法读取剪贴板，请手动粘贴链接。',
+  '{0} left': '剩余 {0}',
+  'Breadcrumb': '面包屑导航',
+  'iQIYI': '爱奇艺',
+  'Preview': '试看',
+  'Audio': '音频',
 }
