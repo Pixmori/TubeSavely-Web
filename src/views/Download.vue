@@ -39,6 +39,11 @@
               {{ badge.label }}
             </span>
           </div>
+          <a href="https://github.com/Pixmori/TubeSavely" target="_blank" rel="noopener noreferrer"
+            class="inline-flex w-fit items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-[#f32b2b] hover:underline">
+            <Icon icon="ri:github-line" aria-hidden="true" class="size-5" />
+            TubeSavely — GitHub
+          </a>
         </div>
 
         <!-- Download Cards -->
