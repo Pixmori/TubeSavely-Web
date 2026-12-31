@@ -8,6 +8,8 @@ interface PageVersion {
   description: string
   platform?: string
   indexable?: boolean
+  /** YYYY-MM-DD of a verified, substantive update to this URL; omit if unknown. */
+  lastModified?: string
 }
 
 export interface SeoPage extends PageVersion {
@@ -63,8 +65,9 @@ export const seoPages: SeoPage[] = [
   }),
   ...pageVersions('download', {
     en: {
-      path: '/download', title: 'Download TubeSavely App - Free Video Downloader APK',
-      description: 'Download the open-source TubeSavely app from GitHub for Android APK, iOS, Windows, macOS, and Linux. Save HD/4K videos, extract MP3, and compress.',
+      path: '/download', title: 'Open-Source Video Downloader App | TubeSavely',
+      description: 'Get TubeSavely for Android APK, iOS IPA, Windows, macOS and Linux. Browse GitHub releases, check installation notes, compress and convert videos.',
+      lastModified: '2026-12-31',
     },
     'zh-CN': {
       path: '/zh-CN/download', title: '下载 TubeSavely 开源客户端 - Android APK 视频下载与转换工具',
@@ -480,8 +483,9 @@ export const seoPages: SeoPage[] = [
   ...pageVersions('download-youtube-video', {
     en: {
       path: '/download-youtube-video', platform: 'download-youtube-video',
-      title: 'Download YouTube Video Online Free in HD | TubeSavely',
-      description: 'Download YouTube videos online for free. Paste a public link and choose MP4 or an HD format when the source offers it.',
+      title: 'How to Save a YouTube Video: Format & Download Guide | TubeSavely',
+      description: 'A step-by-step guide to saving videos you have permission to download, checking available formats, troubleshooting missing audio and locating your file.',
+      lastModified: '2026-12-31',
     },
     'zh-CN': {
       path: '/zh-CN/download-youtube-video', platform: 'youtube-mp4-zh', title: '免费在线下载 YouTube 视频，支持高清 MP4 | TubeSavely',
