@@ -1,18 +1,7 @@
 import assert from 'node:assert/strict'
-import { execSync } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createServer } from 'vite'
-
-function resolveLastMod() {
-  try {
-    const commitDate = execSync('git log -1 --format=%cs', { encoding: 'utf8' }).trim()
-    if (/^\d{4}-\d{2}-\d{2}$/.test(commitDate)) return commitDate
-  } catch {
-    // Fallback when git metadata is unavailable in the build environment.
-  }
-  return new Date().toISOString().slice(0, 10)
-}
 
 const dist = path.resolve('dist')
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
@@ -44,7 +33,6 @@ try {
   const { getIndexAlternates, renderPage, seoPages, seoTags, siteOrigin } = await server.ssrLoadModule('/src/seo/render.ts')
   assert.equal(new Set(seoPages.map(page => page.path)).size, seoPages.length)
   const pagesByPath = new Map(seoPages.map(page => [page.path, page]))
-  const lastmod = resolveLastMod()
   const sitemap = []
 
   for (const page of seoPages) {
@@ -57,13 +45,27 @@ try {
     assert.doesNotMatch(body, /\?{3,}/, `${page.path} contains damaged copy`)
     const output = path.join(dist, page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`)
     await mkdir(path.dirname(output), { recursive: true })
-    await writeFile(output, pageHtml(page.locale, seoTags(page), body))
+    const tags = seoTags(page)
+    const url = new URL(page.path, siteOrigin).href
+    assert.deepEqual(tags.filter(tag => tag.name === 'link' && tag.attributes?.rel === 'canonical').map(tag => tag.attributes?.href), [url], `${page.path}: canonical`)
+    assert.deepEqual(tags.filter(tag => tag.name === 'meta' && tag.attributes?.name === 'robots').map(tag => tag.attributes?.content), [page.indexable === false ? 'noindex, follow' : 'index, follow'], `${page.path}: robots`)
+    assert.equal(tags.filter(tag => tag.name === 'title' && tag.text?.trim()).length, 1, `${page.path}: title`)
+    assert.equal(tags.filter(tag => tag.name === 'meta' && tag.attributes?.name === 'description' && tag.attributes?.content?.trim()).length, 1, `${page.path}: description`)
+    const expectedAlternates = Object.entries(getIndexAlternates(page)).map(([language, pathname]) => [language, new URL(pathname, siteOrigin).href])
+    assert.deepEqual(tags.filter(tag => tag.name === 'link' && tag.attributes?.rel === 'alternate').map(tag => [tag.attributes?.hreflang, tag.attributes?.href]), expectedAlternates, `${page.path}: hreflang`)
+    await writeFile(output, pageHtml(page.locale, tags, body))
 
     if (page.indexable === false) continue
-    const url = new URL(page.path, siteOrigin).href
     const alternates = Object.entries(getIndexAlternates(page))
       .map(([lang, pathname]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${new URL(pathname, siteOrigin).href}" />`)
-    sitemap.push(['  <url>', `    <loc>${url}</loc>`, `    <lastmod>${lastmod}</lastmod>`, ...alternates, '  </url>'].join('\n'))
+    // Do not treat dependency changes or deployment dates as content updates.
+    const date = page.lastModified
+    if (date !== undefined) {
+      assert.match(date, /^\d{4}-\d{2}-\d{2}$/, `${page.path}: lastModified format`)
+      assert.equal(new Date(date).toISOString().slice(0, 10), date, `${page.path}: lastModified calendar date`)
+    }
+    const lastmod = date ? [`    <lastmod>${date}</lastmod>`] : []
+    sitemap.push(['  <url>', `    <loc>${url}</loc>`, ...lastmod, ...alternates, '  </url>'].join('\n'))
   }
 
   await writeFile(path.join(dist, 'sitemap.xml'), [
