@@ -8,6 +8,8 @@ interface PageVersion {
   description: string
   platform?: string
   indexable?: boolean
+  /** YYYY-MM-DD of a verified, substantive update to this URL; omit if unknown. */
+  lastModified?: string
 }
 
 export interface SeoPage extends PageVersion {
@@ -63,8 +65,9 @@ export const seoPages: SeoPage[] = [
   }),
   ...pageVersions('download', {
     en: {
-      path: '/download', title: 'Download TubeSavely App - Free Video Downloader APK',
-      description: 'Download the open-source TubeSavely app from GitHub for Android APK, iOS, Windows, macOS, and Linux. Save HD/4K videos, extract MP3, and compress.',
+      path: '/download', title: 'Open-Source Video Downloader App | TubeSavely',
+      description: 'Get TubeSavely for Android APK, iOS IPA, Windows, macOS and Linux. Browse GitHub releases, check installation notes, compress and convert videos.',
+      lastModified: '2026-12-31',
     },
     'zh-CN': {
       path: '/zh-CN/download', title: '下载 TubeSavely 开源客户端 - Android APK 视频下载与转换工具',
@@ -480,31 +483,37 @@ export const seoPages: SeoPage[] = [
   ...pageVersions('download-youtube-video', {
     en: {
       path: '/download-youtube-video', platform: 'download-youtube-video',
-      title: 'Download YouTube Video Online Free in HD | TubeSavely',
-      description: 'Download YouTube videos online for free. Paste a public link and choose MP4 or an HD format when the source offers it.',
+      title: 'How to Save a YouTube Video: Format Guide | TubeSavely',
+      description: 'Learn to save authorized videos, check available formats, troubleshoot missing audio and locate the saved file on your device.',
+      lastModified: '2026-12-31',
     },
     'zh-CN': {
-      path: '/zh-CN/download-youtube-video', platform: 'youtube-mp4-zh', title: '免费在线下载 YouTube 视频，支持高清 MP4 | TubeSavely',
-      description: '在浏览器中将支持的 YouTube 视频下载为 MP4。查看可用的清晰度和格式，无需安装软件。',
+      path: '/zh-CN/download-youtube-video', platform: 'youtube-mp4-zh', title: 'YouTube 视频保存指南：格式、音频和文件检查 | TubeSavely',
+      description: '保存有权下载的视频时，检查可用格式、缺失音频、存储空间及下载完成后的播放情况。',
+      lastModified: '2026-12-31',
     },
     'zh-TW': {
-      path: '/zh-TW/download-youtube-video', platform: 'download-youtube-video-zh-tw', title: '免費線上下載 YouTube 影片（高畫質 MP4） | TubeSavely',
-      description: '在瀏覽器中將公開 YouTube 影片下載為 MP4，先檢視可用解析度與格式，無需安裝任何軟體。',
+      path: '/zh-TW/download-youtube-video', platform: 'download-youtube-video-zh-tw', title: 'YouTube 影片儲存指南：格式、音訊與檔案檢查 | TubeSavely',
+      description: '儲存有權下載的影片時，檢查可用格式、缺少音訊、儲存空間及下載後的播放情況。',
+      lastModified: '2026-12-31',
     },
     es: {
       path: '/es/download-youtube-video', platform: 'download-youtube-video-es',
-      title: 'Descargar videos de YouTube gratis en HD | TubeSavely',
-      description: 'Descarga videos de YouTube gratis online. Pega un enlace público y elige MP4 o la calidad HD que ofrezca la fuente, sin instalar programas.',
+      title: 'Cómo guardar un video de YouTube: guía de formatos | TubeSavely',
+      description: 'Guía para guardar videos autorizados: revisa los formatos disponibles, resuelve problemas de audio y encuentra el archivo guardado.',
+      lastModified: '2026-12-31',
     },
     fr: {
       path: '/fr/download-youtube-video', platform: 'download-youtube-video-fr',
-      title: 'Télécharger des vidéos YouTube gratuit en HD | TubeSavely',
-      description: 'Téléchargez gratuitement des vidéos YouTube en ligne. Collez un lien public et choisissez MP4 ou une qualité HD selon la source.',
+      title: 'Enregistrer une vidéo YouTube : guide des formats | TubeSavely',
+      description: 'Guide pour enregistrer les vidéos autorisées : vérifiez les formats, résolvez les problèmes audio et retrouvez le fichier enregistré.',
+      lastModified: '2026-12-31',
     },
     ja: {
       path: '/ja/download-youtube-video', platform: 'download-youtube-video-ja',
-      title: 'YouTube 動画を無料でダウンロード（HD MP4） | TubeSavely',
-      description: 'ブラウザから公開 YouTube 動画を無料で MP4 保存。ソフトのインストールなしで解像度や形式を確認できます。',
+      title: 'YouTube 動画の保存ガイド：形式・音声・ファイル確認 | TubeSavely',
+      description: '保存する権利がある動画について、利用可能な形式や音声を確認し、保存したファイルを再生する手順を紹介します。',
+      lastModified: '2026-12-31',
     },
   }),
   ...pageVersions('tiktok-no-watermark', {

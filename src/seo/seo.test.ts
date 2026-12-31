@@ -214,3 +214,18 @@ it('serves all 26 page groups in all 6 locales with full bidirectional hreflang'
 
   expect(seoTags(frHome).filter(tag => tag.name === 'script').length).toBeGreaterThanOrEqual(2)
 })
+
+it('keeps the localized YouTube guide distinct from tool pages and dates only actual updates', () => {
+  const guide = getSeoPage('/download-youtube-video')!
+  const general = getSeoPage('/youtube-video-downloader')!
+  const mp4 = getSeoPage('/youtube-to-mp4')!
+  for (const [language, url] of Object.entries(guide.alternates)) {
+    const page = getSeoPage(url)!
+    expect(page.lastModified).toBe('2026-12-31')
+    expect(page.title).not.toBe(getSeoPage(general.alternates[language as keyof typeof general.alternates]!)?.title)
+    expect(page.title).not.toBe(getSeoPage(mp4.alternates[language as keyof typeof mp4.alternates]!)?.title)
+    expect(landingPages[page.platform!].faqs.length).toBeGreaterThanOrEqual(5)
+  }
+  expect(getSeoPage('/privacy')?.lastModified).toBeUndefined()
+  expect(getSeoPage('/download')?.lastModified).toBe('2026-12-31')
+})
