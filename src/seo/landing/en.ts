@@ -122,24 +122,25 @@ export const enLandingPages: Record<string, PlatformPage> = {
     ],
   },
   'download-youtube-video': {
-    heading: 'Download YouTube Videos Online for Free',
-    intro: 'Paste a public YouTube link you have permission to download, then choose MP4 and the quality you want. HD is available when the source offers it.',
-    benefitsTitle: 'Download YouTube videos as MP4, in HD when available',
-    benefitsIntro: 'TubeSavely lists the MP4 formats the source makes available for your link, so you can see the quality options before you save anything. HD options appear when the source provides them.',
+    heading: 'How to Save a YouTube Video: A Step-by-Step Guide',
+    intro: 'Use this guide for your own videos or content you have permission to save. Start from the original public link, inspect the returned formats, and confirm the file plays before relying on it offline.',
+    benefitsTitle: 'Check quality, audio and file size before saving',
+    benefitsIntro: 'Choose a format your device can play. Higher resolution may require more storage, and some video tracks have no audio. Check the format details rather than assuming every HD result includes sound.',
     steps: [
       { title: 'Paste the YouTube link', description: 'Copy the URL from a YouTube video you are allowed to save and paste it into TubeSavely.' },
       { title: 'Submit and choose MP4', description: 'Submit the link and pick an MP4 format from the options returned for that video.' },
-      { title: 'Save it — no software needed', description: 'Start the download right in your browser. There is nothing to install and no desktop app to set up.' }
+      { title: 'Save and verify the file', description: 'Check your browser downloads list and open the file to confirm video and audio play as expected.' }
     ],
-    benefits: ['Free MP4 downloads from public YouTube links', 'HD quality when the source provides it', 'No software to install — works in the browser', 'See formats and quality before you download'],
+    benefits: ['Check resolution and file size before saving', 'Review audio indicators for each available format', 'Locate the saved file in browser downloads', 'Verify the file plays before deleting your original'],
     faqs: [
       { question: 'Can I download YouTube videos online for free?', answer: 'Yes. Paste a public YouTube link in your browser to check formats and download for free. Sign-in is optional.' },
       { question: 'Can I download a YouTube video as MP4?', answer: 'TubeSavely shows the formats returned for your link. MP4 is commonly available; the exact options depend on the video and the formats the source provides.' },
       { question: 'Can I download a YouTube video in HD?', answer: 'Yes, when the source offers an HD format such as 720p or 1080p. Check the available resolutions before downloading.' },
-      { question: 'Do I need to install any software?', answer: 'No. TubeSavely runs in your browser. Paste a link and download — there is no desktop app to install.' },
+      { question: 'Why is my downloaded video silent?', answer: 'Some high-resolution video tracks are separate from audio. Check the returned format labels and select a format with sound if available.' },
+      { question: 'Where can I find a completed download?', answer: 'Open your browser downloads list or the Downloads folder on your device. If storage is full, free enough space before trying again.' },
       { question: 'What should I do if a YouTube link fails?', answer: 'Check that the link is public and the video is still available. Private, age-restricted, region-restricted, or removed videos may not work, and the source platform sometimes changes how it delivers videos.' }
     ],
-    relatedLinks: [{ label: 'YouTube Video Downloader', to: '/youtube-video-downloader' }]
+    relatedLinks: [{ label: 'YouTube Video Downloader', to: '/youtube-video-downloader' }, { label: 'YouTube to MP4 Converter', to: '/youtube-to-mp4' }, { label: 'Download App', to: '/download' }]
   },
   'tiktok-no-watermark': {
     heading: 'TikTok No Watermark Downloader',
