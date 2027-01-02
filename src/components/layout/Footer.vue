@@ -28,6 +28,14 @@
       <router-link :to="localizedPath('/data-deletion')" class="hover:text-[#f32b2b] transition-colors">{{ t('Data Deletion') }}</router-link>
       <a href="https://github.com/Pixmori/TubeSavely-Web" target="_blank" rel="noopener noreferrer" class="hover:text-[#f32b2b] transition-colors">GitHub</a>
     </nav>
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+      <a href="https://twelve.tools" target="_blank" rel="noopener" title="Featured on Twelve Tools">
+        <img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" width="148" height="40" loading="lazy" />
+      </a>
+      <a href="https://startupfa.me" target="_blank" rel="noopener" title="Featured on Startup Fame">
+        <img src="https://startupfa.me/badge?t=classic&theme=light" alt="TubeSavely - Featured on Startup Fame" width="127" height="40" loading="lazy" />
+      </a>
+    </div>
   </footer>
 </template>
 
