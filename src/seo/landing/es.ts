@@ -188,8 +188,8 @@ export const esLandingPages: Record<string, PlatformPage> = {
     },
   },
   'youtube-shorts-es': {
-    heading: 'Descargar YouTube Shorts gratis en HD y MP3',
-    intro: 'Pega un enlace público de YouTube Shorts para revisar los formatos MP4 en HD o pistas de solo audio disponibles y guardarlo directamente en tu navegador.',
+    heading: 'Descargar shorts de YouTube sin marca de agua gratis',
+    intro: 'Descargar shorts de YouTube gratis online y sin marca de agua: pega un enlace público para revisar los formatos MP4 en HD o pistas de solo audio y guardarlo directamente en tu navegador, sin registrarte.',
     benefitsTitle: 'Guarda Shorts verticales en calidad original',
     benefitsIntro: 'TubeSavely lee los formatos que devuelve YouTube para el Short que compartes y te deja elegir entre video MP4 o pista de audio sin instalar nada.',
     steps: [
@@ -199,6 +199,7 @@ export const esLandingPages: Record<string, PlatformPage> = {
     ],
     benefits: ['Descarga rápida de YouTube Shorts en el navegador', 'Formatos MP4 en HD cuando el original los incluye', 'Opción de extraer el audio como MP3 de 192 kbps', 'Compatible con móviles Android, iOS y ordenadores'],
     faqs: [
+      { question: '¿Puedo descargar shorts de YouTube sin marca de agua gratis online?', answer: 'Sí. Copia el enlace público del Short, pégalo en TubeSavely y elige un formato MP4 en HD. TubeSavely guarda el flujo limpio que devuelve YouTube y no añade ninguna marca de agua; el texto que el creador haya editado en el video original permanecerá.' },
       { question: '¿Cómo descargo un YouTube Short gratis?', answer: 'Copia la URL pública del Short, pégala en TubeSavely, pulsa analizar y selecciona el formato MP4 o de audio que prefieras.' },
       { question: '¿Puedo guardar solo el audio de un Short?', answer: 'Sí. Selecciona la pestaña AUDIO tras analizar el enlace y descarga la pista convertida a MP3.' },
       { question: '¿Por qué no aparece una versión sin marca de agua?', answer: 'TubeSavely muestra únicamente los flujos que ofrece la fuente. Si el creador añadió una marca en el video original, esta permanecerá.' },
@@ -206,6 +207,7 @@ export const esLandingPages: Record<string, PlatformPage> = {
     relatedLinks: [
       { label: 'Descargar videos de YouTube', to: '/youtube-video-downloader' },
       { label: 'YouTube a MP3 gratis', to: '/youtube-to-mp3' },
+      { label: 'Videos sin marca de agua', to: '/video-downloader-no-watermark' },
       { label: 'TikTok sin marca de agua', to: '/tiktok-no-watermark' },
     ],
   },

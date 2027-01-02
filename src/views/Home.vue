@@ -82,6 +82,12 @@
               <router-link :to="localizedPath('/youtube-video-downloader')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
                 {{ t('YouTube Video Downloader') }}
               </router-link>
+              <router-link :to="localizedPath('/youtube-to-mp3')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
+                {{ t('YouTube to MP3 Converter') }}
+              </router-link>
+              <router-link :to="localizedPath('/youtube-shorts-downloader')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
+                {{ t('YouTube Shorts Downloader') }}
+              </router-link>
               <router-link :to="localizedPath('/download-youtube-video')" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/60 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/50 text-gray-700 dark:text-gray-200 hover:border-[#f32b2b]/50 hover:text-[#f32b2b] transition-colors">
                 {{ t('Download YouTube Video as MP4') }}
               </router-link>

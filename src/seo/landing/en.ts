@@ -2,7 +2,7 @@ import type { PlatformPage } from './types'
 
 export const enLandingPages: Record<string, PlatformPage> = {
   'watermark-formats': {
-    heading: 'Video Downloader No Watermark',
+    heading: 'Download Videos Without Watermark',
     intro: 'Check whether a public TikTok, Instagram, Threads, or Facebook video is available without a watermark. TubeSavely lists the formats the source returns, and availability can vary by link and platform.',
     benefitsTitle: 'Check the format before you download',
     benefitsIntro: 'Use the original public share link. A different upload of the same video may contain a watermark added by its creator or by the source platform.',
@@ -13,6 +13,7 @@ export const enLandingPages: Record<string, PlatformPage> = {
     ],
     benefits: ['TikTok public video links', 'Instagram public Reels and videos', 'Threads public video links when available', 'Facebook public video links when available'],
     faqs: [
+      { question: 'How do I download a video without a watermark?', answer: 'Copy the original public share link, paste it into TubeSavely, and review the returned formats. If the source provides a clean version without a watermark, choose it and save the file in your browser.' },
       { question: 'Will every platform have a watermark-free download?', answer: 'No. The result depends on the formats made available by the source. Some links may offer only a watermarked version or may be unavailable.' },
       { question: 'Can changing resolution remove a watermark?', answer: 'A different format can come from a different source version, but resizing a video does not remove a watermark that is already part of the picture.' },
       { question: 'What if a Threads or Facebook link has no formats?', answer: 'Check that the link opens a public video. Availability can also depend on the source platform, account restrictions, and region.' },
@@ -260,7 +261,7 @@ export const enLandingPages: Record<string, PlatformPage> = {
     ],
   },
   'youtube-to-mp3': {
-    heading: 'YouTube to MP3 Audio Downloader',
+    heading: 'YouTube to MP3 Converter & Audio Downloader',
     intro: 'Convert publicly accessible YouTube videos to MP3 online for free. Paste a YouTube link, pick an audio track, and download a 192kbps MP3 file directly in your browser — no app or sign-in required.',
     benefitsTitle: 'Convert YouTube to MP3 online, right in your browser',
     benefitsIntro: 'YouTube delivers standalone audio tracks alongside video streams. TubeSavely lists those tracks with their bitrates and converts the one you pick to a standard 192kbps MP3 file on download, so it plays everywhere.',
@@ -274,6 +275,7 @@ export const enLandingPages: Record<string, PlatformPage> = {
       { question: 'Does TubeSavely convert YouTube videos to MP3 online?', answer: 'Yes. Pick any audio-only track from the parsed format list and TubeSavely converts it to a standard 192kbps MP3 file during download, directly in your browser. No app or extension is needed.' },
       { question: 'Is extracting YouTube audio free?', answer: 'Yes. Parsing and downloading available audio streams is completely free, and sign-in is optional.' },
       { question: 'Can I choose audio bitrate and quality?', answer: 'YouTube returns audio tracks at different source bitrates and TubeSavely shows each one. Whichever you pick is converted to a 192kbps MP3, so choosing the highest source bitrate gives the best result.' },
+      { question: 'Can I download YouTube MP3 at 320kbps?', answer: 'TubeSavely converts the audio track you pick to a standard 192kbps MP3 file, so 320kbps MP3 output is not offered. Choosing the highest source bitrate track gives the best result.' },
       { question: 'Can I also download the video as MP4?', answer: 'Yes. Every parsed link shows both video (MP4/HD/4K) and audio-only options returned by the source.' },
     ],
     relatedLinks: [
@@ -330,8 +332,8 @@ export const enLandingPages: Record<string, PlatformPage> = {
     },
   },
   'youtube-shorts': {
-    heading: 'YouTube Shorts Downloader',
-    intro: 'Free online YouTube Shorts downloader. Paste any public YouTube Shorts URL to inspect HD MP4, watermark-free source formats, or audio tracks and save directly in your browser.',
+    heading: 'YouTube Shorts Downloader Without Watermark',
+    intro: 'Free online YouTube Shorts downloader without watermark. Paste any public YouTube Shorts URL to inspect HD MP4, watermark-free source formats, or audio tracks and save directly in your browser.',
     benefitsTitle: 'Save YouTube Shorts in HD MP4 or extract audio',
     benefitsIntro: 'YouTube Shorts links work just like standard YouTube videos in TubeSavely. Inspect all returned vertical HD video streams and standalone audio tracks before downloading.',
     steps: [
@@ -341,6 +343,7 @@ export const enLandingPages: Record<string, PlatformPage> = {
     ],
     benefits: ['Supports public YouTube Shorts links on mobile and desktop', 'Inspect HD MP4 and watermark-free source streams before saving', 'Extract audio tracks from Shorts when provided by YouTube', 'Free online tool with no software or extension required'],
     faqs: [
+      { question: 'How do I download a YouTube Short without a watermark?', answer: 'Copy the public Shorts link, paste it into TubeSavely, and choose an HD MP4 format. TubeSavely saves the clean stream returned by YouTube and adds no watermark; text or logos edited into the original by the creator remain.' },
       { question: 'Are downloaded YouTube Shorts watermark-free?', answer: 'TubeSavely downloads the clean media streams returned by YouTube without adding any watermark. Any text or logo edited into the original video by the creator remains part of the video.' },
       { question: 'Can I download audio or MP3 from a YouTube Short?', answer: 'Yes. Select an audio-only track from the parsed format list and it downloads as a 192kbps MP3 file directly in your browser.' },
       { question: 'Does it work on iPhone, Android, and desktop browsers?', answer: 'Yes. TubeSavely runs in modern mobile and desktop browsers with no installation required.' },
@@ -348,6 +351,7 @@ export const enLandingPages: Record<string, PlatformPage> = {
     relatedLinks: [
       { label: 'YouTube Video Downloader', to: '/youtube-video-downloader' },
       { label: 'YouTube to MP3 Converter', to: '/youtube-to-mp3' },
+      { label: 'Download Videos Without Watermark', to: '/video-downloader-no-watermark' },
       { label: 'TikTok No Watermark Downloader', to: '/tiktok-no-watermark' },
     ],
   },

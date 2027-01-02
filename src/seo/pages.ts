@@ -271,8 +271,8 @@ export const seoPages: SeoPage[] = [
   }),
   ...pageVersions('youtube-to-mp3', {
     en: {
-      path: '/youtube-to-mp3', platform: 'youtube-to-mp3', title: 'YouTube to MP3 Converter - Free Online Audio Downloader',
-      description: 'Convert public YouTube videos to MP3 online for free. Paste a link and download a 192kbps MP3 in your browser — no sign-in or app required.',
+      path: '/youtube-to-mp3', platform: 'youtube-to-mp3', title: 'YouTube to MP3 Converter - Free Online 192kbps Downloader',
+      description: 'Convert public YouTube videos to MP3 online for free. Paste a link, pick an audio track, and download a 192kbps MP3 in your browser — no sign-in required.',
     },
     'zh-CN': {
       path: '/zh-CN/youtube-to-mp3', platform: 'youtube-to-mp3-zh', title: 'YouTube 转 MP3 - 免费在线音频提取下载 | TubeSavely',
@@ -297,8 +297,8 @@ export const seoPages: SeoPage[] = [
   }),
   ...pageVersions('youtube-to-mp4', {
     en: {
-      path: '/youtube-to-mp4', platform: 'youtube-to-mp4', title: 'YouTube to MP4 Converter - Free Online HD & 4K',
-      description: 'Free online YouTube to MP4 converter and downloader. Paste a public link to inspect MP4, 1080p HD, and 4K formats and save directly in your browser.',
+      path: '/youtube-to-mp4', platform: 'youtube-to-mp4', title: 'YouTube to MP4 Converter & Downloader - Free HD/4K Online',
+      description: 'Free online YouTube to MP4 converter and downloader. Paste a public link, compare MP4, 1080p HD, and 4K formats, and save directly in your browser.',
     },
     'zh-CN': {
       path: '/zh-CN/youtube-to-mp4', platform: 'youtube-to-mp4-zh', title: 'YouTube 转 MP4 - 免费在线高清 1080p/4K 下载 | TubeSavely',
@@ -323,8 +323,8 @@ export const seoPages: SeoPage[] = [
   }),
   ...pageVersions('youtube-shorts-downloader', {
     en: {
-      path: '/youtube-shorts-downloader', platform: 'youtube-shorts', title: 'YouTube Shorts Downloader - Free Online HD & MP3',
-      description: 'Free online YouTube Shorts downloader. Paste a public Shorts link to inspect HD MP4, watermark-free source formats, or audio tracks in your browser.',
+      path: '/youtube-shorts-downloader', platform: 'youtube-shorts', title: 'YouTube Shorts Downloader Without Watermark - Free HD',
+      description: 'Download public YouTube Shorts without watermark for free online. Paste a Shorts link to save HD MP4 or MP3 audio; text edited into the original stays.',
     },
     'zh-CN': {
       path: '/zh-CN/youtube-shorts-downloader', platform: 'youtube-shorts-zh', title: 'YouTube Shorts 短视频下载 - 免费在线高清保存 | TubeSavely',
@@ -335,8 +335,8 @@ export const seoPages: SeoPage[] = [
       description: '免費線上下載公開 YouTube Shorts 短影片，貼上連結即可檢視 HD MP4 或音訊軌並於瀏覽器直接儲存。',
     },
     es: {
-      path: '/es/youtube-shorts-downloader', platform: 'youtube-shorts-es', title: 'Descargar YouTube Shorts gratis en HD | TubeSavely',
-      description: 'Descarga YouTube Shorts públicos gratis online. Pega el enlace para revisar formatos MP4 en HD o pistas de audio y guardarlo en tu navegador.',
+      path: '/es/youtube-shorts-downloader', platform: 'youtube-shorts-es', title: 'Descargar shorts de YouTube gratis online sin marca de agua',
+      description: 'Descargar shorts de YouTube gratis online y sin marca de agua: pega el enlace público y guarda MP4 en HD o el audio en MP3, sin registrarte ni instalar nada.',
     },
     fr: {
       path: '/fr/youtube-shorts-downloader', platform: 'youtube-shorts-fr', title: 'Télécharger YouTube Shorts en HD | TubeSavely',
@@ -536,8 +536,8 @@ export const seoPages: SeoPage[] = [
   ...pageVersions('video-downloader-no-watermark', {
     en: {
       path: '/video-downloader-no-watermark', platform: 'watermark-formats',
-      title: 'Video Downloader No Watermark - Source Formats | TubeSavely',
-      description: 'Check for watermark-free video formats from public TikTok, Instagram, Threads, or Facebook links. Availability depends on the source.',
+      title: 'Download Videos Without Watermark - Free Online Check',
+      description: 'Download videos without watermark when the source provides a clean format. Check public TikTok, Instagram, Threads, or Facebook links for free online.',
     },
     'zh-CN': {
       path: '/zh-CN/video-downloader-no-watermark', platform: 'watermark-formats-zh',
