@@ -35,6 +35,9 @@
       <a href="https://startupfa.me" target="_blank" rel="noopener" title="Featured on Startup Fame">
         <img src="https://startupfa.me/badge?t=classic&theme=light" alt="TubeSavely - Featured on Startup Fame" width="127" height="40" loading="lazy" />
       </a>
+      <a href="https://fazier.com" target="_blank" rel="noopener" title="Launched on Fazier">
+        <img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" alt="Launched on Fazier" height="40" loading="lazy" />
+      </a>
     </div>
   </footer>
 </template>
